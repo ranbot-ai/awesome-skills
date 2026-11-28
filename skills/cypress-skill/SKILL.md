@@ -169,8 +169,12 @@ module.exports = {
 
 **Run on cloud:**
 ```bash
-npx lambdatest-cypress run
+npx lambdatest-cypress-cli run
 ```
+
+`lambdatest-cypress-cli` is the published LambdaTest Cypress CLI package. Do not
+install the similarly named `lambdatest-cypress` package: it is not published
+by LambdaTest and can be claimed by an unrelated publisher.
 
 ## Validation Workflow
 
@@ -178,12 +182,4 @@ npx lambdatest-cypress run
 2. **Selectors**: Prefer `data-cy` attributes
 3. **No async/await**: Pure Cypress chaining
 4. **Assertions**: Use `.should()` chains, not manual checks
-5. **Isolation**: Each test independent, use `cy.session()` for auth
-
-## Quick Reference
-
-| Task | Command |
-|------|---------|
-| Open interactive | `npx cypress open` |
-| Run headless | `npx cypress run` |
-| Run specific spec | `npx cypress run --spec "cypress/e2e/login.cy.js
+5. **Isolation**: Each test independent, use `cy.sess

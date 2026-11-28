@@ -87,14 +87,14 @@ Before running, ask:
 ```bash
 node --env-file=.env "<resolved-skill-directory>/reference/scripts/run_actor.js" \
   --actor "ACTOR_ID" \
-  --input 'JSON_INPUT'
+  --input-file input.json
 ```
 
 **CSV:**
 ```bash
 node --env-file=.env "<resolved-skill-directory>/reference/scripts/run_actor.js" \
   --actor "ACTOR_ID" \
-  --input 'JSON_INPUT' \
+  --input-file input.json \
   --output YYYY-MM-DD_OUTPUT_FILE.csv \
   --format csv
 ```
@@ -103,7 +103,7 @@ node --env-file=.env "<resolved-skill-directory>/reference/scripts/run_actor.js"
 ```bash
 node --env-file=.env "<resolved-skill-directory>/reference/scripts/run_actor.js" \
   --actor "ACTOR_ID" \
-  --input 'JSON_INPUT' \
+  --input-file input.json \
   --output YYYY-MM-DD_OUTPUT_FILE.json \
   --format json
 ```
@@ -126,4 +126,4 @@ After completion, report:
 
 ## Run Boundaries
 
-Before launch, confirm the selected Actor, authorized public-data scope, current input 
+Before launch, confirm the selected Actor, authorized public-data scope, curre

@@ -83,14 +83,14 @@ Before running, ask:
 ```bash
 node --env-file=.env "<resolved-skill-directory>/reference/scripts/run_actor.js" \
   --actor "ACTOR_ID" \
-  --input 'JSON_INPUT'
+  --input-file input.json
 ```
 
 **CSV:**
 ```bash
 node --env-file=.env "<resolved-skill-directory>/reference/scripts/run_actor.js" \
   --actor "ACTOR_ID" \
-  --input 'JSON_INPUT' \
+  --input-file input.json \
   --output YYYY-MM-DD_OUTPUT_FILE.csv \
   --format csv
 ```
@@ -99,7 +99,7 @@ node --env-file=.env "<resolved-skill-directory>/reference/scripts/run_actor.js"
 ```bash
 node --env-file=.env "<resolved-skill-directory>/reference/scripts/run_actor.js" \
   --actor "ACTOR_ID" \
-  --input 'JSON_INPUT' \
+  --input-file input.json \
   --output YYYY-MM-DD_OUTPUT_FILE.json \
   --format json
 ```
@@ -123,4 +123,4 @@ After completion, report:
 
 ## Run Boundaries
 
-Before launch, confirm the selected Actor, authorized public-data scope, current input schema, result limits and pricing with the user’s request. Respect source terms and access controls; do not collect private group data or unnecessary personal contact information. Start with a small Actor-supported input limit. `--max-items` limits downloaded output only (default 1000); it does not cap Actor work or billing. The helper sends a skill-identifying User-Agent to Apify. 
+Before launch, confirm the selected Actor, authorized public-data scope, current input schema, result limits and pricing with the user’s request. Respect source terms and access controls; do not collect private group data or unnecessary personal contact information. Start with a small Actor-supported input limit. `--max-items` limits downloaded output only (default 1000); it does not cap Actor work or billing. The helper sends a skill-identifying User-Agent t
