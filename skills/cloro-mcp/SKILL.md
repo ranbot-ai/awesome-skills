@@ -1,6 +1,6 @@
 ---
 name: cloro-mcp
-description: Get Google and Bing results with the AI Overview, and ChatGPT, Google AI Mode, Bing AI Mode and Gemini answers with their cited sources, through cloro's hosted MCP server. Use when the user chooses cl
+description: Get Google and Bing results with the AI Overview, and ChatGPT, Google AI Mode, Bing AI Mode, Gemini and Meta AI answers with their cited sources, through cloro's hosted MCP server. Use when the user c
 category: Development & Code Tools
 source: antigravity
 tags: [api, mcp, ai, agent, gpt, workflow, security]
@@ -15,8 +15,9 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/clor
 Use the cloro MCP tools to see what an AI assistant or Google shows for a prompt
 or query, from a chosen country: the answer text and the sources it cites. The
 tools return Google and Bing organic results with the AI Overview, and answers from
-ChatGPT, Google AI Mode, Bing AI Mode and Gemini. Use the result to check if a
-brand, page or domain appears in an answer, and which sources an answer cites.
+ChatGPT, Google AI Mode, Bing AI Mode, Gemini and Meta AI. Use the result to check
+if a brand, page or domain appears in an answer, and which sources an answer
+cites.
 
 The server requires a cloro account. Each call uses credits from that account.
 The Free plan gives 500 credits a month.
@@ -28,8 +29,8 @@ answer comparison, not for general web research.
 ## When to Use This Skill
 
 - The user chooses cloro, or the cloro tools that are connected to the host.
-- The user wants to know what ChatGPT, Google AI Mode, Bing AI Mode or Gemini
-  answers for a prompt, and which sources the answer cites.
+- The user wants to know what ChatGPT, Google AI Mode, Bing AI Mode, Gemini or
+  Meta AI answers for a prompt, and which sources the answer cites.
 - The user wants the Google or Bing results and the AI Overview for a query in a
   given country.
 - The user wants to compare an AI answer with the Google results for the same
@@ -61,6 +62,7 @@ Hosts can add a server prefix to the names.
 - `scrape_google_ai_mode`
 - `scrape_bing_aimode`
 - `scrape_gemini`
+- `scrape_meta_ai`
 - `resolve_google_redirect`
 - `list_countries`
 
@@ -76,8 +78,8 @@ settings.
 Get the prompt or query and the country. The country is an ISO 3166-1 alpha-2
 code, such as `US` or `DE`. If the user gives no country, ask. Do not guess,
 because answers and results change by country. Call `list_countries` with a
-`model` (`chatgpt`, `aimode`, `bing_aimode`, `gemini`, `google`, `bing` or
-`aioverview`) to check that an engine supports the country. `list_countries`
+`model` (`chatgpt`, `aimode`, `bing_aimode`, `gemini`, `meta_ai`, `google`, `bing`
+or `aioverview`) to check that an engine supports the country. `list_countries`
 costs no credits.
 
 Use the words that a real user would type. One call gives one answer. AI answers
@@ -93,6 +95,7 @@ change between runs, so say that one result is one sample.
 | `scrape_google_ai_mode` | `prompt`, `gl` | 6 |
 | `scrape_bing_aimode` | `prompt`, `country` | 6 |
 | `scrape_gemini` | `prompt`, `country` | 6 |
+| `scrape_meta_ai` | `prompt`, `country` | 6 |
 | `resolve_google_redirect` | `url` (a `redirectLink` value) | 1 |
 | `list_countries` | optional `model` | 0 |
 
@@ -111,6 +114,4 @@ prompt on three engines in four countries (12 calls). Calls wait for the answer,
 up to about five minutes each. For large or scheduled jobs, point the user to
 cloro's async API instead of a loop of tool calls.
 
-### 3. Read the result
-
-- AI answers (`scrape_chatgpt`, `scrape_google_ai_mode`, `scrape_bing_aimo
+###

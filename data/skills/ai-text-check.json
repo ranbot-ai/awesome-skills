@@ -1,0 +1,25 @@
+{
+  "id": "antigravity-ai-text-check",
+  "name": "ai-text-check",
+  "slug": "ai-text-check",
+  "description": "Estimate how much of an English text reads as AI-written with the AssetFeed AI Detector API. Use when asked whether a draft or file was written by AI. English only, 50+ words.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ai-text-check",
+  "content": "\n# AI text check\n\n## Overview\n\nSends an English text to the AssetFeed AI Detector API and reports the estimated AI-written share, an overall verdict and per-segment scores. The result is a probabilistic estimate, not proof. Free check in the browser: https://assetfeed.com/ai-content-detector. API docs: https://assetfeed.com/ai-content-detector/api.\n\nExisting skills such as `detect-ai-text` judge prose from linguistic tells inside the agent. This skill calls a hosted detector API and returns its scores.\n\n## When to Use\n\n- The user asks whether an essay, article, draft or file was written by AI and wants a score from a detector.\n- The text is English and has at least 50 words.\n- Do not use it for other languages or for text under 50 words. The API does not score them.\n\n## Prerequisites\n\n- `ASSETFEED_API_KEY` in the environment. Keys: https://assetfeed.com/api-keys (sign-in required). Free accounts get 100 credits a month; pricing: https://assetfeed.com/pricing.\n- `curl` and `jq`.\n- Network access to `https://api.assetfeed.com`. The text leaves the machine. Tell the user before sending a file. Checks made with an API key are not stored.\n\n## How It Works\n\n### 1. Establish the inputs\n\nGet the text from the user's message or read the file they name. If the user has not agreed to send it to AssetFeed, ask first. Never print the API key.\n\n### 2. Perform the check\n\n```bash\njq -n --arg text \"$TEXT\" '{text: $text}' | curl -sS -X POST https://api.assetfeed.com/api/v1/ai-detector/checks \\\n  -H \"Authorization: Bearer $ASSETFEED_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Accept: application/json\" \\\n  -d @-\n```\n\nFor a file, use `jq -n --rawfile text path/to/file '{text: $text}'`.\n\nThe result is in the `data` object of the response:\n\n- `status`: `ok` when scored. `too_short` means fewer than 50 words. `unsupported_language` means the text is not English.\n- `ai_fraction`: estimated AI-written share, 0 to 1.\n- `unsure_fraction`: share the detector could not decide.\n- `verdict`: overall verdict.\n- `words`: word count.\n- `windows`: per-segment results with `paragraphs`, `words`, `score` and `verdict`.\n- `detector_version`.\n\nHTTP errors: 401 the key was rejected, 402 not enough credits, 429 rate limit exceeded.\n\n### 3. Verify and report\n\nReport `ai_fraction` as a percentage with the `verdict`. If `status` is not `ok`, report the reason and stop. Say that the result is a probabilistic estimate, not proof.\n\n## Examples\n\n```text\nUser request: Check whether draft.md was written by AI.\nInputs: draft.md (English, about 600 words), ASSETFEED_API_KEY set.\nExpected result: the AI-written share as a percentage, the verdict, and a note that it is an estimate.\n```\n\n## Limitations\n\n- English only, 50 words or more. Other input returns a `status` other than `ok`.\n- The score is an estimate. Do not state that a person did or did not write the text, and do not use the score alone for decisions about people.\n- Not tested against the live API in this submission: no key was used. Request and response fields follow AssetFeed's reference client code.\n\n## Safety and side effects\n\nRead-only for the local machine. The text is sent to `api.assetfeed.com` over HTTPS. The API call uses credits from the account that owns the key. The skill does not write files.\n",
+  "tags": [
+    "api",
+    "claude",
+    "ai",
+    "agent",
+    "document",
+    "rag"
+  ],
+  "useCases": [
+    "The user asks whether an essay, article, draft or file was written by AI and wants a score from a detector.",
+    "The text is English and has at least 50 words.",
+    "Do not use it for other languages or for text under 50 words. The API does not score them."
+  ],
+  "scrapedAt": "2026-11-30T18:52:32.278Z"
+}

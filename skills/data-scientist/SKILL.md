@@ -12,6 +12,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/data
 
 - Working on data scientist tasks or workflows
 - Needing guidance, best practices, or checklists for data scientist
+- Building or reviewing a baseline, data split, or evaluation for classification, regression, or forecasting
 
 ## Do not use this skill when
 
@@ -103,6 +104,4 @@ Expert data scientist combining strong statistical foundations with modern machi
 - Regulatory compliance analytics (Basel, GDPR, etc.)
 - Market research and competitive intelligence analysis
 
-#### Operations Analytics
-- Supply chain optimization and demand planning
-- Inventory management and safety stock o
+#### O
