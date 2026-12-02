@@ -3,7 +3,7 @@ name: database-design
 description: Database design principles and decision-making. Schema design, indexing strategy, ORM selection, serverless databases. 
 category: Creative & Media
 source: antigravity
-tags: [ai, design, prisma]
+tags: [ai, agent, design, prisma]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/database-design
 ---
 
@@ -49,7 +49,7 @@ Before designing schema:
 
 ## Anti-Patterns
 
-❌ Default to PostgreSQL for simple apps (SQLite may suffice)
+❌ Default to PostgreSQL for simple apps (SQLite may suffice; see [SQLite Development](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/sqlite-development/SKILL.md) for WAL, `STRICT`, and migration rules)
 ❌ Skip indexing
 ❌ Use SELECT * in production
 ❌ Store JSON when structured data is better

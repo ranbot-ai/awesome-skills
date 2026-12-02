@@ -3,7 +3,7 @@ name: codebase-cleanup-refactor-clean
 description: You are a code refactoring expert specializing in clean code principles, SOLID design patterns, and modern software engineering best practices. Analyze and refactor the provided code to improve its qu
 category: Document Processing
 source: antigravity
-tags: [ai, workflow, design, document, security, rag]
+tags: [ai, agent, workflow, design, document, security, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/codebase-cleanup-refactor-clean
 ---
 
@@ -54,6 +54,7 @@ $ARGUMENTS
 ## Resources
 
 - `resources/implementation-playbook.md` for detailed patterns and examples.
+- For Tree-sitter structural search and multi-file AST rewrites, see [ast-grep Codemods](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/ast-grep-codemods/SKILL.md).
 
 ## Limitations
 - Use this skill only when the task clearly matches the scope described above.

@@ -3,7 +3,7 @@ name: data-scientist
 description: Expert data scientist for advanced analytics, machine learning, and statistical modeling. Handles complex data analysis, predictive modeling, and business intelligence. 
 category: Document Processing
 source: antigravity
-tags: [python, api, ai, workflow, design, document, presentation, image, docker, aws]
+tags: [python, api, ai, agent, workflow, design, document, presentation, image, docker]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/data-scientist
 ---
 
