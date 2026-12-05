@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-accessible-list-reordering",
+  "name": "accessible-list-reordering",
+  "slug": "accessible-list-reordering",
+  "description": "Add click and keyboard alternatives to list dragging. Verify order, boundary controls, focus and status after each move.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/accessible-list-reordering",
+  "content": "\n# Accessible list reordering\n\nGive users a way to change list order without dragging. Keep the resulting order, focus and feedback consistent across pointer and keyboard actions.\n\n## When to Use\n\n- Tasks, attachments or dashboard widgets can change position only by dragging.\n- A keyboard user loses focus when a moved row reaches the first or last position.\n- Click, keyboard and drag actions leave different order or status in the interface.\n\n## Prerequisites\n\n- The supported move operations and any group or position constraints.\n- A reusable item identity and a known help or status message for a completed move.\n- Python 3.11, Playwright and installed Chrome for the local example.\n\n## 1. Map drag destinations to accessible actions\n\n1. List what dragging can accomplish, including moves across groups and long distances.\n2. Choose native buttons for adjacent positions, or a named destination chooser when users need to move farther.\n3. Provide a single-pointer path using clicks or taps and verify that keyboard activation reaches the same result.\n\n## 2. Keep the moved item operable\n\n- Route each input method through the same order update and render the new accessible reading order.\n- Keep focus on an available control associated with the moved item. When the previous control becomes disabled at a boundary, put focus on the nearest usable control for that item.\n- Give each move control a visible label and enough item context in its accessible name. Keep disabled boundaries apparent.\n- Report the new position in a concise status message. If persistence can fail, restore the confirmed order and announce the failure through the application's normal status path.\n\n## 3. Test the complete interaction\n\n- Compare the actual item order for drag, simple pointer and keyboard actions from the same initial state.\n- Move an item to a boundary and assert both disabled controls and the focused element after rendering.\n- Try a long move or group change if the original drag interface supports it. Test assistive technology announcements on representative devices when needed.\n\n## Example\n\n[Move the same item three ways](references/verify-reorder-input-parity.md) compares a drag-only list with a list that also accepts a click or keyboard activation. It checks the resulting order, focus and position feedback.\n\n## Limitations\n\n- The fixture covers one short list in Chrome, one adjacent move and one boundary. Real touch devices, assistive technology speech, cross-list movement and persistence need separate tests.\n- A list with filtered or hidden items needs an explicit mapping between visible positions and persisted order.\n\n## Safety and Side Effects\n\nThe example reorders only synthetic items in a browser page. For an existing product, validate the real mutation boundary and its failure feedback before enabling new controls.\n\n## Related Skills and Documentation\n\n- [Better accessibility](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/better-accessibility/SKILL.md) for general keyboard, focus and alternative input guidance.\n- [WCAG dragging movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) for alternatives to dragging.\n- [WCAG status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) for updates that can be announced without moving focus.\n",
+  "tags": [
+    "python",
+    "ai",
+    "agent",
+    "design",
+    "document",
+    "rag",
+    "cro"
+  ],
+  "useCases": [
+    "Tasks, attachments or dashboard widgets can change position only by dragging.",
+    "A keyboard user loses focus when a moved row reaches the first or last position.",
+    "Click, keyboard and drag actions leave different order or status in the interface."
+  ],
+  "scrapedAt": "2026-12-05T15:26:03.672Z"
+}

@@ -20,7 +20,7 @@ if a brand, page or domain appears in an answer, and which sources an answer
 cites.
 
 The server requires a cloro account. Each call uses credits from that account.
-The Free plan gives 500 credits a month.
+The Free plan gives up to 3,000 free credits a month.
 
 Other search skills in this catalog return web results for research. This skill
 returns what AI answers show to users, so it is for AI visibility checks and
@@ -112,6 +112,4 @@ sources. To see the answer that ChatGPT gives without that, set
 Tell the user the total credit cost before you run many calls, for example one
 prompt on three engines in four countries (12 calls). Calls wait for the answer,
 up to about five minutes each. For large or scheduled jobs, point the user to
-cloro's async API instead of a loop of tool calls.
-
-###
+cloro's async API instead of a loop of too

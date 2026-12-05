@@ -2,25 +2,16 @@
   "id": "antigravity-awt-e2e-testing",
   "name": "awt-e2e-testing",
   "slug": "awt-e2e-testing",
-  "description": "AI-powered E2E web testing — eyes and hands for AI coding tools. Declarative YAML scenarios, Playwright execution, visual matching (OpenCV + OCR), platform auto-detection (Flutter/React/Vue), learning DB. Install: npx skills add ksgisang/awt-skill --skill awt -g",
-  "category": "Creative & Media",
+  "description": "Specify and verify a browser scenario for a configured AI Watch Tester or Playwright runner.",
+  "category": "Development & Code Tools",
   "source": "antigravity",
   "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
   "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/awt-e2e-testing",
-  "content": "\n# AWT — AI-Powered E2E Testing (Beta)\n\n> `npx skills add ksgisang/awt-skill --skill awt -g`\n\nAWT gives AI coding tools the ability to see and interact with web applications through a real browser. Your AI designs YAML test scenarios; AWT executes them with Playwright.\n\n## When to Use\n- You need AI-assisted end-to-end testing through a real browser with declarative YAML scenarios.\n- The test flow depends on visual matching, OCR, or platform auto-detection instead of stable DOM selectors.\n- You want an E2E toolchain that can both execute tests and explain failures for AI coding workflows.\n\n## Upstream Advertised Capabilities\n- YAML scenarios → Playwright with human-like interaction\n- Visual matching: OpenCV template + OCR (no CSS selectors needed)\n- Platform auto-detection: Flutter, React, Next.js, Vue, Angular, Svelte\n- Structured failure diagnosis with investigation checklists\n- Learning DB: failure→fix patterns in SQLite\n- 5 AI providers: Claude, OpenAI, Gemini, DeepSeek, Ollama\n- Skill Mode: no extra AI API key needed\n\n## Execution Boundary\n\nThis entrypoint does not bundle the AWT runtime or its YAML schema. Inspect the selected upstream revision and actual installed commands before authoring a scenario. The installation command above is an upstream option, not permission to change global skills. Prefer an explicitly authorized project-scoped installation.\n\nConfirm the target environment, test accounts, permitted browser actions and data retention. A checkout test can place orders or send notifications; use an isolated fixture environment and inspect effects before execution. Do not send screenshots, credentials or application data to a cloud provider without authorization. Record the actual scenario, runtime/version, observed result and artifact paths. If runtime is absent, return a draft and mark execution pending rather than inventing a pass.\n\n## Links\n- Main repo: https://github.com/ksgisang/AI-Watch-Tester\n- Skill repo: https://github.com/ksgisang/awt-skill\n- Cloud demo: https://ai-watch-tester.vercel.app\n\nBuilt with the help of AI coding tools — and designed to help AI coding tools test better.\n\nActively developed by a solo developer at AILoopLab. Feedback welcome!\n\n## Example\n\n**User request:**\n\n> Create and run a declarative browser test for the checkout flow, including visual assertions and a clear failure report.\n\n## Limitations\n- Use this skill only when the task clearly matches the scope described above.\n- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.\n- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.\n",
+  "content": "\n# Awt E2E Testing\n\n## When to Use\n\nSpecify and verify a browser scenario for a configured AI Watch Tester or Playwright runner.\n\n## Workflow\n\n1. Define the starting URL, environment, test account or fixture, user action and observable expected result. Isolate checkout, mail and account mutations behind local or approved test fixtures.\n2. If AWT is configured, inspect its installed scenario schema and runner help before translating the scenario. Otherwise keep a manual reproduction or use the project's Playwright harness with role and label locators.\n3. Verify both the primary result and failure behavior. For a failed run, record the failing assertion, fixture state and available trace or screenshot. Distinguish application failures from missing fixtures and unavailable test environments.\n\n## Example\n\nWith an unauthenticated fixture, submit a form with one invalid field. Verify that focus moves to the error and the form stays unsubmitted.\n\n## Limitations\n\nProvider-specific actions need the corresponding configured tool and authorization. Report any unavailable source or operation.\n\nUpstream project: https://github.com/ksgisang/awt-skill\n",
   "tags": [
-    "react",
-    "api",
-    "claude",
     "ai",
-    "workflow",
-    "template",
-    "design"
+    "workflow"
   ],
-  "useCases": [
-    "You need AI-assisted end-to-end testing through a real browser with declarative YAML scenarios.",
-    "The test flow depends on visual matching, OCR, or platform auto-detection instead of stable DOM selectors.",
-    "You want an E2E toolchain that can both execute tests and explain failures for AI coding workflows."
-  ],
+  "useCases": [],
   "scrapedAt": "2026-03-17T07:14:54.180Z"
 }

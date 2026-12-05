@@ -2,19 +2,16 @@
   "id": "antigravity-codex-review",
   "name": "codex-review",
   "slug": "codex-review",
-  "description": "Professional code review with auto CHANGELOG generation, integrated with Codex AI. Use when you want professional code review before commits, you need automatic CHANGELOG generation, or reviewing large-scale refactoring.",
+  "description": "Review a concrete code change for reproducible defects and prepare an evidence-based changelog entry.",
   "category": "Development & Code Tools",
   "source": "antigravity",
   "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
   "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/codex-review",
-  "content": "\n# codex-review\n\n## Overview\nProfessional code review with auto CHANGELOG generation, integrated with Codex AI\n\n## When to Use\n- When you want professional code review before commits\n- When you need automatic CHANGELOG generation\n- When reviewing large-scale refactoring\n\n## Installation\n```bash\nnpx skills add -g BenedictKing/codex-review\n```\n\n## Step-by-Step Guide\n1. This entrypoint does not bundle the upstream integration. Inspect a selected upstream revision and authorize installation scope before using the installation option above.\n2. Ensure Codex CLI is installed\n3. Use `/codex-review` only when the installed host exposes it. Pin repository/base/head and inspect the net diff directly; return findings with exact trigger, location and evidence. A generated CHANGELOG must match the actual diff and must not rewrite unrelated release history.\n\n## Examples\nSee [GitHub Repository](https://github.com/BenedictKing/codex-review) for examples.\n\n## Best Practices\n- Keep CHANGELOG.md in your project root\n- Use conventional commit messages\n\n## Troubleshooting\nSee the GitHub repository for troubleshooting guides.\n\n## Related Skills\n- context7-auto-research, tavily-web, exa-search, firecrawl-scraper\n\n## Limitations\n- An automated reviewer is advisory, not merge approval. Confirm provider/data/cost scope before sending private source externally; no implicit commit, push or publication.\n- Use this skill only when the task clearly matches the scope described above.\n- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.\n- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.\n",
+  "content": "\n# Codex Review\n\n## When to Use\n\nReview a concrete code change for reproducible defects and prepare an evidence-based changelog entry.\n\n## Workflow\n\n1. Record the base and head. Inspect the diff, changed call sites and applicable repository instructions. If an authorized Codex review tool is available, pass it the explicit revision range and request findings with paths, impact and reproduction.\n2. Verify each candidate defect against the changed code and a concrete input. Prioritize user-visible regressions and omit style-only findings unless they break a stated rule.\n3. Return findings with path and line, trigger, impact and suggested correction. Derive a changelog entry from verified user-visible behavior and mark unrun checks. Keep changelog edits and external posting within the user's authorized scope.\n\n## Example\n\nReview a change that retries requests after timeout. Trace the retry through the write path and report a defect if the same input can create duplicate records.\n\n## Limitations\n\nProvider-specific actions need the corresponding configured tool and authorization. Report any unavailable source or operation.\n\nUpstream project: https://github.com/BenedictKing/codex-review\n",
   "tags": [
-    "ai"
+    "ai",
+    "workflow"
   ],
-  "useCases": [
-    "When you want professional code review before commits",
-    "When you need automatic CHANGELOG generation",
-    "When reviewing large-scale refactoring"
-  ],
+  "useCases": [],
   "scrapedAt": "2026-01-26T13:17:39.700Z"
 }
