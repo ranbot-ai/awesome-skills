@@ -1,0 +1,23 @@
+{
+  "id": "antigravity-csvw-metadata-contract-testing",
+  "name": "csvw-metadata-contract-testing",
+  "slug": "csvw-metadata-contract-testing",
+  "description": "Check two saved CSVW-profile tables for required typed cells, duplicate primary keys and unmatched or ambiguous foreign keys.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/csvw-metadata-contract-testing",
+  "content": "\n# CSVW Metadata Contract Testing\n\n## Overview\n\nCatch typed cell and key regressions before a tabular export is converted to RDF or passed downstream. The result applies to the supplied evidence and the selected profile.\n\n## When to Use\n\n- Use when a CSV export with a declared metadata contract develops invalid typed values or foreign keys after an upstream change.\n- Check the resulting RDF constraints with a separate SHACL fixture when the conversion is in scope.\n\n## Prerequisites\n\nSupply two local CSV strings and their reviewed projected CSVW 2015 column, datatype, null, primary-key and foreign-key metadata. The harness uses Python 3.12 and its standard library. Use [the verification reference](references/verification.md) for the input contract and runnable block.\n\n## How It Works\n\n### 1. Establish the inputs\n\nRead the explicit local tables and project the selected column metadata. Preserve column order, declared null tokens and CSV dialect assumptions.\n\n### 2. Perform the task\n\nParse bounded rows. Compare typed values for uniqueness and references, so supported integer values with distinct lexical forms can still match.\n\n### 3. Verify the result\n\nReport table, row and column indexes for applicable findings. Review the converter's actual RDF output independently.\n\n## Examples\n\nAn orders export references customer 3, but its accompanying customer export has only customer 2. The illustrative expected result is `foreign_key_match_count` with count zero. Run `python -I verify.py --self-test` on the extracted reference. Audit the selected fixture or evidence with `python -I verify.py --audit evidence.json`.\n\n## Limitations\n\n- Profile uses one header row, comma delimiter, singly terminated records, doubled quotes, no trim, one null marker per column and only string, integer and boolean datatypes. Quoted multiline records and full CSVW dialect processing are outside scope.\n- The tool accepts a projected schema with one single-column key per table and one single-column reference. It does not process JSON-LD contexts, schema discovery, RDF conversion or compound keys.\n- The W3C CSVW 2015 recommendations define typed cells and key constraints. Exact headers and non-null single-column primary keys are fixture choices.\n\n## Safety and side effects\n\nRead the caller's local JSON capture only. No spreadsheet opening, formula evaluation, metadata discovery or network fetching occurs.\n\n## Sources and related skills\n\n- [W3C CSVW Metadata Vocabulary, Recommendation 17 December 2015](https://www.w3.org/TR/2015/REC-tabular-metadata-20151217/)\n- [W3C Tabular Data Model, Recommendation 17 December 2015](https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/)\n- [data-engineer](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/data-engineer/SKILL.md)\n- [database-design](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/database-design/SKILL.md)\n",
+  "tags": [
+    "python",
+    "ai",
+    "agent",
+    "design",
+    "spreadsheet"
+  ],
+  "useCases": [
+    "Use when a CSV export with a declared metadata contract develops invalid typed values or foreign keys after an upstream change.",
+    "Check the resulting RDF constraints with a separate SHACL fixture when the conversion is in scope."
+  ],
+  "scrapedAt": "2026-12-06T15:36:02.781Z"
+}

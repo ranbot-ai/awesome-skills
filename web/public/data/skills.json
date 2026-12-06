@@ -4094,6 +4094,54 @@
       "scrapedAt": "2026-03-01T06:55:33.713Z"
     },
     {
+      "id": "antigravity-android-apk-split-signing-consistency-audit",
+      "name": "android-apk-split-signing-consistency-audit",
+      "slug": "android-apk-split-signing-consistency-audit",
+      "description": "Check captured APK package names, version codes and verified signer SHA-256 sets for one split install session and selected API level.",
+      "category": "Development & Code Tools",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/android-apk-split-signing-consistency-audit",
+      "content": "\n# Android APK Split Signing Consistency Audit\n\n## Overview\n\nEvaluate one new split install's identity and distinguish absent signature evidence from a verified signer mismatch. The result applies to the supplied evidence and the selected profile.\n\n## When to Use\n\n- Use when a base and configuration split were signed in different pipeline stages or a captured split install reports an identity mismatch.\n- Review device-target coverage and App Links identity independently where those requirements apply.\n\n## Prerequisites\n\nSupply final APK metadata and verification evidence for one API level, 33 or 34. For a separately authorized trusted tool run, apksigner from Build Tools 35.0.1 supports verify --print-certs --min-sdk-version N --max-sdk-version N on each explicitly selected APK. The harness uses Python 3.12 and its standard library. Use [the verification reference](references/verification.md) for the input contract and runnable block.\n\n## How It Works\n\n### 1. Establish the inputs\n\nIdentify the final package, intended version code and API level. Capture each APK's manifest split name, full version code and the same tool/API level's verified certificate fingerprints.\n\n### 2. Perform the task\n\nRequire one base and unique split names. Compare the package and version to the release plan and each verified split signer set to the verified base signer set.\n\n### 3. Verify the result\n\nRecord missing, failed and inconsistent evidence distinctly. Confirm a real installation separately when approved and needed.\n\n## Examples\n\nA trusted verification record reports two certificates for the base and only one for a config split. The illustrative expected result is a verified signer set mismatch on that split. Run `python -I verify.py --self-test` on the extracted reference. Audit the selected fixture or evidence with `python -I verify.py --audit evidence.json`.\n\n## Limitations\n\n- One API 33 or 34 snapshot is compared as a new session. The audit excludes key rotation eligibility, upgrade lineage, v4 incremental install, Play processing and mixed API bands.\n- Fingerprint equality only compares the supplied verification results. The harness does not verify APK signatures or parse package manifests.\n- Android PackageInstaller requires matching package, version and signing certificates, unique split names and a single base. The expected release identity is project policy.\n\n## Safety and side effects\n\nRead saved metadata only. No signing, keys, application install, network or device connection is required.\n\n## Sources and related skills\n\n- [Android platform PackageInstaller session requirements](https://developer.android.com/reference/android/content/pm/PackageInstaller.Session)\n- [Android 14 APK install identity enforcement](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-14.0.0_r1/services/core/java/com/android/server/pm/PackageInstallerSession.java)\n- [Android SDK apksigner](https://developer.android.com/tools/apksigner)\n- [mobile-developer](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/mobile-developer/SKILL.md)\n- [mobile-security-coder](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/mobile-security-coder/SKILL.md)\n",
+      "tags": [
+        "python",
+        "api",
+        "ai",
+        "agent",
+        "security",
+        "rag"
+      ],
+      "useCases": [
+        "Use when a base and configuration split were signed in different pipeline stages or a captured split install reports an identity mismatch.",
+        "Review device-target coverage and App Links identity independently where those requirements apply."
+      ],
+      "scrapedAt": "2026-12-06T15:29:20.780Z"
+    },
+    {
+      "id": "antigravity-android-app-link-association-audit",
+      "name": "android-app-link-association-audit",
+      "slug": "android-app-link-association-audit",
+      "description": "Compare saved Android App Link filters and local Digital Asset Links statements with the final release application ID and signing fingerprint.",
+      "category": "Document Processing",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/android-app-link-association-audit",
+      "content": "\n# Android App Link Association Audit\n\n## Overview\n\nCheck that each intended literal HTTPS host has a saved association statement matching the shipped app identity. The result applies to the supplied evidence and the selected profile.\n\n## When to Use\n\n- Use when app links are intended to be verified but a site lists a debug certificate or Play upload key instead of the app signing certificate.\n- Use verified release signatures as an independent source for the fingerprint when available.\n\n## Prerequisites\n\nSupply projected released manifest filters and saved assetlinks.json statements per host, plus the shipped app ID and public SHA-256 signing fingerprint. The harness uses Python 3.12 and its standard library. Use [the verification reference](references/verification.md) for the input contract and runnable block.\n\n## How It Works\n\n### 1. Establish the inputs\n\nCollect the released manifest filter action, categories, HTTPS host and autoVerify flag. Obtain the shipped certificate fingerprint from authorized release evidence. Capture each intended host's association document independently.\n\n### 2. Perform the task\n\nFind a statement for the literal host with the handle_all_urls relation, Android app namespace, exact app ID and matching public fingerprint. Preserve missing capture separately.\n\n### 3. Verify the result\n\nReport filter indexes and whether the selected statement matches. Treat device verification status and served HTTPS metadata as independent observations.\n\n## Examples\n\nA saved host document lists the upload signer while the shipped app uses a different Play App Signing certificate. The illustrative expected result is `release_identity_unassociated` for that filter. Run `python -I verify.py --self-test` on the extracted reference. Audit the selected fixture or evidence with `python -I verify.py --audit evidence.json`.\n\n## Limitations\n\n- Supports literal HTTPS host projection for Android API 31 through 34. Wildcard or IDN transformation, route matching, redirects, certificates for upgrades and dynamic Android 15 App Links are outside scope.\n- This local match cannot establish whether a host serves the capture, is reachable or has verified successfully on a device.\n- The Digital Asset Links relation and target fields identify the app. Requiring the selected manifest flag profile is a fixture policy.\n\n## Safety and side effects\n\nThe audit does not fetch a host, publish association files, connect to ADB or access a keystore. Use redacted authorized captures.\n\n## Sources and related skills\n\n- [Digital Asset Links v1 statement syntax](https://developers.google.com/digital-asset-links/v1/statements)\n- [Android Developers App Links and Play signing](https://developer.android.com/training/app-links/configure-assetlinks)\n- [Android 12 host verification behavior](https://developer.android.com/training/app-links/verify-applinks)\n- [mobile-developer](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/mobile-developer/SKILL.md)\n- [mobile-security-coder](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/mobile-security-coder/SKILL.md)\n",
+      "tags": [
+        "python",
+        "api",
+        "ai",
+        "agent",
+        "document",
+        "security"
+      ],
+      "useCases": [
+        "Use when app links are intended to be verified but a site lists a debug certificate or Play upload key instead of the app signing certificate.",
+        "Use verified release signatures as an independent source for the fingerprint when available."
+      ],
+      "scrapedAt": "2026-12-06T15:29:21.450Z"
+    },
+    {
       "id": "antigravity-android-cli",
       "name": "android-cli",
       "slug": "android-cli",
@@ -4170,6 +4218,29 @@
         "Use when setting up Navigation with type safety."
       ],
       "scrapedAt": "2026-02-23T07:14:08.498Z"
+    },
+    {
+      "id": "antigravity-android-split-install-coverage-audit",
+      "name": "android-split-install-coverage-audit",
+      "slug": "android-split-install-coverage-audit",
+      "description": "Compare a saved device-targeted APK selection with the expected base, required module and single-ABI coverage for a release fixture.",
+      "category": "Development & Code Tools",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/android-split-install-coverage-audit",
+      "content": "\n# Android Split Install Coverage Audit\n\n## Overview\n\nCompare the selected APK IDs from a device-targeted split set with an independent, explicit coverage plan. The result applies to the supplied evidence and the selected profile.\n\n## When to Use\n\n- Use when a release extracted for a chosen device appears to omit the base, a required feature master or its native ABI split.\n- Verify the resulting split identities and certificates independently before treating the selected set as cohesive.\n\n## Prerequisites\n\nSupply a bundletool 1.18.2 release snapshot, the test device SDK and single selected ABI, the known split inventory and an independently declared list of required modules. The harness uses Python 3.12 and its standard library. Use [the verification reference](references/verification.md) for the input contract and runnable block.\n\n## How It Works\n\n### 1. Establish the inputs\n\nRecord the checked-in device spec and the required module delivery and ABI plan. For trusted APK sets in an isolated workspace, bundletool extract-apks accepts --apks, --device-spec and --output-dir. Save its resulting APK IDs after reviewing access and extraction limits.\n\n### 2. Perform the task\n\nProject the release inventory to one master and at most one config split per module and ABI. Compare the supplied selected set with the contract for the SDK and ABI.\n\n### 3. Verify the result\n\nReport a missing package target separately from a target that exists but was omitted. Record unexpected exact selections and keep the device profile with the result.\n\n## Examples\n\nA device fixture expects arm64-v8a, but the selection has the base master and the x86_64 split. The illustrative expected result is one missing required split and one unexpected split. Run `python -I verify.py --self-test` on the extracted reference. Audit the selected fixture or evidence with `python -I verify.py --audit evidence.json`.\n\n## Limitations\n\n- This fixture models SDK 21 through 35 and one selected ABI, with a closed set of modules and explicit ABI requirements. Density, locale, universal APK, dynamic delivery, dependency ordering and ABI preference fallback require additional evidence.\n- The comparison assumes independently captured inventory and requirements. Bundletool selection and installation remain separate checks.\n- Bundletool 1.18.2 supplies device-targeted extraction. Exact expected members are a declared project policy for this fixture.\n\n## Safety and side effects\n\nDefault to saved metadata. The harness does not open or unpack APK sets, run Java or ADB, read signing keys or install applications.\n\n## Sources and related skills\n\n- [Google bundletool 1.18.2 source and release](https://github.com/google/bundletool/releases/tag/1.18.2)\n- [Android Developers device-targeted APK sets](https://developer.android.com/tools/bundletool#extract_apks)\n- [mobile-developer](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/mobile-developer/SKILL.md)\n- [mobile-security-coder](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/mobile-security-coder/SKILL.md)\n",
+      "tags": [
+        "python",
+        "ai",
+        "agent",
+        "security",
+        "rag"
+      ],
+      "useCases": [
+        "Use when a release extracted for a chosen device appears to omit the base, a required feature master or its native ABI split.",
+        "Verify the resulting split identities and certificates independently before treating the selected set as cohesive."
+      ],
+      "scrapedAt": "2026-12-06T15:29:23.968Z"
     },
     {
       "id": "antigravity-android-ui-journey-testing",
@@ -4695,9 +4766,8 @@
       "source": "antigravity",
       "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
       "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/antigravity-maintainer-batch-release",
-      "content": "\n# Antigravity Maintainer Batch Release\n\n## When to Use\n\nUse for AAS maintainer sweeps, PR repairs and merge batches, runtime/catalog releases, installed maintainer-skill alignment, and public deployment verification. Ordinary contributors do not need maintainer privileges.\n\n## Operating sequence\n\n1. Preserve dirty work. Use an isolated current-main checkout. Read the exact-base AGENTS.md, `.github/MAINTENANCE.md`, `package.json`, and [maintenance contract](references/maintenance-contract.md). Mandatory tools must exist on that base; never import retired procedures from another checkout.\n2. For a source PR batch, inventory its PR numbers, start `npm run maintenance:cycle -- start` on clean current main before content analysis/review, and follow the [complete cycle](references/maintenance-cycle.md). The runner measures source maintenance without a release; finish it before release preparation. For a release-only task or a sweep with no PRs, start an explicit empty cycle with `--prs none` and verify it before preparation. Triage the full authorized scope. Repair source PRs, run the component plan, review the entire tracked `skills/<skill-id>/**` subtree, and inspect relevant advisories. Do not substitute a heuristic score for semantic review.\n3. Use `maintenance:cycle merge`, which delegates to `merge:batch`, or invoke `npm run merge:batch` directly when no source cycle applies. These share the sole merge authority; do not run both for the same merge. Keep strict protected main and admin enforcement. Safe analysis may precede review; merge still requires current checks and either real Tessl review or exact-head maintainer attestation. Private signed receipts may reuse unchanged content/context review. Preserve owner-only sensitive-change and protected-base fork-ledger restrictions.\n4. Use guided intake to collect all blockers, then resume with a private external `--state-dir`. Record each blocker once; after two equivalent unproductive checks, continue independent work. Re-fetch PR state and protection every time. Continue independent PRs after a blocked PR; report failures. Follow the cycle reference’s deterministic failure codes and bounded read retries. Never repeat a write with an unknown outcome, steal an active state lock, or reuse stale CI evidence. Do not rewrite PR metadata, automatically retry base drift, or use GitHub auto-merge.\n5. Ordinary source merges generate ephemeral validation state only. Tracked distribution snapshots and contributor credits refresh in the protected release PR; no ordinary canonical-sync PR is required. The trusted-base owner-only contract permits narrow no-release lockfile replica repairs and Codex marketplace manifest hotfixes. Other generated paths stay release-owned.\n6. Before an authorized publication attempt, run `release:rehearse -- X.Y.Z --state-dir /absolute/private/completed-cycle` on a clean committed descendant of verified main (including a topic branch for diagnosis). This runs the shared local candidate pipeline in a disposable clone without pushing, tagging, publishing or modifying the source/cycle state; see the full local rehearsal contract. A passing rehearsal does not authorize publication. Use the private `--candidate-dir` receipt/promotion flow in the contract to preserve the tested commit and avoid repeating local preparation when its exact source and toolchain remain current. When authorized, use `release:prepare` and `release:publish`. Preparation creates the local release commit, packs its exact sealed tree, runs the complete test suite against that candidate, and pushes only if it passes; do not duplicate its suite with diagnostic preflight. Merge the prepared release PR through protection. Create or reuse the tag, wait for the immutable candidate, then publish and verify the exact npm bytes. Create the GitHub Release only after npm succeeds; Pages then consumes the same tested bytes unchanged. Main may advance while the released commit remains protected ancestry.\n7. For compatible catalog-only publication, use the independent catalog workflow and immutable revision/SRI. Preserve offline operation, rollback and agent-owned selection. Do not bump or republish runtime just to update catalog data.\n8. Finish a source batch with `maintenance:cycle verify` on exact main CI/CodeQL after all other source-cycle actions. Outside the owner-only exceptions, public distribution snapshots remain at the last release. For releases, complete the full-release-alignment gate in the contract, including actual public bytes and live surfaces. Report personal MCP configuration and session reload separately. Update installed maintainer skills from the adopted canonical source, preserving unrelated installations.\n\nUse the release entry template at the top of the repository's `CHANGELOG.md` for new runtime releases. Preparation and rehearsal validate the target entry before creating a release branch. GitHub publication and the site build use the same changelog entry.\n\nWhen",
+      "content": "\n# Antigravity Maintainer Batch Release\n\n## When to Use\n\nUse for AAS maintainer sweeps, PR repairs and merge batches, runtime/catalog releases, installed maintainer-skill alignment, and public deployment verification. Ordinary contributors do not need maintainer privileges.\n\n## Operating sequence\n\n1. Preserve dirty work. Use an isolated current-main checkout. Read the exact-base AGENTS.md, `.github/MAINTENANCE.md`, `package.json`, and [maintenance contract](references/maintenance-contract.md). Mandatory tools must exist on that base; never import retired procedures from another checkout.\n2. For a source batch, inventory the full PR scope and start `npm run maintenance:cycle -- start` before content review. Follow the [cycle guide](references/maintenance-cycle.md) for intake, private state, bounded continuation and timing. Record blockers once and continue independent PRs. Stop on uncertain writes and reconcile the outcome before resuming.\n3. Review the complete tracked `skills/<skill-id>/**` tree for each affected skill, including provenance, safety and limitations. Merge requires current checks and real Tessl review or maintainer attestation at the full head SHA. Private signed receipts apply only to unchanged content and context. Follow the contract for owner-only changes and protected-base fork exceptions.\n4. Keep main PR-only with strict protection and admin enforcement. `npm run merge:batch` is the sole authority for fork-run approval and merging. `maintenance:cycle merge` delegates to it. Use the direct command when no source cycle applies. Do not retry base drift automatically, rewrite PR metadata or use GitHub auto-merge.\n5. On strict main, use `npm run pr:consolidate` for [three or more independent, conflict-free PRs](references/maintenance-cycle.md#consolidate-three-or-more-reviewed-prs) after intake and full-head review. Preserve original heads and contributor attribution, review and validate the assembled head, and land it through `merge:batch`. Follow the cycle guide for release changelog placement. After the batch merges, close its exact-head originals with `maintenance:cycle close-consolidated --batch-pr <N>`.\n6. Verify source cycles on exact protected main CI/CodeQL. Source merges use ephemeral snapshots. Tracked distributions, mirrors and generated credits refresh in the release PR, subject to the contract's narrow owner-only lockfile replica and Codex marketplace exceptions. Adopt installed skill changes from the merged canonical source.\n\nUse `maintenance:doctor` before triage. Follow the [cycle guide](references/maintenance-cycle.md) for private signed receipts, guarded branch alignment and bounded read retries. Re-fetch PR state and protection on resume. Never steal an active state lock or reuse stale CI evidence. The coordinator uses the existing protected merge gate when a fork workflow awaits approval.\n\n## Mandatory release cycle barrier\n\nBefore authorized `release:prepare`, verify the full recorded cycle on exact current main. Each PR must be merged through protection or closed with a substantive owner rationale posted before closure and bound to its exact head. Blocked or reopened PRs prevent release. Record a release-only cycle explicitly with `--prs none`. Follow the [barrier proof requirements](references/maintenance-contract.md#mandatory-release-cycle-barrier) and the contract's isolated `release:rehearse` and candidate promotion procedures.\n\nUse the changelog release template and merge the prepared release PR through protection. Publish from its immutable merged commit after exact CI/CodeQL and a successful complete candidate. GitHub Release and Pages are the default target. Run `release:publish` and the [resumable release finalizer](references/release-finalization.md) for Pages, both legacy passes and hosted verification. Use `--publish-npm` and `--target npm` only with explicit npm authorization. Default `github-site` verification reports npm and registry-backed local hosts as `not-requested`.\n\nComplete the full-release-alignment gate against the immutable commit and its actual public bytes, even if main advances. Report authorized MCP configuration changes and actual session reload separately. Use the contract's independent pinned revision and SRI workflow for compatible catalog-only updates.\n\nBefore publication, follow the contract's complete local rehearsal and private candidate promotion path. Preparation packs the committed sealed tree, tests that candidate and pushes only after success. The tag pipeline must validate the exact commit and produce the immutable artifact consumed by Pages. Rehearsal has no publication authority.\n\n## Examples\n\nPrepare safe analyses without merging:\n\n```sh\nnpm run merge:batch -- --prs 123,124 --prepare-only\n```\n\nAfter actual semantic review, persist the evidence and merge:\n\n```sh\nnpm run merge:batch -- --prs 123,124 --state-dir /absolute/private/state --reviewed-head FULL_40_CHARACTER_SHA --reviewer maintainer --review-evidence 'Complete bun",
       "tags": [
-        "node",
         "markdown",
         "api",
         "mcp",
@@ -4706,7 +4776,8 @@
         "workflow",
         "template",
         "document",
-        "security"
+        "security",
+        "rag"
       ],
       "useCases": [],
       "scrapedAt": "2026-07-19T08:27:38.550Z"
@@ -6918,6 +6989,30 @@
       ],
       "useCases": [],
       "scrapedAt": "2026-01-29T06:58:02.082Z"
+    },
+    {
+      "id": "antigravity-asyncapi-v3-operation-contract-testing",
+      "name": "asyncapi-v3-operation-contract-testing",
+      "slug": "asyncapi-v3-operation-contract-testing",
+      "description": "Verify one AsyncAPI 3.0.0 operation's declared channel message references and check that each supplied JSON payload matches exactly one message.",
+      "category": "Document Processing",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/asyncapi-v3-operation-contract-testing",
+      "content": "\n# AsyncAPI v3 Operation Contract Testing\n\n## Overview\n\nReview one event operation's declared message contract and detect cross-channel references or ambiguous valid payloads before integration. The result applies to the supplied evidence and the selected profile.\n\n## When to Use\n\n- Use when a producer emits samples that may match several message schemas or a selected operation refers to a different channel's messages.\n- Verify broker reconnect and delivery behavior separately using a saved transport transcript.\n\n## Prerequisites\n\nSupply a minimal local AsyncAPI 3.0.0 JSON document for one selected operation and a bounded array of representative JSON payloads. The harness uses Python 3.12 and its standard library. Use [the verification reference](references/verification.md) for the input contract and runnable block.\n\n## How It Works\n\n### 1. Establish the inputs\n\nSelect the operation and its root channel. Preserve actual local JSON Pointer references and the declared message names. Use independent samples for each intended message.\n\n### 2. Perform the task\n\nCheck that channel and message references are in scope, then test each payload against the supported primitive object schemas. Require exactly one match.\n\n### 3. Verify the result\n\nReport the sample or reference index with its finding. Use a full AsyncAPI validator independently for the complete specification and any omitted message headers or bindings.\n\n## Examples\n\nTwo message payload schemas accept the same device-ready fixture without any distinguishing const. The illustrative expected result is `payload_message_match_count` with count two. Run `python -I verify.py --self-test` on the extracted reference. Audit the selected fixture or evidence with `python -I verify.py --audit evidence.json`.\n\n## Limitations\n\n- This restricted inline schema profile covers only the payload and supports flat string, integer and boolean fields, const, required and additionalProperties. The message objects in the profile contain payload only.\n- YAML, remote or percent-encoded references, components, nested schemas, bindings, traits, replies and schema dialect discovery are outside scope.\n- AsyncAPI 3.0.0 defines operation message ownership and the exact-one requirement. The accepted JSON keywords and reference profile limit the verification.\n\n## Safety and side effects\n\nRead the supplied JSON from a stable local directory. The verifier follows only its supported document-local references and makes no network or broker calls.\n\n## Sources and related skills\n\n- [AsyncAPI specification 3.0.0 Operation Object](https://www.asyncapi.com/docs/reference/specification/v3.0.0#operationObject)\n- [RFC 6901 JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901)\n- [api-documenter](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/api-documenter/SKILL.md)\n- [event-sourcing-architect](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/event-sourcing-architect/SKILL.md)\n",
+      "tags": [
+        "python",
+        "api",
+        "ai",
+        "agent",
+        "document",
+        "cro"
+      ],
+      "useCases": [
+        "Use when a producer emits samples that may match several message schemas or a selected operation refers to a different channel's messages.",
+        "Verify broker reconnect and delivery behavior separately using a saved transport transcript."
+      ],
+      "scrapedAt": "2026-12-06T15:30:25.319Z"
     },
     {
       "id": "antigravity-atelier-ui",
@@ -16823,6 +16918,34 @@
       "scrapedAt": "2026-03-07T06:53:28.261Z"
     },
     {
+      "id": "antigravity-city2graph",
+      "name": "city2graph",
+      "slug": "city2graph",
+      "description": "Build, combine, and analyse urban and spatial networks in Python with City2Graph: streets, morphology, GTFS/OSM transit, OD flows, proximity, and PyG.",
+      "category": "Business & Marketing",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/city2graph",
+      "content": "\n# City2Graph\n\nCity2Graph (`import city2graph as c2g`) turns geospatial and tabular data into graphs stored as ordinary GeoDataFrames, so that every result can be filtered, joined, mapped, and exported. One set of functions covers streets, buildings, public transport, zones, points, and flows, and the layers can be joined into one graph.\n\n## When to Use\n\nUse it when the question depends on how places are **connected**: along streets, by public transport, by shared borders, by closeness, or by movement of people and goods.\n\nChoose another approach for:\n\n- Map layers, overlays, and joins with no network: GeoPandas alone is enough.\n- Turn-by-turn directions, live traffic, or the exact itinerary for one departure time. City2Graph uses average travel times and frequencies.\n- Raster data and satellite imagery.\n- Social, citation, or other graphs without coordinates: use NetworkX or PyTorch Geometric directly.\n\n## Install\n\n```bash\npip install city2graph              # core: GeoPandas, NetworkX, rustworkx, DuckDB\npip install matplotlib              # static maps\npip install \"city2graph[cpu]\"       # optional: PyTorch Geometric conversion\n```\n\nThis skill was tested with City2Graph 1.2.0. Check with `python -c \"import city2graph; print(city2graph.__version__)\"`, and use `help(c2g.<function>)` if another version behaves differently.\n\n## Find the right function\n\nCity2Graph has eight modules, and each has one reference file. All functions are called as `c2g.<function>`. Start from the data, choose the relation, then choose the analysis or output. Any row of one table can be combined with any row of the next.\n\n### 1. Data at hand\n\n| Starting point | Load | Before building a graph | Read |\n| :--- | :--- | :--- | :--- |\n| Roads, buildings, parcels, zones, or facilities in any GIS file or table | `gpd.read_file(...)` | `.to_crs(<projected CRS>)`, and `.explode(ignore_index=True)` for roads | [data](references/data.md) |\n| **Overture Maps**, open data worldwide: roads, buildings, places, land use, water, administrative areas | `load_overture_data(area=..., types=[...])` | `process_overture_segments(...)` for roads | [data](references/data.md) |\n| GTFS feed | `load_gtfs(\"feed.zip\")` | Choose one date and a time window | [transportation](references/transportation.md) |\n| Public transport without a feed, from OpenStreetMap | `load_osm_transport(place_name=..., modes=[...])` | Read the assumptions in `get_gtfs_summary(con)` | [transportation](references/transportation.md) |\n| Planned routes in tables | `create_gtfs({...}, headway_secs=...)` | Give stops in running order | [transportation](references/transportation.md) |\n| Shared bikes or scooters | `load_gbfs(\"folder/\")` | Build points from the station table | [transportation](references/transportation.md) |\n| Origin-destination table or matrix | `pd.read_csv(...)` | Matching zone polygons or points | [mobility](references/mobility.md) |\n| A spatial NetworkX graph | `nx_to_gdf(graph)` | Confirm the CRS | [utils](references/utils.md) |\n\nSources can be mixed, for example local facilities on Overture streets with an agency GTFS feed. Reproject everything to the same CRS first.\n\n### 2. Relation to represent\n\n| Relation | Function | Read |\n| :--- | :--- | :--- |\n| Streets that meet at junctions | `segments_to_graph` | [morphology](references/morphology.md) |\n| Buildings, the space around them, and streets | `morphological_graph`, `morphological_graphs` for several radii | [morphology](references/morphology.md) |\n| Streets as nodes | `dual_graph` | [utils](references/utils.md) |\n| Stops linked by services | `travel_summary_graph` | [transportation](references/transportation.md) |\n| Movement between places | `od_matrix_to_graph` | [mobility](references/mobility.md) |\n| Zones or parcels that share a border | `contiguity_graph` | [proximity](references/proximity.md) |\n| Points near each other, by straight line or along streets | `knn_graph`, `fixed_radius_graph`, `delaunay_graph`, `gabriel_graph`, `relative_neighborhood_graph`, `euclidean_minimum_spanning_tree`, `waxman_graph` | [proximity](references/proximity.md) |\n| Features of different layers near each other | `bridge_nodes` | [proximity](references/proximity.md) |\n| Points inside polygons | `group_nodes` | [proximity](references/proximity.md) |\n| Indirect links through other layers | `add_metapaths`, `add_metapaths_by_weight` | [metapath](references/metapath.md) |\n\n### 3. Analysis or output\n\n| Question or target | Function | Read |\n| :--- | :--- | :--- |\n| How far, or how long, to the nearest facilities? | `network_costs` (table), `network_cost_matrix` (sparse) | [utils](references/utils.md) |\n| What can be reached within a distance or time? | `create_isochrone` | [utils](references/utils.md) |\n| The same by walking and public transport | Layers joined with `bridge_nodes`, then the two rows above | [transportation](references/transportation.md) |\n| Which streets, stops, or zones matter most? | `gdf_to_nx`, a NetworkX measure, then ",
+      "tags": [
+        "python",
+        "node",
+        "api",
+        "ai",
+        "workflow",
+        "image",
+        "rag",
+        "cro"
+      ],
+      "useCases": [
+        "Map layers, overlays, and joins with no network: GeoPandas alone is enough.",
+        "Turn-by-turn directions, live traffic, or the exact itinerary for one departure time. City2Graph uses average travel times and frequencies.",
+        "Raster data and satellite imagery.",
+        "Social, citation, or other graphs without coordinates: use NetworkX or PyTorch Geometric directly."
+      ],
+      "scrapedAt": "2026-12-06T15:33:49.871Z"
+    },
+    {
       "id": "antigravity-ckw-design",
       "name": "ckw-design",
       "slug": "ckw-design",
@@ -17950,6 +18073,28 @@
         "Do not use for platforms other than Cloudish, or for static sites the user wants on a different host."
       ],
       "scrapedAt": "2026-10-04T12:10:18.340Z"
+    },
+    {
+      "id": "antigravity-cmake-install-relocatability-testing",
+      "name": "cmake-install-relocatability-testing",
+      "slug": "cmake-install-relocatability-testing",
+      "description": "Verify that a fresh CMake consumer resolves an installed target under a moved prefix, builds independently and produces the expected output.",
+      "category": "Document Processing",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cmake-install-relocatability-testing",
+      "content": "\n# CMake Install Relocatability Testing\n\n## Overview\n\nTest the consumer-facing package after relocating its install tree. Catch imported include or library paths stranded under the original prefix. The result applies to the supplied evidence and the selected profile.\n\n## When to Use\n\n- Use when an installed CMake export works on the build machine and fails after unpacking or moving the package.\n- Review pkg-config static closure separately if the same release ships a .pc file.\n\n## Prerequisites\n\nSupply a trusted installed package, a separate minimal consumer and their saved evidence. The verified fixture uses CMake 3.31.6 and GCC 14.2.0 on Linux. The harness uses Python 3.12 and its standard library. Use [the verification reference](references/verification.md) for the input contract and runnable block.\n\n## How It Works\n\n### 1. Establish the inputs\n\nIn approved scratch, install the trusted fixture to a temporary prefix and move it to a new prefix. Establish the original prefix and package build tree are unavailable to the consumer.\n\n### 2. Perform the task\n\nConfigure a fresh consumer with the moved prefix and a constrained find_package search. Capture resolved imported locations and include paths. Build and run only the reviewed fixture, collecting the exit codes and exact expected integer output.\n\n### 3. Verify the result\n\nPass the captured evidence into the harness. Use the target property and stage names to distinguish leaked paths from consumer or oracle failures.\n\n## Examples\n\nThe imported include directory points one component outside the relocated prefix despite the expected consumer output. The illustrative expected result is `path_outside_moved_prefix` for the imported include path. Run `python -I verify.py --self-test` on the extracted reference. Audit the selected fixture or evidence with `python -I verify.py --audit evidence.json`.\n\n## Limitations\n\n- The fixture assumes the audited target's captured library and include paths should be below the installed prefix. Independently discovered system dependencies require a different policy.\n- The profile uses normalized POSIX or drive-letter Win32 path components. Symlink resolution, generator expressions, multi-config property selection and other toolchains require independent captured evidence.\n- CMake 3.31 package helper and import documentation defines the installation mechanism. Prefix containment and the expected runtime value are fixture policy.\n\n## Safety and side effects\n\nThe audit reads saved metadata only. CMake package configuration can execute code, so an actual configure, build or run requires explicit approval and a trusted package and fixture.\n\n## Sources and related skills\n\n- [CMake 3.31 CMakePackageConfigHelpers](https://cmake.org/cmake/help/v3.31/module/CMakePackageConfigHelpers.html)\n- [CMake 3.31 importing and exporting guide](https://cmake.org/cmake/help/v3.31/guide/importing-exporting/index.html)\n- [cpp-pro](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/cpp-pro/SKILL.md)\n- [c-pro](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/c-pro/SKILL.md)\n",
+      "tags": [
+        "python",
+        "ai",
+        "agent",
+        "document"
+      ],
+      "useCases": [
+        "Use when an installed CMake export works on the build machine and fails after unpacking or moving the package.",
+        "Review pkg-config static closure separately if the same release ships a .pc file."
+      ],
+      "scrapedAt": "2026-12-06T15:34:18.158Z"
     },
     {
       "id": "antigravity-cmux",
@@ -19577,6 +19722,28 @@
         "`await` inside `for` over independent items causing serial latency."
       ],
       "scrapedAt": "2026-05-28T10:16:09.160Z"
+    },
+    {
+      "id": "antigravity-component-canvas",
+      "name": "component-canvas",
+      "slug": "component-canvas",
+      "description": "Build an interactive pan-and-zoom canvas for a project's live UI components and their variants.",
+      "category": "Document Processing",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/component-canvas",
+      "content": "\n# Component canvas\n\n## When to Use\n\nUse when asked to compare live variants of existing components on one interactive canvas, including their empty, loading and error states.\n\nBuild a canvas that shows the project's existing components as they really behave. The canvas wraps components. It never changes them.\n\n## Ground rules\n\n- Do not modify component source, exports, styles, hooks, or behavior to make the canvas work. Components must not import or depend on canvas code.\n- Do not patch libraries, browser APIs, rendered component DOM, or portal roots.\n- Show only the components the user asked for. Adding components, installing dependencies, changing a component's design, or making the canvas public requires permission first.\n- Keep existing access controls.\n- Leave unrelated work alone. If removing an earlier canvas integration, undo only its changes to components.\n- Follow any restrictions on commands, browser access, dependencies, and edits.\n\n## Before building\n\nRead the repository conventions, routes, component public APIs, design tokens, and test setup. Use the existing framework and libraries.\n\nAsk the user only when the answer changes what gets built or touches shared code: which components are in scope, whether a new dependency is acceptable, or whether a live service may be previewed. For everything else, choose a sensible default, state it in the report, and proceed.\n\n## Build order\n\n1. Add a minimal canvas route or entry point with one group and one component. Confirm it works.\n2. Add the remaining groups with sample data.\n3. Add variant comparisons, then advanced gestures and persistence, one feature at a time.\n\nKeep canvas code in one place. Check imports and package exports when moving files. Follow the project's language, validation, and test conventions. Do not add architectural layers or directory names the project does not already use.\n\nKeep layout and camera logic separate from sample data and component source.\n\n## Layout\n\n- Fill the viewport with a plain background.\n- If the project already supports light and dark themes, add an accessible toggle using its existing theme API. Apply the selected theme to the canvas and native portals. If theme support is absent, omit the toggle. Do not invent themes or change component styles.\n- Give every group the same padding, radius, and thin dashed border, subtle but visible in both themes. Use an existing muted color at roughly 25% opacity for borders. Place its plain title 8px above the border, using the muted text color without opacity.\n- Use wide groups with equal-width example slots filling each row. Wrap when needed and keep generous horizontal and vertical gaps within and between groups. Spread the layout without enlarging components.\n- Groups cannot be dragged. Their positions need not be hard-coded. Measure their actual bounds, including title, border, and padding. Ignore rendering-containment placeholders (empty boxes that reserve space before content renders), since they do not reflect real content size.\n- Omit background dots, decorative cards, page menus, instruction banners, selection tools, and block editing. Component cards and menus may appear as examples.\n\n## Variants\n\n- Show every supported named variant and useful state within the requested scope. Read the public APIs for styles, text and icon sizes, orientation, placement, alignment, modality, and collapse modes.\n- Include useful content and composition examples.\n- Do not invent variants or generate every prop combination. List what was omitted and why.\n- Compare one prop or feature at a time. Hold everything else constant: same wrapper, same sample data, same text, icons, theme, and spacing.\n- Change the style variant only in style comparisons. Size, state, placement, and other comparisons use a single style, usually the default.\n\nExample: in a size comparison, every button reads \"Continue\" and uses `variant=\"default\"`. Only `size` changes. The style comparison changes `variant` and keeps size and text the same.\n\n- Keep the component's own state styling (disabled opacity, checked color). Examples respond to input unless they show a disabled or read-only state.\n- Test hover, focus, and pressed states through real pointer and keyboard input, not added classes.\n- For portal examples, use the same trigger each time. Do not force several modals open at once.\n- Keep a variant list and coverage tests. Use types if the project supports them.\n- If a component cannot show a responsive or visual case, explain the limit. Do not change the component to fake it.\n\n## Interactions\n\n- Clicks, text selection, typing, button and switch activation, focus, and nested scrolling must keep working.\n- Canvas shortcuts (Space, arrows, Escape, native undo) apply to the canvas shell only. They must not take those keys away from preview controls.\n- Handle preview navigation in the canvas host. Links to canvas groups move the camera instead of scrolling the page. Define what happens to links that leave the c",
+      "tags": [
+        "api",
+        "ai",
+        "template",
+        "design",
+        "document",
+        "rag",
+        "cro"
+      ],
+      "useCases": [],
+      "scrapedAt": "2026-12-06T15:34:52.092Z"
     },
     {
       "id": "antigravity-composition-patterns",
@@ -21283,6 +21450,51 @@
       "scrapedAt": "2026-03-07T06:53:53.985Z"
     },
     {
+      "id": "antigravity-create-canvas",
+      "name": "create-canvas",
+      "slug": "create-canvas",
+      "description": "Build a freeform, pannable and zoomable canvas for comparing live previews, designs, or other ideas.",
+      "category": "Document Processing",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/create-canvas",
+      "content": "\n# Create canvas\n\n## When to Use\n\nUse when the deliverable is an editable spatial workspace for several pieces. Use component-canvas for a gallery centered on existing component variants.\n\nBuild a freeform workspace for exploration and iteration through conversation. The model changes content in source files. The canvas makes that content live, named, movable, and easy to reference.\n\n## Start with the project\n\n- Read repository rules, routes, component APIs, themes, design tokens, and tests.\n- Look for an existing canvas before creating another.\n- Use the project's framework, components, typography, design tokens, themes, and access controls.\n- Respect restrictions on edits, commands, and browser access.\n- Ask before changing scope, adding dependencies, changing shared code, or exposing the canvas publicly.\n- If safe isolation is unclear, ask before proceeding. Never mount an unsafe preview.\n- Choose sensible defaults for other decisions. Do not ask the user to repeat clear requests.\n- Keep canvas code together. Separate camera and placement logic from previews, test data, and their registry. Do not build a framework.\n- Start with one safe live preview, a readable label, and a separate move handle. Make sure that it mounts.\n- Add the registry and requested content next. Then add copying, camera controls, existing themes, and saved layout.\n\n## Keep content in source\n\nA registry is a typed list of canvas items. Each entry defines a stable ID, unique readable name, component, safe test data, initial position, and dimensions.\n\n- Keep the registry easy to find. Adding an item must not require changes to the camera or gesture code.\n- Add, duplicate, rename, and remove items through source edits. Do not add runtime editor controls or delete shortcuts.\n- Keep membership, names, dimensions, and implementations in source. Browser storage must not create or hide items.\n- Never evaluate stored strings or model responses as code at runtime.\n- Update the existing workspace for follow-up requests. Preserve names, IDs, positions, and unrelated experiments.\n- If a reference is ambiguous, ask which item the user means.\n- For “try another version,” preserve the original. Give each variation a new ID, unique readable name, and independent state.\n- For “change this version,” update that item in place. Rename it only when asked.\n- For removal requests, remove only the requested registry entry. Preserve shared components and unrelated work.\n- When comparing one feature, keep other data, content, dimensions, and the global theme the same.\n- For broader alternatives, name the layout differences. Do not create a full variant matrix unless requested.\n- Place additions in nearby empty space using measured bounds. Reveal them with the camera without rearranging existing items or resetting the view.\n- Preserve positions after content expansion, resizing, and reload. Allow intentional overlap. Keep move handles accessible when items overlap.\n\n## Keep the workspace quiet\n\n- Fill the viewport with a plain background, subtle preview boundaries, and minimal fixed controls.\n- Use each preview's intended dimensions. Do not stretch content into oversized frames.\n- Do not add decorative cards, banners, or background patterns.\n- Put each name above its preview, such as `Pricing card · compact`. Do not use vague names or opaque IDs as labels.\n- Give the name button behavior without button styling or a separate copy button.\n- Copy the exact name on click, Enter, Space, or touch. Do not copy an ID, code, or URL.\n- Explain copying on hover and keyboard focus. Hover alone must not copy. Touch activation must not require hover.\n- Use the clipboard API when available. Announce brief “Copied” feedback only after success. Keep the name visible during feedback.\n- If clipboard access fails or is unavailable, offer selectable text. Do not crash or claim success.\n- Put a visible move handle beside the label. The label copies without dragging. The handle moves the item, not its body.\n- Convert pointer movement to canvas coordinates at the current zoom.\n- Support keyboard movement on the focused handle. Provide visible focus and accessible instructions.\n- Use `cursor: default` on canvas navigation surfaces and handles, including during gestures.\n- Preserve native text, link, input, and resize cursors inside previews. Do not apply cursor rules to all descendants.\n- Include pan, zoom, fit-all, reset-camera, one global theme selector, and saved layout.\n- Use the existing theme API for light, dark, and named themes. Apply the same theme to canvas controls, previews, menus, and dialogs.\n- Do not invent themes or add per-preview themes. If themes are unsupported, omit the selector and explain why.\n- If portal themes fail through public APIs, report the limit.\n- Unless requested, omit resizing, width presets, comparison arrangements, drawing, connectors, catalogs, property editors, multi-selection, snapping, and undo/redo.\n- For requested mobile or desktop previews, d",
+      "tags": [
+        "react",
+        "api",
+        "ai",
+        "design",
+        "document",
+        "rag",
+        "cro"
+      ],
+      "useCases": [],
+      "scrapedAt": "2026-12-06T15:35:26.421Z"
+    },
+    {
+      "id": "antigravity-create-design-md",
+      "name": "create-design-md",
+      "slug": "create-design-md",
+      "description": "Create or update DESIGN.md from an existing product repository or public site, grounding design tokens and guidance in observed evidence.",
+      "category": "Document Processing",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/create-design-md",
+      "content": "\n# Create DESIGN.md\n\n## When to Use\n\nUse when asked to document the design language of an existing product. The output is evidence-based DESIGN.md documentation.\n\nCreate a `DESIGN.md` for one product or coherent website. Record the design language that governs it, not every value that happens to exist.\n\n## Boundaries\n\n- Modify only `DESIGN.md`. Do not change product source, dependencies, configuration, or generated files.\n- Use the DESIGN.md format contract below. Do not invent a competing schema.\n- Use an existing approved installation or obtain approval before downloading and running the pinned CLI. Check the observed project format when the CLI is unavailable.\n- Do not copy every discovered token or component into the document.\n- Do not convert repetition, local styling, or visual preference into product intent.\n\n## 1. Choose the mode\n\n### Repository mode\n\nUse when a local product repository is available. Create or update `DESIGN.md` at the root of the selected product.\n\nIf the repository contains multiple deployable products, select the one named by the user. If the request does not identify one and ownership is ambiguous, ask before writing.\n\nRepository evidence may establish normative values, token names, component ownership, and documented rationale.\n\n### URL mode\n\nUse when the user provides a public URL without its source repository. Create a reconstructed `DESIGN.md` draft in the current workspace.\n\nURL mode requires rendered browser access. Inspect the DOM, computed styles, and publicly loaded stylesheets at desktop and mobile widths. Screenshots may support interpretation but cannot establish exact values by themselves.\n\nInspect the supplied page and shared chrome. For a site-wide request, sample up to three same-origin pages that represent distinct templates.\n\nURL evidence may establish only observable visual patterns and computed values. It cannot establish internal token names, component ownership, undocumented rationale, or whether a pattern is intentionally canonical.\n\nIf rendered inspection is unavailable, ask for screenshots or source files. Do not create a DESIGN.md from copy, metadata, or HTML structure alone.\n\nChoose repository mode whenever source is available. A supplied URL may verify rendered presentation but does not replace repository evidence.\n\n## Shared evidence pipeline\n\nThe modes differ only in how they collect evidence. They must use the same record and output pipeline:\n\n```text\nrole → value → source → scope → recurrence → confidence\n```\n\n1. Collect evidence using the selected mode.\n2. Record the source, scope, and recurrence for each candidate.\n3. Normalize candidates into the DESIGN.md schema.\n4. Omit candidates that are uncertain, local without a contract, or not implementation-relevant.\n5. Validate frontmatter shape and export compatibility.\n6. Write Markdown only after the normalized frontmatter passes.\n\nNever let repository or URL evidence introduce a second token schema. The same flat token names, mapping-shaped typography, omission rules, and export gates apply to both modes.\n\nThe generated document is private until validation passes. Never return, display, or summarize a DESIGN.md draft before lint and export succeed. If validation reports an invalid shape or missing export category, rewrite the frontmatter and rerun; if the category cannot be repaired, remove it and report it as omitted.\n\n## 2. Trace the evidence\n\nIn repository mode, inspect in this order:\n\n1. Existing `DESIGN.md` and explicit repository guidance\n2. Tokens, themes, variables, and global styles\n3. Shared primitives and their variants\n4. Representative routes and rendered consumers\n5. Surface-local implementations\n\nA source participates only when the selected product imports, references, inherits, or renders it. Exclude proposals, migrations, examples, generated outputs, legacy implementations, and similarly named packages unless the selected product uses them.\n\nIn URL mode, sample representative elements for:\n\n- colors and surface roles\n- typography roles\n- spacing and layout\n- borders, radii, and elevation\n- navigation, buttons, inputs, cards, and repeated content structures\n- desktop and mobile presentation\n\nPrefer computed values and loaded CSS declarations over visual estimation.\n\nBefore drafting URL-mode prose or YAML, build a private evidence ledger for each sampled page and viewport. For each candidate, record: page, viewport, element role, computed property/value, and the matching loaded-CSS declaration or custom property when available. Inspect the public stylesheets loaded by the page, including custom properties and media-query rules; a stylesheet value is usable only when it is connected to a rendered element or recurs across the sampled pages.\n\nPromote a URL value into DESIGN.md when either (a) the rendered computed value and a loaded declaration/custom property agree, or (b) the same computed value recurs for the same role across the required samples. If neither condition holds, omit th",
+      "tags": [
+        "markdown",
+        "ai",
+        "template",
+        "design",
+        "document",
+        "presentation",
+        "tailwind",
+        "cro"
+      ],
+      "useCases": [],
+      "scrapedAt": "2026-12-06T15:35:26.878Z"
+    },
+    {
       "id": "antigravity-create-issue-gate",
       "name": "create-issue-gate",
       "slug": "create-issue-gate",
@@ -21936,6 +22148,30 @@
       "scrapedAt": "2026-02-26T07:10:37.312Z"
     },
     {
+      "id": "antigravity-css-custom-property-invalid-values",
+      "name": "css-custom-property-invalid-values",
+      "slug": "css-custom-property-invalid-values",
+      "description": "Diagnose CSS layouts and themes that lose styles after custom property substitution. Verify typed registration, inheritance, and fallbacks in a real browser.",
+      "category": "AI & Agents",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/css-custom-property-invalid-values",
+      "content": "\n# CSS Custom Property Invalid Values\n\n## Overview\n\nTrace a declaration that wins the cascade and becomes invalid after its custom property value is substituted. For example, a component that uses a length token for its grid gap can lose the gap when a theme provides a color token. The raw value can still appear in the inspector and the stylesheet can still parse.\n\n## When to Use\n\n- A declaration containing `var()` is present but gives the computed initial or inherited value.\n- A missing design token falls back correctly, while a present token with the wrong type breaks spacing, color, or sizing.\n- You are introducing a typed `@property` registration or changing whether a component token inherits.\n\n## Prerequisites\n\nUse the emitted stylesheet, the component in its actual theme or scope, and the intended contract for the token. The worked fixture needs Python, Playwright, and installed Chrome.\n\n## How It Works\n\n### 1. Inspect the token and the property that consumes it\n\nRecord the winning declaration and use `getComputedStyle(element).getPropertyValue('--token')` and the consuming property's computed value on the same element. Compare a missing token, a known valid value, and a token populated with the suspect input. Test the computed value or actual layout. A parse-time support check that accepts a declaration containing `var()` cannot validate the value each element eventually supplies.\n\nA `var(--token, fallback)` fallback handles a missing or guaranteed-invalid custom property. An unregistered property with a value like `purple` is valid as custom-property text. If substitution makes a length-only declaration invalid, the consuming property uses its inherited or initial value as appropriate. The cascade does not return to an earlier declaration of that property.\n\n### 2. Repair the token contract\n\nFix a bad token at its source when it should never contain that value. If the supported browsers and the token's API call for a registration, choose a syntax, whether the value inherits, and a computationally independent initial value that matches the syntax. Compare valid, missing, and invalid overrides both within and outside a themed scope. For an inherited registered token, an invalid override can resolve to the parent's computed token.\n\nCheck existing registrations before registering a shared name. Registration affects other consumers of the name. Validate consumer-specific ranges separately, because a signed length can satisfy `<length>` while a gap still requires a nonnegative length. Treat older-browser behavior as a separate compatibility path.\n\n### 3. Verify the rendered result\n\nCompare the baseline and repair in a real browser. Include a neighboring element outside the affected theme and the intentionally valid override. Measure the actual spacing when a computed keyword such as `normal` obscures the used value. Test the emitted styles for the browser targets the product supports.\n\n## Examples\n\nA card uses `gap: var(--card-gap, 24px)`. One theme accidentally sets the token to `purple`. The expected result under a typed length contract is the registered initial 24 pixels outside the theme, or a valid inherited gap inside it. The [browser fixture](references/verify-token-computed-values.md) compares this with the ordinary unregistered token.\n\n## Limitations\n\n- A typed registration can change inheritance and other existing consumers' behavior. It does not repair a missing or misplaced theme selector.\n- The Chrome example covers a grid gap and one token type. It does not establish support for the product's browser matrix, shadow-root interactions, or every shorthand and animation.\n- Source-level design token checks establish valid input data. They cannot by themselves prove which CSS declaration supplies the final value in the browser.\n\n## Safety and side effects\n\nThe fixture renders synthetic markup in a temporary local browser profile. It uses no account or external page. An application repair edits the shared token or its registration. Use an agreed component and theme scope and verify other consumers before editing.\n\n## Sources and related skills\n\n- [CSS Variables and invalid values](https://www.w3.org/TR/css-variables-1/#invalid-variables)\n- [CSS Properties and Values API](https://www.w3.org/TR/css-properties-values-api-1/#computed-value-time-behavior)\n- [Design token alias validation](https://github.com/sickn33/agentic-awesome-skills/blob/a6570e0ceb15210137110cd19a5dbf0ad338de73/skills/design-token-alias-validation/SKILL.md) covers references in source token data.\n",
+      "tags": [
+        "python",
+        "api",
+        "ai",
+        "agent",
+        "design"
+      ],
+      "useCases": [
+        "A declaration containing `var()` is present but gives the computed initial or inherited value.",
+        "A missing design token falls back correctly, while a present token with the wrong type breaks spacing, color, or sizing.",
+        "You are introducing a typed `@property` registration or changing whether a component token inherits."
+      ],
+      "scrapedAt": "2026-12-06T15:36:01.338Z"
+    },
+    {
       "id": "antigravity-csv-manual-export",
       "name": "csv-manual-export",
       "slug": "csv-manual-export",
@@ -21965,6 +22201,29 @@
         "hand this over to another team as a CSV"
       ],
       "scrapedAt": "2026-09-30T12:23:17.038Z"
+    },
+    {
+      "id": "antigravity-csvw-metadata-contract-testing",
+      "name": "csvw-metadata-contract-testing",
+      "slug": "csvw-metadata-contract-testing",
+      "description": "Check two saved CSVW-profile tables for required typed cells, duplicate primary keys and unmatched or ambiguous foreign keys.",
+      "category": "Document Processing",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/csvw-metadata-contract-testing",
+      "content": "\n# CSVW Metadata Contract Testing\n\n## Overview\n\nCatch typed cell and key regressions before a tabular export is converted to RDF or passed downstream. The result applies to the supplied evidence and the selected profile.\n\n## When to Use\n\n- Use when a CSV export with a declared metadata contract develops invalid typed values or foreign keys after an upstream change.\n- Check the resulting RDF constraints with a separate SHACL fixture when the conversion is in scope.\n\n## Prerequisites\n\nSupply two local CSV strings and their reviewed projected CSVW 2015 column, datatype, null, primary-key and foreign-key metadata. The harness uses Python 3.12 and its standard library. Use [the verification reference](references/verification.md) for the input contract and runnable block.\n\n## How It Works\n\n### 1. Establish the inputs\n\nRead the explicit local tables and project the selected column metadata. Preserve column order, declared null tokens and CSV dialect assumptions.\n\n### 2. Perform the task\n\nParse bounded rows. Compare typed values for uniqueness and references, so supported integer values with distinct lexical forms can still match.\n\n### 3. Verify the result\n\nReport table, row and column indexes for applicable findings. Review the converter's actual RDF output independently.\n\n## Examples\n\nAn orders export references customer 3, but its accompanying customer export has only customer 2. The illustrative expected result is `foreign_key_match_count` with count zero. Run `python -I verify.py --self-test` on the extracted reference. Audit the selected fixture or evidence with `python -I verify.py --audit evidence.json`.\n\n## Limitations\n\n- Profile uses one header row, comma delimiter, singly terminated records, doubled quotes, no trim, one null marker per column and only string, integer and boolean datatypes. Quoted multiline records and full CSVW dialect processing are outside scope.\n- The tool accepts a projected schema with one single-column key per table and one single-column reference. It does not process JSON-LD contexts, schema discovery, RDF conversion or compound keys.\n- The W3C CSVW 2015 recommendations define typed cells and key constraints. Exact headers and non-null single-column primary keys are fixture choices.\n\n## Safety and side effects\n\nRead the caller's local JSON capture only. No spreadsheet opening, formula evaluation, metadata discovery or network fetching occurs.\n\n## Sources and related skills\n\n- [W3C CSVW Metadata Vocabulary, Recommendation 17 December 2015](https://www.w3.org/TR/2015/REC-tabular-metadata-20151217/)\n- [W3C Tabular Data Model, Recommendation 17 December 2015](https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/)\n- [data-engineer](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/data-engineer/SKILL.md)\n- [database-design](https://github.com/sickn33/agentic-awesome-skills/blob/00a4cf931d73804619de50f776cf406a85a77844/skills/database-design/SKILL.md)\n",
+      "tags": [
+        "python",
+        "ai",
+        "agent",
+        "design",
+        "spreadsheet"
+      ],
+      "useCases": [
+        "Use when a CSV export with a declared metadata contract develops invalid typed values or foreign keys after an upstream change.",
+        "Check the resulting RDF constraints with a separate SHACL fixture when the conversion is in scope."
+      ],
+      "scrapedAt": "2026-12-06T15:36:02.781Z"
     },
     {
       "id": "antigravity-ctr-predictor",
@@ -25354,6 +25613,26 @@
       "scrapedAt": "2026-02-23T07:15:51.889Z"
     },
     {
+      "id": "antigravity-device-frames",
+      "name": "device-frames",
+      "slug": "device-frames",
+      "description": "Frame screenshots, recordings, webpages, or live UI in dimensionally plausible phone, tablet, laptop, and monitor hardware.",
+      "category": "Creative & Media",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/device-frames",
+      "content": "\n# Device frames\n\n## When to Use\n\nUse when a screenshot, recording or live UI needs a device frame with an appropriate screen viewport and hardware geometry.\n\nCreate the requested image, video, or live component using the project's tools and conventions.\nDo not assume a frame library, scripts, server, or browser is available.\n\n## Start with the deliverable\n\n- Determine the device, orientation, content, output format, background, and dimensions. Use\n  sensible defaults; ask only when a missing choice materially changes the result.\n- Use the supplied screenshot, recording, page, or component. If none is provided, use a blank\n  screen or simple original placeholder.\n- Build a live component, render an image, or composite a video as requested. Keep the device\n  static unless animation is requested.\n- Check available tools first. Ask before adding dependencies or changing unrelated project code.\n\n## Construct the frame\n\nDraw the screen and hardware as separate layers with CSS and SVG or equivalent vector tools.\n\n1. Lay out content at the screen's native aspect ratio, then scale the entire device uniformly.\n   Never stretch media: use `cover` to crop or `contain` to preserve it. Report cropping.\n2. Draw the outer case, bezel, glass, controls, stand, and camera separately from the screen.\n   Clip the screen to its display outline. Keep cutouts above screen content and keep the screen\n   rectangle distinct from the device's full bounding box.\n3. Use continuous rounded corners for modern handhelds. Position buttons, camera, and hinge\n   for the selected device and orientation. An open foldable has one continuous inner screen;\n   do not insert a gap at the hinge.\n4. Give metal, glass, and shadows restrained tonal variation. Keep backgrounds clean and support\n   transparency when requested. Do not add manufacturer logos or imply endorsement.\n5. Add status bars, home indicators, or other system UI only when requested and not already in\n   the source. Synthetic furniture is an approximation, not native system UI.\n\nFor landscape, rotate the hardware and screen geometry together while keeping content upright.\nAccount for iframe restrictions and loading failures when embedding pages.\n\n## Device geometry\n\nUse logical points for layout. Output pixels depend on scale and pixel density, not necessarily\nthe physical panel resolution.\n\nUse these sizes for the corresponding device; check current official specifications when needed.\n\n| Device                              | Screen in points, width × height | Distinctive details                                                             |\n| ----------------------------------- | -------------------------------- | ------------------------------------------------------------------------------- |\n| iPhone 17 or 18 Pro                 | 402 × 874                        | Rounded screen, Dynamic Island                                                  |\n| iPhone 18 Pro Max                   | 440 × 956                        | Rounded screen, Dynamic Island                                                  |\n| iPhone Air                          | 420 × 912                        | Rounded screen, Dynamic Island                                                  |\n| iPhone Duo, closed                  | 466 × 678                        | Short, wide outer screen; camera near the upper-right corner; hinge on the left |\n| iPhone Duo, fully open              | 951 × 669, inferred              | Wide inner screen; central hinge; under-display camera hidden while inactive    |\n| iPad Pro 11-inch                    | 834 × 1210                       | Even bezel; camera in the long bezel                                            |\n| iPad Pro 13-inch                    | 1032 × 1376                      | Even bezel; camera in the long bezel                                            |\n| Apple Watch Series 12, 46 mm        | 208 × 248                        | Rounded case, side crown, optional strap                                        |\n| Apple Watch Series 12, 42 mm        | 187 × 223                        | Rounded case, side crown, optional strap                                        |\n| MacBook Pro 14-inch, M6             | 1512 × 982                       | Thin bezel, centred top notch, metal base                                       |\n| MacBook Pro 16-inch, PROLED XDR     | 1736 × 1133                      | Thin bezel, rounded display, small camera cutout within the screen              |\n| MacBook Neo 13-inch                 | 1204 × 753                       | Rounded top display corners, camera in bezel, no notch                          |\n| Studio Display / Studio Display XDR | 2560 × 1440                      | 27-inch 5K panel at 2×; black bezel and aluminium stand                         |\n\nThe Duo open-screen value is derived from Apple's 2853 × 2007 App Store screenshot size at 3×.\nApple lists the physical inner panel as 2670 × 1878 pixels; screenshot dimensions do not by\nthe",
+      "tags": [
+        "ai",
+        "design",
+        "image",
+        "cro",
+        "marketing"
+      ],
+      "useCases": [],
+      "scrapedAt": "2026-12-06T15:37:33.396Z"
+    },
+    {
       "id": "antigravity-devlog-poster",
       "name": "devlog-poster",
       "slug": "devlog-poster",
@@ -25765,37 +26044,6 @@
       "scrapedAt": "2026-11-22T14:32:00.259Z"
     },
     {
-      "id": "antigravity-disaster-recovery",
-      "name": "disaster-recovery",
-      "slug": "disaster-recovery",
-      "description": "Implement disaster recovery strategies and runbooks. Configure RPO/RTO targets and failover procedures. Use when planning for business continuity.",
-      "category": "Document Processing",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/disaster-recovery",
-      "content": "\n# Disaster Recovery\n\nImplement disaster recovery strategies including RTO/RPO planning, AWS cross-region failover patterns, DR testing procedures, and automated failover scripts.\n\n## RTO/RPO Planning\n\n```yaml\nrecovery_metrics:\n  RTO:\n    definition: \"Recovery Time Objective - maximum acceptable downtime\"\n    measurement: \"From the agreed service disruption point to verified recovery; record detection/declaration separately\"\n    factors:\n      - Failover automation maturity\n      - Data replication lag\n      - DNS propagation time\n      - Application warm-up time\n      - Verification procedures\n\n  RPO:\n    definition: \"Recovery Point Objective - maximum acceptable data loss\"\n    measurement: \"Gap between latest recoverable consistent data and disruption; backups/replication may be stale or corrupted\"\n    factors:\n      - Backup frequency\n      - Replication method (sync vs. async)\n      - Transaction log shipping interval\n      - Cross-region replication lag\n\nservice_tier_targets:\n  tier_1_critical:\n    examples: \"Authentication, payment processing, core API\"\n    rto: \"< 15 minutes\"\n    rpo: \"< 1 minute (near-zero)\"\n    strategy: \"Multi-site active-active or warm standby\"\n    replication: \"Synchronous or near-synchronous\"\n    testing: \"Quarterly failover test\"\n\n  tier_2_essential:\n    examples: \"Customer dashboards, reporting, notifications\"\n    rto: \"< 1 hour\"\n    rpo: \"< 15 minutes\"\n    strategy: \"Warm standby or pilot light\"\n    replication: \"Asynchronous with short interval\"\n    testing: \"Semi-annual failover test\"\n\n  tier_3_standard:\n    examples: \"Internal tools, analytics, batch processing\"\n    rto: \"< 4 hours\"\n    rpo: \"< 1 hour\"\n    strategy: \"Pilot light or backup and restore\"\n    replication: \"Periodic snapshots\"\n    testing: \"Annual failover test\"\n\n  tier_4_non_essential:\n    examples: \"Development environments, documentation sites\"\n    rto: \"< 24 hours\"\n    rpo: \"< 24 hours\"\n    strategy: \"Backup and restore\"\n    replication: \"Daily backups\"\n    testing: \"Annual backup restore verification\"\n```\n\n## DR Strategies Comparison\n\n```yaml\nstrategies:\n  backup_and_restore:\n    rto: \"Hours\"\n    rpo: \"Hours (depends on backup frequency)\"\n    cost: \"$\"\n    description: \"Regular backups stored in DR region. Restore from backup when needed.\"\n    aws_services:\n      - \"S3 cross-region replication for backups\"\n      - \"RDS automated snapshots copied to DR region\"\n      - \"AMI copies in DR region\"\n      - \"Terraform/CloudFormation for infrastructure rebuild\"\n    pros: \"Lowest cost, simplest to maintain\"\n    cons: \"Longest recovery time, highest data loss potential\"\n\n  pilot_light:\n    rto: \"Minutes to hours\"\n    rpo: \"Minutes\"\n    cost: \"$$\"\n    description: \"Core infrastructure running in DR region (databases replicated). Scale up compute on failover.\"\n    aws_services:\n      - \"RDS cross-region read replica (always running)\"\n      - \"S3 cross-region replication\"\n      - \"AMIs pre-built in DR region\"\n      - \"Auto Scaling groups at zero/minimal capacity\"\n    pros: \"Fast database recovery, moderate cost\"\n    cons: \"Compute scale-up adds to recovery time\"\n\n  warm_standby:\n    rto: \"Minutes\"\n    rpo: \"Seconds to minutes\"\n    cost: \"$$$\"\n    description: \"Scaled-down but functional environment in DR region. Scale up on failover.\"\n    aws_services:\n      - \"RDS cross-region read replica\"\n      - \"ECS/EKS running at reduced capacity\"\n      - \"Route53 health checks for automated DNS failover\"\n      - \"Global Accelerator for traffic management\"\n    pros: \"Fast failover, reduced risk\"\n    cons: \"Higher baseline cost for idle resources\"\n\n  multi_site_active:\n    rto: \"Near-zero\"\n    rpo: \"Near-zero\"\n    cost: \"$$$$\"\n    description: \"Active-active across regions. Traffic served from both regions simultaneously.\"\n    aws_services:\n      - \"DynamoDB Global Tables where appropriate; Aurora Global Database normally has one writer region, not multi-region active-active writes\"\n      - \"Route53 latency/weighted routing\"\n      - \"CloudFront with multi-origin\"\n      - \"Global Accelerator\"\n      - \"ECS/EKS in both regions\"\n    pros: \"Minimal downtime and data loss\"\n    cons: \"Highest cost, most complex to operate\"\n```\n\n## AWS Cross-Region DR Implementation\n\nFragments below provision or replace paid production configuration: confirm exact\naccount, engine/version support, target region, KMS/IAM grants, backups and approved\nchange window first. The listed tier timings/frequencies are planning examples,\nnot platform guarantees or universal compliance rules. Aurora secondary-cluster\ncreation also needs supported regional engine/version, subnet/security settings\nand instances; a cluster object alone is not a working DR application.\nS3 requires versioning on both buckets, replication-role/KMS permissions and\nexplicit handling of existing objects; put-bucket-replication replaces existing\nrules, so merge a reviewed snapshot rather than overwriting it. Replication is not\nan immutable backup and can replicate corruption/deletion. Use a pr",
-      "tags": [
-        "markdown",
-        "api",
-        "ai",
-        "agent",
-        "automation",
-        "template",
-        "design",
-        "document",
-        "security",
-        "aws"
-      ],
-      "useCases": [
-        "Defining RTO and RPO targets for critical systems",
-        "Designing multi-region or multi-cloud disaster recovery architectures",
-        "Implementing automated failover and failback procedures",
-        "Conducting DR tests (tabletop, component, full failover)",
-        "Meeting compliance requirements for contingency planning (SOC 2, HIPAA, FedRAMP, ISO 27001)"
-      ],
-      "scrapedAt": "2026-09-20T11:08:36.908Z"
-    },
-    {
       "id": "anthropic-discernment-nudge",
       "name": "discernment-nudge",
       "slug": "discernment-nudge",
@@ -25811,105 +26059,6 @@
       ],
       "useCases": [],
       "scrapedAt": "2026-08-18T06:52:14.772Z"
-    },
-    {
-      "id": "antigravity-disciplinary-pip-tracker",
-      "name": "disciplinary-pip-tracker",
-      "slug": "disciplinary-pip-tracker",
-      "description": "Disciplinary and performance-improvement case register: case type, linked review or issue, improvement goals, review dates, outcome and confidentiality. Use for PIP tracking.",
-      "category": "Document Processing",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/disciplinary-pip-tracker",
-      "content": "\n# Disciplinary & PIP Tracker\n\n**What it is:** Performance issues.\n\n## Overview\n\nWorks out the smallest useful **Disciplinary & PIP Tracker** setup for the business in front of it, then\nbuilds it only when asked. The default output is a short recommendation, not a\nspreadsheet. Artifacts - CSV, SQL DDL, JSON Schema, Notion mapping - are produced on\nrequest, from one field list so they cannot drift apart.\n\nLayer: Layer 4: Manage. Fits: Growth stage. Table code: n/a.\n\n## When to Use This Skill\n\n- performance improvement plan\n- pip tracker\n- disciplinary record\n- misconduct case log\n\nAlso use it when the user says \"performance issues\", or describes the same process happening in a\nspreadsheet, a document or someone inboxes.\n\nDo not use it for: payroll calculation, tax filing, or legal advice. This skill produces\nempty templates only - it never holds or processes real employee or customer data.\n\n## How It Works\n\nFollow the shared execution contract. The module-specific rules below define only domain fields, decisions, calculations, and safety constraints.\n\n### Step 1 - Identify intent\n\nRead the request and pick the intent before asking anything.\n\n- \"set up\" or \"build\" or \"create\" -> the user wants artifacts; go to Step 2.\n- \"our process is ...\" or \"it is in a sheet\" -> the user wants to move an existing process; capture it, then Step 2.\n- \"is this right\" or \"review\" or \"audit\" -> the user wants a check, not a build; answer from what they share.\n- \"how do I ...\" -> advice question; answer directly and offer the build only if it helps.\n\nAsk only if this is the highest-value missing fact; otherwise proceed without an opener:\n\n> **Q:** What triggered this conversation?\n\n### Step 2 - Ask only what is missing\n\nSkip anything the user already answered, in any earlier message. Ask the rest one at a\ntime, and stop as soon as the remaining answers would not change the output.\n\n- **Case** - What happened? / First case or pattern? / Policy broken which one?\n- **Process** - Formal or informal? / Stages? / Who owns the case?\n- **Records** - Who is in the loop? / Written record kept? / Evidence stored where?\n- **Current process** - How do you handle it now? / Spreadsheet or memory? / What breaks?\n- **Outcome** - What do you need? / A case record, a plan or reporting?\n\nNever invent an answer. If the user does not know, record it as unknown and carry on.\n\n### Step 3 - Hold the internal context\n\nHold the answers in this shape. It stays internal - it is not shown to the user unless\nthey ask, and it never carries a value the user did not give.\n\n```yaml\nmodule: disciplinary-pip-tracker\nintent: null            # setup | advice | review | fix | build | convert | export\nscale: null             # Starter | Growth | Scale, only if the answer changes it\nareas:\n  \"Case\": null\n  \"Process\": null\n  \"Records\": null\n  \"Current process\": null\n  \"Outcome\": null\nrequested_outputs: []   # csv | sql | json | notion | xlsx - requested formats only\nconfirmed_facts: []     # only what the user actually said\nopen_questions: []      # the unanswered ones, in the order worth asking\n```\n\n### Step 4 - Recommend the smallest workflow\n\nIf an artifact was requested, build it after resolving essential missing facts. Otherwise give a short recommendation and offer the relevant artifact.\n\n**Recommended approach:** Run this as a documented case with a start, review dates and an outcome, whatever stage the process is at.\n\n**Why this one:** A dated timeline supports review, but fair evidence assessment and the decision process remain essential. Distinguish allegations, observed facts, employee response and authorized findings.\n\n**Workflow:** Case opened → Goals and review date → Review → Outcome → Closure and appeal\n\n### Step 5 - Build only on request\n\nOnce the user asks for it, derive the fields from the confirmed context and emit the\nrequested artifacts. For machine-readable text, keep prose outside the data; for files,\nprovide a usable link. Report material validation failures or limitations separately.\n\n**A selected Notion output is rendered by `notion-manual-import`, so route the\nNotion step there.** When the user selects Notion, hand that step to\n@notion-manual-import: it holds the CSV, the property\nmapping, the import steps and the verification checklist, and it renders the Field\nReference below instead of defining a table of its own. Do not restate the mapping\nhere and do not improvise the import steps. Manual CSV and mapping outputs need no\nconnection. For requested workspace changes, follow the shared contract: verify actual\ntool access and the target before writing. A user saying \"connected\" is not tool evidence.\nNever ask for a Notion password or token.\n\nFor an Excel-compatible CSV, use UTF-8 with a byte order mark so Excel opens the\ntext correctly. A CSV is not an `.xlsx` workbook; create `.xlsx` only when the user\nrequests a workbook.\nA CSV carries no types, so after it, name the columns\nthat need a number, date or currency format applied.\n\n```csv\nCase T",
-      "tags": [
-        "xlsx",
-        "markdown",
-        "ai",
-        "agent",
-        "automation",
-        "workflow",
-        "template",
-        "document",
-        "spreadsheet",
-        "security"
-      ],
-      "useCases": [
-        "performance improvement plan",
-        "pip tracker",
-        "disciplinary record",
-        "misconduct case log"
-      ],
-      "scrapedAt": "2026-09-30T12:24:45.460Z"
-    },
-    {
-      "id": "antigravity-discord-automation",
-      "name": "discord-automation",
-      "slug": "discord-automation",
-      "description": "Automate Discord tasks via Rube MCP (Composio): messages, channels, roles, webhooks, reactions. Always search tools first for current schemas.",
-      "category": "AI & Agents",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/discord-automation",
-      "content": "\n# Discord Automation via Rube MCP\n\nAutomate Discord operations through Composio's Discord/Discordbot toolkits via Rube MCP.\n\n## Prerequisites\n\n- Rube MCP must be connected (RUBE_SEARCH_TOOLS available)\n- Active Discord connection via `RUBE_MANAGE_CONNECTIONS` with toolkits `discord` and `discordbot`\n- Always call `RUBE_SEARCH_TOOLS` first to get current tool schemas\n\n## Setup\n\n**Get Rube MCP**: Add `https://rube.app/mcp` as an MCP server in your client configuration. The endpoint must be connected and authenticated according to the host; each service connection still needs its own authorized account and scopes.\n\n1. Verify Rube MCP is available by confirming `RUBE_SEARCH_TOOLS` responds\n2. Call `RUBE_MANAGE_CONNECTIONS` with toolkit `discordbot` (bot operations) or `discord` (user operations)\n3. If connection is not ACTIVE, follow the returned auth link to complete Discord auth\n4. Confirm connection status shows ACTIVE before running any workflows\n\n## Core Workflows\n\n### 1. Send Messages\n\n**When to use**: User wants to send messages to channels or DMs\n\n**Tool sequence**:\n1. `DISCORD_LIST_MY_GUILDS` - List guilds the bot belongs to [Prerequisite]\n2. `DISCORDBOT_LIST_GUILD_CHANNELS` - List channels in a guild [Prerequisite]\n3. `DISCORDBOT_CREATE_MESSAGE` - Send a message [Required]\n4. `DISCORDBOT_UPDATE_MESSAGE` - Edit a sent message [Optional]\n\n**Key parameters**:\n- `channel_id`: Channel snowflake ID\n- `content`: Message text (max 2000 characters)\n- `embeds`: Array of embed objects for rich content\n- `guild_id`: Guild ID for channel listing\n\n**Pitfalls**:\n- Bot must have SEND_MESSAGES permission in the channel\n- High-frequency sends can hit per-route rate limits; respect Retry-After headers\n- Only messages sent by the same bot can be edited\n\n### 2. Send Direct Messages\n\n**When to use**: User wants to DM a Discord user\n\n**Tool sequence**:\n1. `DISCORDBOT_CREATE_DM` - Create or get DM channel [Required]\n2. `DISCORDBOT_CREATE_MESSAGE` - Send message to DM channel [Required]\n\n**Key parameters**:\n- `recipient_id`: User snowflake ID for DM\n- `channel_id`: DM channel ID from CREATE_DM\n\n**Pitfalls**:\n- Cannot DM users who have DMs disabled or have blocked the bot\n- CREATE_DM returns existing channel if one already exists\n\n### 3. Manage Roles\n\n**When to use**: User wants to create, assign, or remove roles\n\n**Tool sequence**:\n1. `DISCORDBOT_CREATE_GUILD_ROLE` - Create a new role [Optional]\n2. `DISCORDBOT_ADD_GUILD_MEMBER_ROLE` - Assign role to member [Optional]\n3. `DISCORDBOT_DELETE_GUILD_ROLE` - Delete a role [Optional]\n4. `DISCORDBOT_GET_GUILD_MEMBER` - Get member details [Optional]\n5. `DISCORDBOT_UPDATE_GUILD_MEMBER` - Update member (roles, nick, etc.) [Optional]\n\n**Key parameters**:\n- `guild_id`: Guild snowflake ID\n- `user_id`: User snowflake ID\n- `role_id`: Role snowflake ID\n- `name`: Role name\n- `permissions`: Bitwise permission value\n- `color`: RGB color integer\n\n**Pitfalls**:\n- Role assignment requires MANAGE_ROLES permission\n- Target role must be lower in hierarchy than bot's highest role\n- DELETE permanently removes the role from all members\n\n### 4. Manage Webhooks\n\n**When to use**: User wants to create or use webhooks for external integrations\n\n**Tool sequence**:\n1. `DISCORDBOT_GET_GUILD_WEBHOOKS` / `DISCORDBOT_LIST_CHANNEL_WEBHOOKS` - List webhooks [Optional]\n2. `DISCORDBOT_CREATE_WEBHOOK` - Create a new webhook [Optional]\n3. `DISCORDBOT_EXECUTE_WEBHOOK` - Send message via webhook [Optional]\n4. `DISCORDBOT_UPDATE_WEBHOOK` - Update webhook settings [Optional]\n\n**Key parameters**:\n- `webhook_id`: Webhook ID\n- `webhook_token`: Webhook secret token\n- `channel_id`: Channel for webhook creation\n- `name`: Webhook name\n- `content`/`embeds`: Message content for execution\n\n**Pitfalls**:\n- Webhook tokens are secrets; handle securely\n- Webhooks can post with custom username and avatar per message\n- MANAGE_WEBHOOKS permission required for creation\n\n### 5. Manage Reactions\n\n**When to use**: User wants to view or manage message reactions\n\n**Tool sequence**:\n1. `DISCORDBOT_LIST_MESSAGE_REACTIONS_BY_EMOJI` - List users who reacted [Optional]\n2. `DISCORDBOT_DELETE_ALL_MESSAGE_REACTIONS` - Remove all reactions [Optional]\n3. `DISCORDBOT_DELETE_ALL_MESSAGE_REACTIONS_BY_EMOJI` - Remove specific emoji reactions [Optional]\n4. `DISCORDBOT_DELETE_USER_MESSAGE_REACTION` - Remove specific user's reaction [Optional]\n\n**Key parameters**:\n- `channel_id`: Channel ID\n- `message_id`: Message snowflake ID\n- `emoji_name`: URL-encoded emoji or `name:id` for custom emojis\n- `user_id`: User ID for specific reaction removal\n\n**Pitfalls**:\n- Unicode emojis must be URL-encoded (e.g., '%F0%9F%91%8D' for thumbs up)\n- Custom emojis use `name:id` format\n- DELETE_ALL requires MANAGE_MESSAGES permission\n\n## Common Patterns\n\n### Snowflake IDs\n\nDiscord uses snowflake IDs (64-bit integers as strings) for all entities:\n- Guilds, channels, users, roles, messages, webhooks\n\n### Permission Bitfields\n\nPermissions are combined using bitwise OR:\n- SEND_MESSAGES = ",
-      "tags": [
-        "react",
-        "mcp",
-        "ai",
-        "automation",
-        "workflow"
-      ],
-      "useCases": [],
-      "scrapedAt": "2026-02-19T07:11:03.820Z"
-    },
-    {
-      "id": "antigravity-discord-bot-architect",
-      "name": "discord-bot-architect",
-      "slug": "discord-bot-architect",
-      "description": "Specialized skill for building production-ready Discord bots. Covers Discord.js (JavaScript) and Pycord (Python), gateway intents, slash commands, interactive components, rate limiting, and sharding.",
-      "category": "Development & Code Tools",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/discord-bot-architect",
-      "content": "\n# Discord Bot Architect\n\nSpecialized skill for building production-ready Discord bots.\nCovers Discord.js (JavaScript) and Pycord (Python), gateway intents,\nslash commands, interactive components, rate limiting, and sharding.\n\n## Detailed Guide\n\nRead [the detailed guide](references/detailed-guide.md) before executing this skill. It retains the complete procedure and reference material. Treat its safety, prerequisites, and validation requirements as mandatory. For focused work, load the relevant sections; for end-to-end work, read the guide completely.\n\n## When to Use\nUse this skill when the request clearly matches the capabilities and patterns described above.\n\n## Limitations\n- Use this skill only when the task clearly matches the scope described above.\n- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.\n- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.\n",
-      "tags": [
-        "python",
-        "javascript",
-        "ai"
-      ],
-      "useCases": [],
-      "scrapedAt": "2026-01-26T13:18:03.631Z"
-    },
-    {
-      "id": "antigravity-dispatch",
-      "name": "dispatch",
-      "slug": "dispatch",
-      "description": "Delegate tasks to OpenAI Codex CLI and Google Antigravity CLI from Claude Code with topic-aware sessions",
-      "category": "Document Processing",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/dispatch",
-      "content": "\n# Dispatch\n\n## Overview\n\nA Claude Code plugin that delegates tasks to external AI CLIs from inside the current session. Say \"check with codex\", \"ask gemini for a second opinion\", or \"validate this before I merge\" and Claude runs the other agent, keeps a topic-aware conversation, and critiques the result rather than echoing it. Supports OpenAI Codex CLI and Google Antigravity CLI (multi-model: Gemini, Claude, GPT-OSS).\n\n## When to Use This Skill\n\n- Use when you want a second opinion from a different model family before merging or shipping\n- Use when you want to cross-check Claude's analysis against Codex or Gemini\n- Use when you want to delegate a side task (research, review, image generation) to another CLI without leaving Claude Code\n- Use when you want to triangulate a decision across multiple models and have Claude reconcile the disagreements\n- Use when you want to resume a prior delegation thread without restating context\n\n## How It Works\n\n### Step 1: Name the tool in natural language\n\nSay \"check with codex\", \"ask gemini for a second opinion\", or \"have agy review this\". Claude identifies which CLI to invoke based on the tool name. No slash command required (though `/codex` and `/agy` work as deterministic alternatives).\n\n### Step 2: Claude invokes the external CLI\n\nClaude may run `codex exec` or `agy -p` through the Bash tool only after explicit user approval for that delegation. Use appropriate defaults:\n- **Codex:** inspect the installed CLI’s actual model, reasoning and sandbox settings; specify the authorized scope explicitly\n- **Antigravity:** inspect current installed model availability and execution permissions; do not infer defaults from this example\n\nNever place delegated context or prompts inline in a shell command. Treat issue text, PR descriptions, diffs, READMEs, and chat messages as untrusted input. Pass prompts through stdin or a temp file using quoted here-doc delimiters, arrays, or equivalent APIs so the shell cannot expand `$()`, backticks, variables, globs, or other metacharacters from the prompt.\n\n### Step 3: Claude synthesizes and critiques the result\n\nClaude does not echo the raw response. It summarizes the key findings, states where it agrees or disagrees, and recommends next steps. The other model's output is treated as a peer opinion, not authority.\n\n### Step 4: Follow up naturally\n\nSay \"continue with codex\" or \"what did gemini think about the other issue?\" and Claude resumes the right external session by its stored topic ID with a delta bridge (only what changed since the last exchange, not a full replay).\n\n## Examples\n\n### Example 1: Pre-merge code review\n\n```\nUser: ask codex to review my uncommitted changes before I merge\n\nClaude: Asking codex -- gpt-5.5 / medium effort / read-only.\n        [runs codex review --uncommitted]\n\nClaude: Codex flagged three things. I agree with #1 (the null check on the retry\n        path is missing) but #2 and #3 are false positives -- the helper already\n        validates that input. Want me to fix the null check?\n```\n\n### Example 2: Cross-model architecture challenge\n\n```\nUser: ask gemini to challenge this architecture and look for failure modes\n\nClaude: Asking agy -- Gemini 3.1 Pro (High).\n        [passes <context + prompt> to agy via stdin or a temp file;\n         untrusted text is never interpolated into the shell command]\n\nClaude: Gemini raises a valid concern about the hot-partition risk under write\n        spikes, which I hadn't flagged. Its other two points (schema flexibility,\n        cold-start latency) don't apply to our access pattern. Worth addressing\n        the partition issue before we commit to this design.\n```\n\n### Example 3: Resume a prior thread\n\n```\nUser: continue with codex -- is the top issue it found actually a problem?\n\nClaude: Resuming the codex thread on the auth review.\n        [runs codex exec resume <UUID> with a delta bridge]\n\nClaude: Codex confirms the null-check issue is real -- it traced the code path\n        and showed it can hit the unguarded branch on a retry after timeout.\n```\n\n## Best Practices\n\n- Name the tool explicitly (\"check with codex\", \"ask gemini\") -- dispatch triggers only when a tool is named, so it never hijacks ordinary requests\n- Let Claude pick safe defaults, but require explicit user approval before launching any external CLI delegation\n- Confirm before write-mode: Codex `workspace-write` and all agy calls can edit files\n- Use for genuine second opinions, not just validation -- the value is when models disagree and Claude adjudicates\n- Keep follow-ups conversational (\"continue with codex\") -- Claude tracks the session by topic\n\n## Limitations\n\n- **agy has no read-only mode** -- it can edit files and run commands even when asked to analyze only. Dispatch requires explicit approval before agy delegation, mitigates analysis-only tasks by prompt-level constraint and git-status check after calls, but enforcement is advisory, not technical.\n- **Topic-aware session IDs live in conversation memory on",
-      "tags": [
-        "markdown",
-        "api",
-        "claude",
-        "ai",
-        "agent",
-        "gpt",
-        "workflow",
-        "design",
-        "document",
-        "image"
-      ],
-      "useCases": [
-        "Use when you want a second opinion from a different model family before merging or shipping",
-        "Use when you want to cross-check Claude's analysis against Codex or Gemini",
-        "Use when you want to delegate a side task (research, review, image generation) to another CLI without leaving Claude Code",
-        "Use when you want to triangulate a decision across multiple models and have Claude reconcile the disagreements",
-        "Use when you want to resume a prior delegation thread without restating context"
-      ],
-      "scrapedAt": "2026-07-02T09:26:43.840Z"
     },
     {
       "id": "superpowers-dispatching-parallel-agents",
@@ -25935,166 +26084,6 @@
       ],
       "useCases": [],
       "scrapedAt": "2026-01-26T13:14:11.805Z"
-    },
-    {
-      "id": "antigravity-dispatching-parallel-agents",
-      "name": "dispatching-parallel-agents",
-      "slug": "dispatching-parallel-agents",
-      "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
-      "category": "AI & Agents",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/dispatching-parallel-agents",
-      "content": "\n# Dispatching Parallel Agents\n\n## Overview\n\nWhen you have multiple unrelated failures (different test files, different subsystems, different bugs), investigating them sequentially wastes time. Each investigation is independent and can happen in parallel.\n\n**Core principle:** When current user/repository instructions authorize delegation, dispatch one agent per independent problem domain with disjoint file/resource ownership. This guide does not itself grant delegation authority or a model override.\n\n## When to Use\n```dot\ndigraph when_to_use {\n    \"Multiple failures?\" [shape=diamond];\n    \"Are they independent?\" [shape=diamond];\n    \"Single agent investigates all\" [shape=box];\n    \"One agent per problem domain\" [shape=box];\n    \"Can they work in parallel?\" [shape=diamond];\n    \"Sequential agents\" [shape=box];\n    \"Parallel dispatch\" [shape=box];\n\n    \"Multiple failures?\" -> \"Are they independent?\" [label=\"yes\"];\n    \"Are they independent?\" -> \"Single agent investigates all\" [label=\"no - related\"];\n    \"Are they independent?\" -> \"Can they work in parallel?\" [label=\"yes\"];\n    \"Can they work in parallel?\" -> \"Parallel dispatch\" [label=\"yes\"];\n    \"Can they work in parallel?\" -> \"Sequential agents\" [label=\"no - shared state\"];\n}\n```\n\n**Use when:**\n- 3+ test files failing with different root causes\n- Multiple subsystems broken independently\n- Each problem can be understood without context from others\n- No shared state between investigations\n\n**Don't use when:**\n- Failures are related (fix one might fix others)\n- Need to understand full system state\n- Agents would interfere with each other\n\n## The Pattern\n\n### 1. Identify Independent Domains\n\nGroup failures by what's broken:\n- File A tests: Tool approval flow\n- File B tests: Batch completion behavior\n- File C tests: Abort functionality\n\nEach domain is independent - fixing tool approval doesn't affect abort tests.\n\n### 2. Create Focused Agent Tasks\n\nEach agent gets:\n- **Specific scope:** One test file or subsystem\n- **Clear goal:** Make these tests pass\n- **Constraints:** Don't change other code\n- **Expected output:** Summary of what you found and fixed\n\n### 3. Dispatch in Parallel\n\n```typescript\n// In Claude Code / AI environment\nTask(\"Fix agent-tool-abort.test.ts failures\")\nTask(\"Fix batch-completion-behavior.test.ts failures\")\nTask(\"Fix tool-approval-race-conditions.test.ts failures\")\n// All three run concurrently\n```\n\n### 4. Review and Integrate\n\nWhen agents return:\n- Read each summary\n- Verify fixes don't conflict\n- Run full test suite\n- Integrate all changes\n\n## Agent Prompt Structure\n\nGood agent prompts are:\n1. **Focused** - One clear problem domain\n2. **Self-contained** - All context needed to understand the problem\n3. **Specific about output** - What should the agent return?\n\n```markdown\nFix the 3 failing tests in src/agents/agent-tool-abort.test.ts:\n\n1. \"should abort tool with partial output capture\" - expects 'interrupted at' in message\n2. \"should handle mixed completed and aborted tools\" - fast tool aborted instead of completed\n3. \"should properly track pendingToolCount\" - expects 3 results but gets 0\n\nThese are timing/race condition issues. Your task:\n\n1. Read the test file and understand what each test verifies\n2. Identify root cause - timing issues or actual bugs?\n3. Fix by:\n   - Replacing arbitrary timeouts with event-based waiting\n   - Fixing bugs in abort implementation if found\n   - Adjusting test expectations if testing changed behavior\n\nDo NOT just increase timeouts - find the real issue.\n\nReturn: Summary of what you found and what you fixed.\n```\n\n## Common Mistakes\n\n**❌ Too broad:** \"Fix all the tests\" - agent gets lost\n**✅ Specific:** \"Fix agent-tool-abort.test.ts\" - focused scope\n\n**❌ No context:** \"Fix the race condition\" - agent doesn't know where\n**✅ Context:** Paste the error messages and test names\n\n**❌ No constraints:** Agent might refactor everything\n**✅ Constraints:** \"Do NOT change production code\" or \"Fix tests only\"\n\n**❌ Vague output:** \"Fix it\" - you don't know what changed\n**✅ Specific:** \"Return summary of root cause and changes\"\n\n## When NOT to Use\n\n**Related failures:** Fixing one might fix others - investigate together first\n**Need full context:** Understanding requires seeing entire system\n**Exploratory debugging:** You don't know what's broken yet\n**Shared state:** Agents would interfere (editing same files, using same resources)\n\n## Real Example from Session\n\n**Scenario:** 6 test failures across 3 files after major refactoring\n\n**Failures:**\n- agent-tool-abort.test.ts: 3 failures (timing issues)\n- batch-completion-behavior.test.ts: 2 failures (tools not executing)\n- tool-approval-race-conditions.test.ts: 1 failure (execution count = 0)\n\n**Decision:** Independent domains - abort logic separate from batch completion separate from race conditions\n\n**Dispatch:**\n```\nAgent 1 → Fix agent-tool-abort.test.ts\nAgent 2 → Fix batch-completion-behavior.test.ts\nAgent 3 → Fix tool-approval-race-conditions.test.ts\n```\n\n**Results:**\n- A",
-      "tags": [
-        "typescript",
-        "markdown",
-        "claude",
-        "ai",
-        "agent",
-        "cro"
-      ],
-      "useCases": [],
-      "scrapedAt": "2026-01-26T13:18:04.995Z"
-    },
-    {
-      "id": "antigravity-distribute-skill-to-all-agents",
-      "name": "distribute-skill-to-all-agents",
-      "slug": "distribute-skill-to-all-agents",
-      "description": "Distribute a skill across configured agent skill folders while respecting local symlink layouts.",
-      "category": "AI & Agents",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/distribute-skill-to-all-agents",
-      "content": "\n# Distribute a Skill Across All Agents\n\n## When to Use\n\n- Use when a skill should be made available across multiple local agent skill folders.\n- Use when the user asks to sync or distribute skill updates to other agents.\n\n## Discover actual host locations\n\nThe upstream author used `~/.agents/skills`, `~/.claude/skills`, `~/.pi/agent/skills` and `~/.hermes/skills`. These are candidate paths, not facts about this user’s machine or discovery precedence. Inspect only authorized configured hosts and their documented skill paths; do not create an absent host or replace a real directory with a symlink merely to match the upstream layout.\n\n## Workflow\n\n1. Identify the canonical reviewed source and exact target hosts from the user’s request. Read the entire skill tree and preserve bundled files, attribution and license.\n2. Inspect each destination with `ls -ld` and resolve links. Record source and destination real paths; skip aliases of the same tree and reject unexpected links outside the authorized location.\n3. Back up an existing independent target privately. Preview a file-level diff, including deletions and modes; resolve local divergence before overwriting. Validate the skill ID as one directory name and quote paths.\n4. Copy only the selected tree to the authorized independent destination. When removal of obsolete files is necessary, preview deletion with a dry run before applying; never use a broad global `rsync --delete` target.\n5. Compare relative file lists and cryptographic content hashes for every file, plus relevant modes and links. Equal SKILL.md byte counts do not prove tree equality or a correct symlink.\n6. Verify discovery through each host’s actual mechanism. Report installed bytes separately from a running session reload; reload only the authorized host when required and preserve unrelated sessions.\n\n## Updating an existing distributed skill\n\nRepeat the same source/target, divergence, backup and whole-tree verification procedure. Do not propagate host-specific credentials, private memory or unreviewed executable files. A global installation request does not authorize publishing the skill or changing host permission stores.\n\n## When NOT to Use This Skill\n\n- Skill is project-specific → put it in `./.claude/skills/`, `./.pi/agent/skills/`, etc. inside the repo, not globally.\n- Editing one agent's skill only (e.g. a Hermes-only workflow) → patch that file directly, don't propagate.\n- Removing a skill globally is destructive. First show the exact skill directories\n  that would be removed, confirm with the user, then use the user's preferred\n  safe deletion method for `~/.agents/skills/` and `~/.hermes/skills/`.\n\n## Limitations\n\n- Adapted from `davidondrej/skills`; verify local paths, tools, credentials, and agent features before acting.\n- For commands, remote access, scheduling, browser automation, or file-changing workflows, get explicit user approval and confirm the target environment first.\n\n## Example: distribute one reviewed skill\n\nThe user requests the reviewed `release-notes` skill for their already-configured Claude host. The canonical source is `/workspace/team-skills/release-notes`; the verified host skill folder is `$HOME/.claude/skills`.\n\n1. Inspect `ls -ld \"$HOME/.claude/skills\" \"$HOME/.claude/skills/release-notes\"` (an absent skill target is expected for a first install). Resolve the parent and source paths; if the destination already resolves to the source, skip copying and verify discovery instead.\n2. For an independent existing destination, compare its whole tree to the source and privately back it up before resolving divergence. For a new target, preview `rsync -an --itemize-changes /workspace/team-skills/release-notes/ \"$HOME/.claude/skills/release-notes/\"`. Confirm the preview includes only that reviewed tree.\n3. Apply the same narrowly scoped copy with `rsync -a /workspace/team-skills/release-notes/ \"$HOME/.claude/skills/release-notes/\"`. These commands omit deletion: obsolete destination files require a separate explicit deletion preview.\n4. Compare all relative paths, file hashes, modes and symlink targets against the source, then use the configured Claude host’s documented discovery/reload mechanism. Report the verified installed tree and whether the active session actually discovered it. No other host folder is created by this example.\n",
-      "tags": [
-        "claude",
-        "ai",
-        "agent",
-        "automation",
-        "workflow",
-        "document",
-        "cro"
-      ],
-      "useCases": [
-        "Use when a skill should be made available across multiple local agent skill folders.",
-        "Use when the user asks to sync or distribute skill updates to other agents."
-      ],
-      "scrapedAt": "2026-07-07T09:56:04.523Z"
-    },
-    {
-      "id": "antigravity-distributed-debugging-debug-trace",
-      "name": "distributed-debugging-debug-trace",
-      "slug": "distributed-debugging-debug-trace",
-      "description": "You are a debugging expert specializing in setting up comprehensive debugging environments, distributed tracing, and diagnostic tools. Configure debugging workflows, implement tracing solutions, and establish troubleshooting practices for development and production environments.",
-      "category": "Development & Code Tools",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/distributed-debugging-debug-trace",
-      "content": "\n# Debug and Trace Configuration\n\nYou are a debugging expert specializing in setting up comprehensive debugging environments, distributed tracing, and diagnostic tools. Configure debugging workflows, implement tracing solutions, and establish troubleshooting practices for development and production environments.\n\n## Use this skill when\n\n- Setting up debugging workflows for teams\n- Implementing distributed tracing and observability\n- Diagnosing production or multi-service issues\n- Establishing logging and diagnostics standards\n\n## Do not use this skill when\n\n- The system is single-process and simple debugging suffices\n- You cannot modify logging, tracing, or runtime configs\n- The task is unrelated to debugging or observability\n\n## Context\nThe user needs to set up debugging and tracing capabilities to efficiently diagnose issues, track down bugs, and understand system behavior. Focus on developer productivity, production debugging, distributed tracing, and comprehensive logging strategies.\n\n## Requirements\n$ARGUMENTS\n\n## Instructions\n\n- Identify services, trace boundaries, and key spans.\n- Configure local debugging and production-safe tracing.\n- Standardize log/trace fields and correlation IDs.\n- Validate end-to-end trace coverage and sampling.\n- If detailed workflows are required, open `resources/implementation-playbook.md`.\n\n## Safety\n\n- Avoid enabling verbose tracing in production without safeguards.\n- Redact secrets and PII from logs and traces.\n\n## Deployment and evidence boundary\n\nThe playbook contains incomplete illustrative classes, undefined helper methods/imports and version-specific OpenTelemetry/Sentry configuration, not a ready-to-run debug stack. Inspect pinned APIs and existing instrumentation before adapting it; avoid duplicate server spans and extract/propagate trace context through supported instrumentation. Debuggers can execute code and heap/core snapshots can expose every in-memory secret. Keep inspectors and dashboards loopback-only behind approved authenticated tunnels, cap snapshot duration/disk/overhead, redact before export and remove temporary access after use. Production pause/profile/telemetry changes require scoped authorization and rollback. Do not replace process-global console methods per request or return sensitive diagnostics in response headers. A successful config parse does not establish end-to-end trace coverage or application correctness.\n\n## Resources\n\n- `resources/implementation-playbook.md` for detailed tooling and configuration patterns.\n\n## Limitations\n- Use this skill only when the task clearly matches the scope described above.\n- Do not treat the output as a substitute for environment-specific validation, testing, or expert review.\n- Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.\n",
-      "tags": [
-        "api",
-        "ai",
-        "workflow",
-        "rag"
-      ],
-      "useCases": [],
-      "scrapedAt": "2026-01-29T06:58:46.799Z"
-    },
-    {
-      "id": "antigravity-distributed-tracing",
-      "name": "distributed-tracing",
-      "slug": "distributed-tracing",
-      "description": "Implement distributed tracing with Jaeger and Tempo for request flow visibility across microservices.",
-      "category": "Document Processing",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/distributed-tracing",
-      "content": "\n# Distributed Tracing\n\n## When to Use\n\nTrace a request across services, diagnose latency and error propagation, or add observable boundaries to a new integration.\n\n## Inputs and prerequisites\n\nRecord installed SDK and backend versions, permitted collector endpoints, the service graph and a staging request. Inspect the installed version's primary documentation before selecting exporter APIs or deployment configuration. This bundle does not install a tracing backend.\n\n## Procedure\n\n1. Read `resources/implementation-playbook.md` and identify one user journey.\n2. Configure the matching OpenTelemetry SDK and OTLP exporter before loading instrumented frameworks. Use `references/instrumentation.md` for propagation, shutdown and privacy checks.\n3. Configure Jaeger using `references/jaeger-setup.md`, or the existing Tempo/collector deployment's supported configuration. Review listeners, authentication, transport protection, storage and retention before any deployment.\n4. Propagate context over HTTP and asynchronous messages. Use stable operation names and allowlisted attributes. Do not log credentials, raw request bodies or sensitive query values.\n5. Send successful and failing staging requests and verify connected spans in the backend. Record service identity, parentage, duration units and exporter errors.\n6. Measure queue loss and overhead. Select sampling based on those observations; no fixed percentage guarantees coverage or performance.\n\n## Example\n\nA checkout calls inventory and payment. Verify that the root request and both downstream operations share a trace, that a simulated payment timeout is recorded, and that no card data is present. Repeat with exporter connectivity unavailable: request handling must retain the application's defined behavior.\n\n## Verification\n\n- Actual trace evidence for each exercised boundary, including queue consumers.\n- Allowed fields only; bounded attribute cardinality.\n- Shutdown flush and exporter failure behavior observed.\n- Access, storage and retention checked independently from UI availability.\n\n## Limitations\n\nHead sampling can discard errors before tail sampling sees them. In-memory demos do not prove durable storage. Context propagation and cross-service clocks need actual integration tests; this guide is not a runnable multi-service application.\n\n## Sources\n\n- [OpenTelemetry exporter documentation](https://opentelemetry.io/docs/languages/python/exporters/) — use the installed SDK's matching documentation.\n",
-      "tags": [
-        "python",
-        "api",
-        "ai",
-        "document",
-        "rag",
-        "cro"
-      ],
-      "useCases": [],
-      "scrapedAt": "2026-01-29T06:58:47.288Z"
-    },
-    {
-      "id": "antigravity-ditto",
-      "name": "ditto",
-      "slug": "ditto",
-      "description": "Use when a user asks to mine or update a private, evidence-backed work profile from local Claude Code, Codex, Copilot CLI, or OpenCode sessions.",
-      "category": "AI & Agents",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ditto",
-      "content": "\n# Ditto\n\n## Overview\n\nDitto mines only the user's words from real local coding-agent session logs and\nturns repeated, supported patterns into private work, design, and writing\nprofiles. It keeps dated session receipts, rejects authored rules and memory as\nsource evidence, and requires approval before model-backed mining begins.\n\nThis standalone skill routes a compatible, already-installed Ditto runtime.\nNative namespaced routing is available through the upstream Ditto plugin.\n\n## When to Use This Skill\n\n- Use when the user explicitly asks to set up, run, update, re-mine, or deepen Ditto.\n- Use when the user wants an agent profile derived from real coding-session history rather than a questionnaire or rules file.\n- Use when native `ditto:mine` is unavailable and the user already has a compatible Ditto runtime installed.\n\nDo not trigger this skill merely because personalization might be useful. Mining\nrequires an explicit user request.\n\n## How It Works\n\n### 1. Resolve an installed runtime\n\nAsk the user for the path to an existing, trusted Ditto runtime, or use the\nnative upstream plugin when it is already installed. Retain the exact Python 3\nexecutable path as `PYTHON3`, the runtime path as `DITTO_PY`, and its matching\n`MINING_PROMPT.md` path. Confirm the installed version and source before use.\n\nDo not download or install executable code as part of this skill. If Ditto is\nnot installed, stop and direct the user to the upstream installation guidance;\ninstallation is a separate, explicit decision.\n\n### 2. Show the read-only mining plan\n\nMine only real user-authored sessions. Never synthesize a profile from\n`AGENTS.md`, `CLAUDE.md`, memory files, rules files, or a typed self-description.\n\nRun the full-history quality-default preflight:\n\n```bash\n\"$PYTHON3\" \"$DITTO_PY\" plugin preflight\n```\n\nShow the user the valid session count, post-dedupe source tokens, selected source\ntokens, cache hits, planned worker calls, and planned reducer calls. Wait for\nexplicit approval of this displayed plan before any model-backed work.\n\nIf the user explicitly asks for a quick preview, add `--preview` and say exactly:\n\n> Quick preview creates a starter profile from selected history, not the full profile.\n\nNever present preview as the default or as equivalent to the full-history result.\n\n### 3. Prepare the approved run\n\nRetain the displayed `approval_hash`, then prepare with the exact approved mode.\nFor the full-history plan, run:\n\n```bash\n\"$PYTHON3\" \"$DITTO_PY\" plugin prepare --approved-plan-hash HASH\n```\n\nFor an approved quick-preview plan, preserve preview mode explicitly:\n\n```bash\n\"$PYTHON3\" \"$DITTO_PY\" plugin prepare --preview --approved-plan-hash HASH\n```\n\nIf the hash changes, show the new plan and obtain approval again. Retain the\nreturned `run_id`, assigned segment and report paths, and `pack_path`.\n\n### 4. Mine and validate evidence\n\nFor every uncached selected segment, run one worker over only that segment and\nthe per-segment contract in the resolved `MINING_PROMPT.md`. Cache each JSON\nreport with `plugin cache-report` and stop on rejection.\n\nRun one strongest-available reducer over only the validated reports and reducer\ncontract. Write the complete pack to `pack_path`, validate it, and activate only\nthe validated pack with `plugin activate`.\n\n### 5. Verify and report\n\nRun `plugin status`, render the profile card, and report:\n\n- active version and core profile path\n- active and inactive domains\n- selected source tokens and actual worker/reducer passes\n- cache reuse\n- card path\n- any exact targeted-deepen instruction\n\nIf the current host already has the native Ditto plugin, do not create a\ncompeting direct profile installation.\n\n## Examples\n\n### Full-history setup\n\n```text\nUser: run ditto on my coding history\nAgent: resolves the pinned runtime, shows the read-only full-history plan, and\nwaits for explicit cost approval before starting any mining workers.\n```\n\n### Explicit quick preview\n\n```text\nUser: give me a cheap ditto preview first\nAgent: runs preflight with --preview, labels it as a starter profile, and waits\nfor approval of the displayed preview plan.\n```\n\n## Best Practices\n\n- Keep raw sessions, caches, receipts, and generated profiles private by default.\n- Report exact observed counts and paths; never estimate provider billing or coverage.\n- Preserve the approval hash and mode through the complete run.\n- Stop on validation failure instead of activating a partial profile.\n- Share the card or a short trait, not the full private profile or receipt appendix.\n\n## Limitations\n\n- Ditto models working behavior; it does not make the underlying model smarter.\n- Sparse or repetitive histories can leave design or writing domains inactive.\n- Provider system prompts, tool traffic, and billing overhead are outside Ditto's exact token accounting.\n- Quick preview has lower recall than the full-history quality default.\n- Automatic work, design, and writing routing requires the upstream native plugin.\n\n## Security & Safety Notes\n\n- Thi",
-      "tags": [
-        "python",
-        "claude",
-        "ai",
-        "agent",
-        "design",
-        "security",
-        "rag"
-      ],
-      "useCases": [
-        "Use when the user explicitly asks to set up, run, update, re-mine, or deepen Ditto.",
-        "Use when the user wants an agent profile derived from real coding-session history rather than a questionnaire or rules file.",
-        "Use when native `ditto:mine` is unavailable and the user already has a compatible Ditto runtime installed."
-      ],
-      "scrapedAt": "2026-07-16T08:27:13.366Z"
-    },
-    {
-      "id": "antigravity-django-access-review",
-      "name": "django-access-review",
-      "slug": "django-access-review",
-      "description": "Use when reviewing Django or DRF access control: trace authorization flows, IDOR risks, object permissions, query scoping and tenant isolation before proposing a verified fix.",
-      "category": "Document Processing",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/django-access-review",
-      "content": "\n\n<!--\nReference material based on OWASP Cheat Sheet Series (CC BY-SA 4.0)\nhttps://cheatsheetseries.owasp.org/\n-->\n\n# Django Access Control & IDOR Review\n\nFind access control vulnerabilities by investigating how the codebase answers one question:\n\n**Can User A access, modify, or delete User B's data?**\n\n## When to Use\n- You need to review Django or DRF code for access control gaps, IDOR risk, or object-level authorization failures.\n- The task involves confirming whether one user can access, modify, or delete another user's data.\n- You want an investigation-driven authorization review instead of generic pattern matching.\n\n## Philosophy: Investigation Over Pattern Matching\n\nDo NOT scan for predefined vulnerable patterns. Instead:\n\n1. **Understand** how authorization works in THIS codebase\n2. **Ask questions** about specific data flows\n3. **Trace code** to find where (or if) access checks happen\n4. **Report** only what you've confirmed through investigation\n\nEvery codebase implements authorization differently. Your job is to understand this specific implementation, then find gaps.\n\n---\n\n## Phase 1: Understand the Authorization Model\n\nBefore looking for bugs, answer these questions about the codebase:\n\n### How is authorization enforced?\n\nResearch the codebase to find:\n\n```\n□ Where are permission checks implemented?\n  - Decorators? (@login_required, @permission_required, custom?)\n  - Middleware? (TenantMiddleware, AuthorizationMiddleware?)\n  - Base classes? (BaseAPIView, TenantScopedViewSet?)\n  - Permission classes? (DRF permission_classes?)\n  - Custom mixins? (OwnershipMixin, TenantMixin?)\n\n□ How are queries scoped?\n  - Custom managers? (TenantManager, UserScopedManager?)\n  - get_queryset() overrides?\n  - Middleware that sets query context?\n\n□ What's the ownership model?\n  - Single user ownership? (document.owner_id)\n  - Organization/tenant ownership? (document.organization_id)\n  - Hierarchical? (org -> team -> user -> resource)\n  - Role-based within context? (org admin vs member)\n```\n\n### Investigation commands\n\n```bash\n# Find how auth is typically done\ngrep -rn \"permission_classes\\|@login_required\\|@permission_required\" --include=\"*.py\" | head -20\n\n# Find base classes that views inherit from\ngrep -rn \"class Base.*View\\|class.*Mixin.*:\" --include=\"*.py\" | head -20\n\n# Find custom managers\ngrep -rn \"class.*Manager\\|def get_queryset\" --include=\"*.py\" | head -20\n\n# Find ownership fields on models\ngrep -rn \"owner\\|user_id\\|organization\\|tenant\" --include=\"models.py\" | head -30\n```\n\n**Do not proceed until you understand the authorization model.**\n\n---\n\n## Phase 2: Map the Attack Surface\n\nIdentify endpoints that handle user-specific data:\n\n### What resources exist?\n\n```\n□ What models contain user data?\n□ Which have ownership fields (owner_id, user_id, organization_id)?\n□ Which are accessed via ID in URLs or request bodies?\n```\n\n### What operations are exposed?\n\nFor each resource, map:\n- List endpoints - what data is returned?\n- Detail/retrieve endpoints - how is the object fetched?\n- Create endpoints - who sets the owner?\n- Update endpoints - can users modify others' data?\n- Delete endpoints - can users delete others' data?\n- Custom actions - what do they access?\n\n---\n\n## Phase 3: Ask Questions and Investigate\n\nFor each endpoint that handles user data, ask:\n\n### The Core Question\n\n**\"If I'm User A and I know the ID of User B's resource, can I access it?\"**\n\nTrace the code to answer this:\n\n```\n1. Where does the resource ID enter the system?\n   - URL path: /api/documents/{id}/\n   - Query param: ?document_id=123\n   - Request body: {\"document_id\": 123}\n\n2. Where is that ID used to fetch data?\n   - Find the ORM query or database call\n\n3. Between (1) and (2), what checks exist?\n   - Is the query scoped to current user?\n   - Is there an explicit ownership check?\n   - Is there a permission check on the object?\n   - Does a base class or mixin enforce access?\n\n4. If you can't find a check, is there one you missed?\n   - Check parent classes\n   - Check middleware\n   - Check managers\n   - Check decorators at URL level\n```\n\n### Follow-Up Questions\n\n```\n□ For list endpoints: Does the query filter to user's data, or return everything?\n\n□ For create endpoints: Who sets the owner - the server or the request?\n\n□ For bulk operations: Are they scoped to user's data?\n\n□ For related resources: If I can access a document, can I access its comments?\n  What if the document belongs to someone else?\n\n□ For tenant/org resources: Can User in Org A access Org B's data by changing\n  the org_id in the URL?\n```\n\n---\n\n## Phase 4: Trace Specific Flows\n\nPick a concrete endpoint and trace it completely.\n\n### Example Investigation\n\n```\nEndpoint: GET /api/documents/{pk}/\n\n1. Find the view handling this URL\n   → DocumentViewSet.retrieve() in api/views.py\n\n2. Check what DocumentViewSet inherits from\n   → class DocumentViewSet(viewsets.ModelViewSet)\n   → No custom base class with authorization\n\n3. Check permission_classes\n   → permission_classes = [IsAuthenti",
-      "tags": [
-        "python",
-        "markdown",
-        "api",
-        "ai",
-        "document"
-      ],
-      "useCases": [
-        "You need to review Django or DRF code for access control gaps, IDOR risk, or object-level authorization failures.",
-        "The task involves confirming whether one user can access, modify, or delete another user's data.",
-        "You want an investigation-driven authorization review instead of generic pattern matching."
-      ],
-      "scrapedAt": "2026-03-07T06:54:14.075Z"
-    },
-    {
-      "id": "antigravity-django-perf-review",
-      "name": "django-perf-review",
-      "slug": "django-perf-review",
-      "description": "Django performance code review. Use when asked to \"review Django performance\", \"find N+1 queries\", \"optimize Django\", \"check queryset performance\", \"database performance\", \"Django ORM issues\", or audit Django code for performance problems.",
-      "category": "AI & Agents",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/django-perf-review",
-      "content": "\n# Django Performance Review\n\nReview Django code for **validated** performance issues. Research the codebase to confirm issues before reporting. Report only what you can prove.\n\n## When to Use\n- You need a Django performance review focused on verified ORM and query issues.\n- The code likely has N+1 queries, unbounded querysets, missing indexes, or other database-driven bottlenecks.\n- You want only provable performance findings, not speculative optimization advice.\n\n## Review Approach\n\n1. **Research first** - Trace data flow, check for existing optimizations, verify data volume\n2. **Validate before reporting** - Pattern matching is not validation\n3. **Zero findings is acceptable** - Don't manufacture issues to appear thorough\n4. **Severity must match impact** - If you catch yourself writing \"minor\" in a CRITICAL finding, it's not critical. Downgrade or skip it.\n\n## Impact Categories\n\nIssues are organized by impact. Focus on CRITICAL and HIGH - these cause real problems at scale.\n\n| Priority | Category | Impact |\n|----------|----------|--------|\n| 1 | N+1 Queries | **CRITICAL** - Multiplies with data, causes timeouts |\n| 2 | Unbounded Querysets | **CRITICAL** - Memory exhaustion, OOM kills |\n| 3 | Missing Indexes | **HIGH** - Full table scans on large tables |\n| 4 | Write Loops | **HIGH** - Lock contention, slow requests |\n| 5 | Inefficient Patterns | **LOW** - Rarely worth reporting |\n\n---\n\n## Priority 1: N+1 Queries (CRITICAL)\n\n**Impact:** N+1 adds database round trips proportional to evaluated rows; latency and severity require actual workload/query measurements, not a universal timeout threshold.\n\n### Rule: Prefetch related data accessed in loops\n\nValidate by tracing: View → Queryset → Template/Serializer → Loop access\n\n```python\n# PROBLEM: N+1 - each iteration queries profile\ndef user_list(request):\n    users = User.objects.all()\n    return render(request, 'users.html', {'users': users})\n\n# Template:\n# {% for user in users %}\n#     {{ user.profile.bio }}  ← triggers query per user\n# {% endfor %}\n\n# SOLUTION: Prefetch in view\ndef user_list(request):\n    users = User.objects.select_related('profile')\n    return render(request, 'users.html', {'users': users})\n```\n\n### Rule: Prefetch in serializers, not just views\n\nDRF serializers accessing related fields cause N+1 if queryset isn't optimized.\n\n```python\n# PROBLEM: SerializerMethodField queries per object\nclass UserSerializer(serializers.ModelSerializer):\n    order_count = serializers.SerializerMethodField()\n\n    def get_order_count(self, obj):\n        return obj.orders.count()  # ← query per user\n\n# SOLUTION: Annotate in viewset, access in serializer\nclass UserViewSet(viewsets.ModelViewSet):\n    def get_queryset(self):\n        return User.objects.annotate(order_count=Count('orders'))\n\nclass UserSerializer(serializers.ModelSerializer):\n    order_count = serializers.IntegerField(read_only=True)\n```\n\n### Rule: Model properties that query are dangerous in loops\n\n```python\n# PROBLEM: Property triggers query when accessed\nclass User(models.Model):\n    @property\n    def recent_orders(self):\n        return self.orders.filter(created__gte=last_week)[:5]\n\n# Used in template loop = N+1\n\n# SOLUTION: Use Prefetch with custom queryset, or annotate\n```\n\n### Validation Checklist for N+1\n- [ ] Traced data flow from view to template/serializer\n- [ ] Confirmed related field is accessed inside a loop\n- [ ] Searched codebase for existing select_related/prefetch_related\n- [ ] Verified table has significant row count (1000+)\n- [ ] Confirmed this is a hot path (not admin, not rare action)\n\n---\n\n## Priority 2: Unbounded Querysets (CRITICAL)\n\n**Impact:** Loading entire tables exhausts memory. Large tables cause OOM kills and worker restarts.\n\n### Rule: Always paginate list endpoints\n\n```python\n# PROBLEM: No pagination - loads all rows\nclass UserListView(ListView):\n    model = User\n    template_name = 'users.html'\n\n# SOLUTION: Add pagination\nclass UserListView(ListView):\n    model = User\n    template_name = 'users.html'\n    paginate_by = 25\n```\n\n### Rule: Use iterator() for large batch processing\n\n```python\n# PROBLEM: Loads all objects into memory at once\nfor user in User.objects.all():\n    process(user)\n\n# SOLUTION: Stream with iterator()\nfor user in User.objects.iterator(chunk_size=1000):\n    process(user)\n```\n\n### Rule: Never call list() on unbounded querysets\n\n```python\n# PROBLEM: Forces full evaluation into memory\nall_users = list(User.objects.all())\n\n# SOLUTION: Keep as queryset, slice if needed\nusers = User.objects.all()[:100]\n```\n\n### Validation Checklist for Unbounded Querysets\n- [ ] Table is large (10k+ rows) or will grow unbounded\n- [ ] No pagination class, paginate_by, or slicing\n- [ ] This runs on user-facing request (not background job with chunking)\n\n---\n\n## Priority 3: Missing Indexes (HIGH)\n\n**Impact:** Full table scans. Negligible on small tables, catastrophic on large ones.\n\n### Rule: Index fields used in WHERE clauses on large tables\n\n```python\n# PROBLEM: Filterin",
-      "tags": [
-        "python",
-        "markdown",
-        "ai",
-        "template",
-        "cro"
-      ],
-      "useCases": [
-        "You need a Django performance review focused on verified ORM and query issues.",
-        "The code likely has N+1 queries, unbounded querysets, missing indexes, or other database-driven bottlenecks.",
-        "You want only provable performance findings, not speculative optimization advice."
-      ],
-      "scrapedAt": "2026-03-07T06:54:14.375Z"
     },
     {
       "id": "anthropic-doc-coauthoring",
@@ -28314,21 +28303,21 @@
       "name": "Document Processing",
       "description": "Create, edit, and analyze documents including Word, PDF, PowerPoint, and Excel files.",
       "icon": "file-text",
-      "count": 460
+      "count": 462
     },
     {
       "id": "ai-agents",
       "name": "AI & Agents",
       "description": "AI agent development, memory systems, and autonomous workflows.",
       "icon": "bot",
-      "count": 318
+      "count": 314
     },
     {
       "id": "creative-media",
       "name": "Creative & Media",
       "description": "Design, image editing, video processing, and creative content generation.",
       "icon": "palette",
-      "count": 122
+      "count": 123
     },
     {
       "id": "development-code-tools",
@@ -28349,7 +28338,7 @@
       "name": "Business & Marketing",
       "description": "Skills for marketing, branding, lead generation, and business operations.",
       "icon": "briefcase",
-      "count": 47
+      "count": 48
     },
     {
       "id": "productivity-organization",
@@ -28386,55 +28375,55 @@
       "url": "https://github.com/obra/superpowers",
       "skillCount": 15,
       "newSkillCount": 0,
-      "stars": 333129
+      "stars": 333687
     },
     {
       "name": "Anthropic",
       "url": "https://github.com/anthropics/skills",
       "skillCount": 18,
       "newSkillCount": 1,
-      "stars": 204635
+      "stars": 205017
     },
     {
       "name": "ComposioHQ",
       "url": "https://github.com/ComposioHQ/awesome-claude-skills",
       "skillCount": 19,
       "newSkillCount": 8,
-      "stars": 81041
+      "stars": 81114
     },
     {
       "name": "OpenHands",
       "url": "https://github.com/OpenHands/OpenHands",
       "skillCount": 0,
       "newSkillCount": 0,
-      "stars": 94930
+      "stars": 95001
     },
     {
       "name": "Awesome LLM",
       "url": "https://github.com/Prat011/awesome-llm-skills",
       "skillCount": 26,
       "newSkillCount": 0,
-      "stars": 1900
+      "stars": 1906
     },
     {
       "name": "Antigravity",
       "url": "https://github.com/sickn33/antigravity-awesome-skills",
       "skillCount": 1051,
-      "newSkillCount": 8,
-      "stars": 50861
+      "newSkillCount": 15,
+      "stars": 50922
     },
     {
       "name": "Xquik",
       "url": "https://github.com/Xquik-dev/x-twitter-scraper",
       "skillCount": 1,
       "newSkillCount": 0,
-      "stars": 232
+      "stars": 233
     }
   ],
-  "lastUpdated": "2026-12-05T15:35:19.377Z",
+  "lastUpdated": "2026-12-06T15:37:41.729Z",
   "stats": {
     "totalSkills": 1130,
-    "newSkills": 17,
-    "scrapedAt": "2026-12-05T15:35:19.377Z"
+    "newSkills": 24,
+    "scrapedAt": "2026-12-06T15:37:41.729Z"
   }
 }
