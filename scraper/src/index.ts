@@ -8,6 +8,7 @@ import { scrapeSuperPowersSkills, SUPERPOWERS_REPO } from './scrapers/superpower
 import { scrapeAwesomeLLMSkills, AWESOME_LLM_REPO } from './scrapers/awesome-llm.js';
 import { scrapeAntigravitySkills, ANTIGRAVITY_REPO } from './scrapers/antigravity.js';
 import { scrapeXquikSkills, XQUIK_REPO } from './scrapers/xquik.js';
+import { scrapeFairValidSkills, FAIRVALID_REPO } from './scrapers/fairvalid.js';
 import { processSkills, generateSearchIndex, type RepoStars } from './processor.js';
 import { fetchRepoInfo, checkInitialRateLimit } from './github.js';
 import type { Skill, ScrapedData, GitHubRepo } from './types.js';
@@ -60,6 +61,7 @@ async function main() {
     awesomeLlm: await fetchStars(AWESOME_LLM_REPO),
     antigravity: await fetchStars(ANTIGRAVITY_REPO),
     xquik: await fetchStars(XQUIK_REPO),
+    fairvalid: await fetchStars(FAIRVALID_REPO),
   };
   console.log(`  • Superpowers: ${stars.superpowers.toLocaleString()} stars`);
   console.log(`  • Anthropic: ${stars.anthropic.toLocaleString()} stars`);
@@ -132,6 +134,12 @@ async function main() {
     allSkills.push(...xquikSkills);
   } catch (err) {
     console.error('Error scraping Xquik Skills:', err);
+  }
+
+  try {
+    allSkills.push(...await scrapeFairValidSkills());
+  } catch (err) {
+    console.error('Error scraping FairValid Skills:', err);
   }
 
   console.log('\n' + '='.repeat(50));
