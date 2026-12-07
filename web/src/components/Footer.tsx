@@ -41,6 +41,16 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
+                  href="https://github.com/moonlitnayeem/fairvalid-ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-400 hover:text-white transition-colors"
+                >
+                  FairValid Task Skills
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://github.com/obra/superpowers"
                   target="_blank"
                   rel="noopener noreferrer"

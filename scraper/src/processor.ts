@@ -8,6 +8,7 @@ export interface RepoStars {
   awesomeLlm: number;
   antigravity: number;
   xquik: number;
+  fairvalid: number;
 }
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -39,7 +40,7 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
 export function processSkills(
   skills: Skill[],
   existingSkills: Skill[] = [],
-  stars: RepoStars = { composio: 0, openhands: 0, anthropic: 0, superpowers: 0, awesomeLlm: 0, antigravity: 0, xquik: 0 }
+  stars: RepoStars = { composio: 0, openhands: 0, anthropic: 0, superpowers: 0, awesomeLlm: 0, antigravity: 0, xquik: 0, fairvalid: 0 }
 ): ScrapedData {
   const scrapedAt = new Date().toISOString();
 
@@ -106,6 +107,13 @@ export function processSkills(
   }
 
   const sources: SourceInfo[] = [
+    {
+      name: 'FairValid',
+      url: 'https://github.com/moonlitnayeem/fairvalid-ai',
+      skillCount: sourceCount.get('fairvalid') || 0,
+      newSkillCount: newSkillsBySource.get('fairvalid') || 0,
+      stars: stars.fairvalid,
+    },
     {
       name: 'Superpowers',
       url: 'https://github.com/obra/superpowers',

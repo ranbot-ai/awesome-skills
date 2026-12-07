@@ -37,6 +37,7 @@ export function getSourceLabel(source: string): string {
     'awesome-llm': 'Awesome LLM',
     antigravity: 'Antigravity',
     xquik: 'Xquik',
+    fairvalid: 'FairValid',
   };
   return labels[source] || source;
 }
@@ -50,6 +51,7 @@ export function getSourceColor(source: string): string {
     'awesome-llm': 'bg-pink-500',
     antigravity: 'bg-purple-500',
     xquik: 'bg-cyan-500',
+    fairvalid: 'bg-orange-500',
   };
   return colors[source] || 'bg-gray-500';
 }
