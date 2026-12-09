@@ -1,0 +1,22 @@
+{
+  "id": "antigravity-appstream-desktop-launchable-audit",
+  "name": "appstream-desktop-launchable-audit",
+  "slug": "appstream-desktop-launchable-audit",
+  "description": "Compare declared AppStream desktop-id launchables with the desktop files staged for the same release.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/appstream-desktop-launchable-audit",
+  "content": "\n# AppStream Desktop Launchable Audit\n\n## Overview\n\nCompare declared AppStream desktop-id launchables with the desktop files staged for the same release. Interpret findings within the stated evidence profile.\n\n## When to Use\n\n- Use when a software center lists the package but its declared launch target is missing.\n- Use the linked related guides for upstream creation or deployment workflows.\n\n## Prerequisites\n\nUse Python 3.12 and the standard library with a small authorized local capture. Prepare [the verification block](references/verification.md) and inspect the supported inputs before execution.\n\n## How It Works\n\n### 1. Collect the evidence\n\nSupply component_type desktop-application, id, launchables with type and value, staged_ids and intended_id. Project these values from reviewed MetaInfo and staged file listings.\n\n### 2. Evaluate the records\n\nCompare each desktop-id launchable with the staged IDs. Confirm the project-requested explicit launcher is included.\n\n### 3. Verify the result\n\nReport the first relevant finding codes and locations. Preserve uncertainty from any missing observation. Retain the fixture input and expected output so the result can be independently replayed.\n\n## Examples\n\n> Check this release artifact because a software center lists the package but its declared launch target is missing.\n\nA declared launchable that is absent from staged_ids yields desktop_launchable_missing_from_stage. This is an illustrative result. Run `python -I verify.py --self-test` and compare the structured output.\n\n## Limitations\n\n- Validates a selected release projection. No XML parser, software center cache, installation or activation behavior is exercised.\n- A clean result applies to the supplied capture and selected profile.\n\n## Safety and side effects\n\nRead one explicitly selected, stable local evidence file. Use a reviewed capture with private paths and identifiers redacted as appropriate. The code makes no network requests and performs no writes or subprocess execution.\n\n## Sources and related skills\n\n- [AppStream 1.2 MetaInfo](https://www.freedesktop.org/software/appstream/docs/chap-Metadata.html)\n- [electron-development](https://github.com/sickn33/agentic-awesome-skills/blob/6c7b341823618ce04329bd675b5059e80235691e/skills/electron-development/SKILL.md)\n- [fedora-hyprland-installer](https://github.com/sickn33/agentic-awesome-skills/blob/6c7b341823618ce04329bd675b5059e80235691e/skills/fedora-hyprland-installer/SKILL.md)\n",
+  "tags": [
+    "python",
+    "ai",
+    "agent",
+    "workflow"
+  ],
+  "useCases": [
+    "Use when a software center lists the package but its declared launch target is missing.",
+    "Use the linked related guides for upstream creation or deployment workflows."
+  ],
+  "scrapedAt": "2026-12-09T20:23:54.665Z"
+}

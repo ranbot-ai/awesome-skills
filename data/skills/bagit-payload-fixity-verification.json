@@ -1,0 +1,23 @@
+{
+  "id": "antigravity-bagit-payload-fixity-verification",
+  "name": "bagit-payload-fixity-verification",
+  "slug": "bagit-payload-fixity-verification",
+  "description": "Recompute SHA-256 or SHA-512 against the exact authorized bytes of one BagIt payload member.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bagit-payload-fixity-verification",
+  "content": "\n# BagIt Payload Fixity Verification\n\n## Overview\n\nRecompute SHA-256 or SHA-512 against the exact authorized bytes of one BagIt payload member. Interpret findings within the stated evidence profile.\n\n## When to Use\n\n- Use when a transferred file has the expected size but could have changed during handoff.\n- Use the linked related guides for upstream creation or deployment workflows.\n\n## Prerequisites\n\nUse Python 3.12 and the standard library with a small authorized local capture. Prepare [the verification block](references/verification.md) and inspect the supported inputs before execution.\n\n## How It Works\n\n### 1. Collect the evidence\n\nSupply algorithm, digest copied from one manifest, and payload_hex for the complete member up to 16 KiB. Keep the original manifest entry and byte scope with the evidence.\n\n### 2. Evaluate the records\n\nCompute the selected digest over precisely the supplied bytes. Normalize permitted hex case in the manifest digest and compare values.\n\n### 3. Verify the result\n\nReport the first relevant finding codes and locations. Preserve uncertainty from any missing observation. Retain the fixture input and expected output so the result can be independently replayed.\n\n## Examples\n\n> Check this release artifact because a transferred file has the expected size but could have changed during handoff.\n\nReplacing abc with abd without changing the recorded digest yields bagit_payload_digest_disagrees. This is an illustrative result. Run `python -I verify.py --self-test` and compare the structured output.\n\n## Limitations\n\n- This checks byte identity against one recorded digest for a small complete member. It does not establish manifest authenticity, whole-bag inventory or larger-file streaming.\n- A clean result applies to the supplied capture and selected profile.\n\n## Safety and side effects\n\nRead one explicitly selected, stable local evidence file. Use a reviewed capture with private paths and identifiers redacted as appropriate. The code makes no network requests and performs no writes or subprocess execution.\n\n## Sources and related skills\n\n- [RFC 8493 §2.1.3, §2.4 and §3](https://www.rfc-editor.org/rfc/rfc8493)\n- [git-submodule-release-archive-coverage](https://github.com/sickn33/agentic-awesome-skills/blob/6c7b341823618ce04329bd675b5059e80235691e/skills/git-submodule-release-archive-coverage/SKILL.md)\n- [git-lfs-pointer-payload-audit](https://github.com/sickn33/agentic-awesome-skills/blob/6c7b341823618ce04329bd675b5059e80235691e/skills/git-lfs-pointer-payload-audit/SKILL.md)\n",
+  "tags": [
+    "python",
+    "ai",
+    "agent",
+    "workflow",
+    "rag"
+  ],
+  "useCases": [
+    "Use when a transferred file has the expected size but could have changed during handoff.",
+    "Use the linked related guides for upstream creation or deployment workflows."
+  ],
+  "scrapedAt": "2026-12-09T20:25:53.921Z"
+}

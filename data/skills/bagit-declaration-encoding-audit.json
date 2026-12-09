@@ -1,0 +1,23 @@
+{
+  "id": "antigravity-bagit-declaration-encoding-audit",
+  "name": "bagit-declaration-encoding-audit",
+  "slug": "bagit-declaration-encoding-audit",
+  "description": "Check the two-line BagIt 1.0 declaration against a defined ASCII-compatible UTF-8 tag-file profile.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bagit-declaration-encoding-audit",
+  "content": "\n# BagIt Declaration Encoding Audit\n\n## Overview\n\nCheck the two-line BagIt 1.0 declaration against a defined ASCII-compatible UTF-8 tag-file profile. Interpret findings within the stated evidence profile.\n\n## When to Use\n\n- Use when an ingest pipeline rejects bagit.txt after an editor rewrites its version, encoding marker or byte order mark.\n- Use the linked related guides for upstream creation or deployment workflows.\n\n## Prerequisites\n\nUse Python 3.12 and the standard library with a small authorized local capture. Prepare [the verification block](references/verification.md) and inspect the supported inputs before execution.\n\n## How It Works\n\n### 1. Collect the evidence\n\nSupply exact bagit_txt_hex from a bounded single declaration file selected by the user. Preserve its order, line endings and any BOM.\n\n### 2. Evaluate the records\n\nDecode only the supported declaration profile. Check the two expected fields and accept LF or CRLF for the capture.\n\n### 3. Verify the result\n\nReport the first relevant finding codes and locations. Preserve uncertainty from any missing observation. Retain the fixture input and expected output so the result can be independently replayed.\n\n## Examples\n\n> Check this release artifact because an ingest pipeline rejects bagit.txt after an editor rewrites its version, encoding marker or byte order mark.\n\nA UTF-8 BOM yields declaration_bom. A declaration advertising 0.97 yields bagit_declaration_version_disagrees. This is an illustrative result. Run `python -I verify.py --self-test` and compare the structured output.\n\n## Limitations\n\n- This is the BagIt 1.0 UTF-8 tag profile. Other character encodings and bag versions require separate handling.\n- A clean result applies to the supplied capture and selected profile.\n\n## Safety and side effects\n\nRead one explicitly selected, stable local evidence file. Use a reviewed capture with private paths and identifiers redacted as appropriate. The code makes no network requests and performs no writes or subprocess execution.\n\n## Sources and related skills\n\n- [RFC 8493 §2.1.1](https://www.rfc-editor.org/rfc/rfc8493)\n- [git-submodule-release-archive-coverage](https://github.com/sickn33/agentic-awesome-skills/blob/6c7b341823618ce04329bd675b5059e80235691e/skills/git-submodule-release-archive-coverage/SKILL.md)\n- [git-lfs-pointer-payload-audit](https://github.com/sickn33/agentic-awesome-skills/blob/6c7b341823618ce04329bd675b5059e80235691e/skills/git-lfs-pointer-payload-audit/SKILL.md)\n",
+  "tags": [
+    "python",
+    "ai",
+    "agent",
+    "workflow",
+    "rag"
+  ],
+  "useCases": [
+    "Use when an ingest pipeline rejects bagit.txt after an editor rewrites its version, encoding marker or byte order mark.",
+    "Use the linked related guides for upstream creation or deployment workflows."
+  ],
+  "scrapedAt": "2026-12-09T20:25:52.481Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "antigravity-bagit-payload-manifest-coverage-audit",
+  "name": "bagit-payload-manifest-coverage-audit",
+  "slug": "bagit-payload-manifest-coverage-audit",
+  "description": "Compare each parsed BagIt payload manifest with a bounded inventory of the payload files actually staged.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bagit-payload-manifest-coverage-audit",
+  "content": "\n# BagIt Payload Manifest Coverage Audit\n\n## Overview\n\nCompare each parsed BagIt payload manifest with a bounded inventory of the payload files actually staged. Interpret findings within the stated evidence profile.\n\n## When to Use\n\n- Use when a transfer omits a payload member or lists it multiple times after repackaging.\n- Use the linked related guides for upstream creation or deployment workflows.\n\n## Prerequisites\n\nUse Python 3.12 and the standard library with a small authorized local capture. Prepare [the verification block](references/verification.md) and inspect the supported inputs before execution.\n\n## How It Works\n\n### 1. Collect the evidence\n\nSupply payload_partitions as the complete regular-file path list under data/ and manifests with algorithm and ordered paths. Use the supported portable path subset.\n\n### 2. Evaluate the records\n\nCompare every manifest independently with the same supplied inventory. Detect duplicate manifest algorithms, repeated paths and missing or extra entries.\n\n### 3. Verify the result\n\nReport the first relevant finding codes and locations. Preserve uncertainty from any missing observation. Retain the fixture input and expected output so the result can be independently replayed.\n\n## Examples\n\n> Check this release artifact because a transfer omits a payload member or lists it multiple times after repackaging.\n\nStaging data/a and data/b with only data/a in a manifest yields payload_manifest_inventory_disagrees. This is an illustrative result. Run `python -I verify.py --self-test` and compare the structured output.\n\n## Limitations\n\n- Does not verify listed hashes, parse percent-encoded paths, scan directories or follow links. Supply one authorized coherent snapshot.\n- A clean result applies to the supplied capture and selected profile.\n\n## Safety and side effects\n\nRead one explicitly selected, stable local evidence file. Use a reviewed capture with private paths and identifiers redacted as appropriate. The code makes no network requests and performs no writes or subprocess execution.\n\n## Sources and related skills\n\n- [RFC 8493 §2.1.3 and §3](https://www.rfc-editor.org/rfc/rfc8493)\n- [git-submodule-release-archive-coverage](https://github.com/sickn33/agentic-awesome-skills/blob/6c7b341823618ce04329bd675b5059e80235691e/skills/git-submodule-release-archive-coverage/SKILL.md)\n- [git-lfs-pointer-payload-audit](https://github.com/sickn33/agentic-awesome-skills/blob/6c7b341823618ce04329bd675b5059e80235691e/skills/git-lfs-pointer-payload-audit/SKILL.md)\n",
+  "tags": [
+    "python",
+    "ai",
+    "agent",
+    "workflow",
+    "rag"
+  ],
+  "useCases": [
+    "Use when a transfer omits a payload member or lists it multiple times after repackaging.",
+    "Use the linked related guides for upstream creation or deployment workflows."
+  ],
+  "scrapedAt": "2026-12-09T20:25:54.730Z"
+}

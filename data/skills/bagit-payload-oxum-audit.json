@@ -1,0 +1,23 @@
+{
+  "id": "antigravity-bagit-payload-oxum-audit",
+  "name": "bagit-payload-oxum-audit",
+  "slug": "bagit-payload-oxum-audit",
+  "description": "Recompute the payload's octet and stream counts and compare them with the supplied BagIt Payload-Oxum value.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bagit-payload-oxum-audit",
+  "content": "\n# BagIt Payload-Oxum Audit\n\n## Overview\n\nRecompute the payload's octet and stream counts and compare them with the supplied BagIt Payload-Oxum value. Interpret findings within the stated evidence profile.\n\n## When to Use\n\n- Use when an ingest job needs a quick completeness check before a separate fixity pass.\n- Use the linked related guides for upstream creation or deployment workflows.\n\n## Prerequisites\n\nUse Python 3.12 and the standard library with a small authorized local capture. Prepare [the verification block](references/verification.md) and inspect the supported inputs before execution.\n\n## How It Works\n\n### 1. Collect the evidence\n\nSupply oxum as the exact field value and sizes as the complete authorized regular payload file sizes in bytes, including zero-length files.\n\n### 2. Evaluate the records\n\nCompare total octets and the file count. Keep the result as a completeness hint and run independent byte-level checks before declaring the bag valid.\n\n### 3. Verify the result\n\nReport the first relevant finding codes and locations. Preserve uncertainty from any missing observation. Retain the fixture input and expected output so the result can be independently replayed.\n\n## Examples\n\n> Check this release artifact because an ingest job needs a quick completeness check before a separate fixity pass.\n\nFile sizes 3, 0 and 7 have Payload-Oxum 10.3. A declared 10.2 yields payload_oxum_disagrees. This is an illustrative result. Run `python -I verify.py --self-test` and compare the structured output.\n\n## Limitations\n\n- Equal size and count leave byte identity unverified. This profile requires exact complete size evidence and bounds file counts.\n- A clean result applies to the supplied capture and selected profile.\n\n## Safety and side effects\n\nRead one explicitly selected, stable local evidence file. Use a reviewed capture with private paths and identifiers redacted as appropriate. The code makes no network requests and performs no writes or subprocess execution.\n\n## Sources and related skills\n\n- [RFC 8493 §2.2.2](https://www.rfc-editor.org/rfc/rfc8493)\n- [git-submodule-release-archive-coverage](https://github.com/sickn33/agentic-awesome-skills/blob/6c7b341823618ce04329bd675b5059e80235691e/skills/git-submodule-release-archive-coverage/SKILL.md)\n- [git-lfs-pointer-payload-audit](https://github.com/sickn33/agentic-awesome-skills/blob/6c7b341823618ce04329bd675b5059e80235691e/skills/git-lfs-pointer-payload-audit/SKILL.md)\n",
+  "tags": [
+    "python",
+    "ai",
+    "agent",
+    "workflow",
+    "rag"
+  ],
+  "useCases": [
+    "Use when an ingest job needs a quick completeness check before a separate fixity pass.",
+    "Use the linked related guides for upstream creation or deployment workflows."
+  ],
+  "scrapedAt": "2026-12-09T20:25:55.595Z"
+}
