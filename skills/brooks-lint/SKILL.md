@@ -60,8 +60,8 @@ Brooks Lint applies each book's core principles as a review lens:
 # Install via Claude Code plugin marketplace
 # Search: "brooks-lint" in Claude Code > Extensions
 
-# Or install via NPX (Antigravity)
-npx agentic-awesome-skills --claude
+# Or install this skill from the GitHub release
+gh skill install sickn33/agentic-awesome-skills skills/brooks-lint/SKILL.md --agent claude-code --scope user --pin v22.0.0
 # Then invoke: @brooks-lint
 ```
 
@@ -117,7 +117,4 @@ npx agentic-awesome-skills --claude
 ## Related Skills
 
 - `@logic-lens` — Complementary: catches logic bugs; brooks-lint catches design issues
-- `@security-auditor` — Specialized security-only deep scan
-- `@lint-and-validate` — Style/syntax linting to run alongside design review
-
-##
+- `@security-auditor` — Specialized secu
