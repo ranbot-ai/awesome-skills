@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azur
 # Azure Queue Storage library for Rust
 ## When to Use
 
-Use this skill when you need azure Queue Storage library for Rust. Send, receive, and manage queue messages. Triggers: "queue storage rust", "QueueClient rust", "send message rust", "receive messages rust", "QueueServiceClient rust", "queue rust".
+Use the Rust Queue Storage client when the target is a queue in an Azure Storage account.
 
 
 Client library for Azure Queue Storage — send, receive, and manage queue messages.
@@ -146,4 +146,6 @@ For Entra ID auth, assign one of these roles to the identity:
 | Role                                   | Access                 |
 | -------------------------------------- | ---------------------- |
 | `Storage Queue Data Reader`            | Read and peek messages |
-| `Storage Queue Data Contrib
+| `Storage Queue Data Contributor`       | Read/write messages    |
+| `Storage Queue Data Message Sender`    | Send messages only     |
+| `Storage Queue Data Message Processor` | Receive 

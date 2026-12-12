@@ -3,7 +3,7 @@ name: azure-monitor-opentelemetry-ts
 description: Auto-instrument Node.js applications with distributed tracing, metrics, and logs. 
 category: Document Processing
 source: antigravity
-tags: [typescript, node, api, ai, workflow, document, azure, rag, cro]
+tags: [typescript, node, api, ai, document, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-monitor-opentelemetry-ts
 ---
 

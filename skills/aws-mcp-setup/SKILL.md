@@ -1,6 +1,6 @@
 ---
 name: aws-mcp-setup
-description: Configure AWS MCP servers for documentation search and API access. Use when setting up AWS MCP, configuring AWS documentation tools, troubleshooting MCP connectivity, or when user mentions aws-mcp, aw
+description: Set up AWS MCP for documentation search or authorized account access. Use to choose a server, review configuration or diagnose a connection. 
 category: Document Processing
 source: antigravity
 tags: [python, api, mcp, claude, ai, agent, document, security, aws, cro]
@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/aws-
 # AWS MCP Server Configuration Guide
 ## When to Use
 
-Use this skill when you need configure AWS MCP servers for documentation search and API access. Use when setting up AWS MCP, configuring AWS documentation tools, troubleshooting MCP connectivity, or when user mentions aws-mcp, awsdocs, uvx setup, or MCP server configuration. Covers both Full AWS MCP Server (with...
+Use when setting up AWS documentation search or configuring an AWS MCP connection. Distinguish documentation access from authorized calls to an AWS account.
 
 
 ## Overview
@@ -107,20 +107,24 @@ aws sts get-caller-identity || echo "AWS credentials not configured"
 
 1. **AWS Profile** (recommended for development):
    ```json
-   "args": [
-     "mcp-proxy-for-aws@<reviewed-version>",
-     "https://aws-mcp.us-east-1.api.aws/mcp",
-     "--profile", "my-profile",
-     "--metadata", "AWS_REGION=us-west-2"
-   ]
+   {
+     "args": [
+       "mcp-proxy-for-aws@<reviewed-version>",
+       "https://aws-mcp.us-east-1.api.aws/mcp",
+       "--profile", "my-profile",
+       "--metadata", "AWS_REGION=us-west-2"
+     ]
+   }
    ```
 
 2. **Environment Variables**:
+   Supply credentials through the approved runtime provider. Keep secrets out of the server configuration.
+
    ```json
-   "env": {
-     "AWS_ACCESS_KEY_ID": "...",
-     "AWS_SECRET_ACCESS_KEY": "...",
-     "AWS_REGION": "us-west-2"
+   {
+     "env": {
+       "AWS_REGION": "us-west-2"
+     }
    }
    ```
 
@@ -144,3 +148,6 @@ aws sts get-caller-identity || echo "AWS credentials not configured"
 ```json
 {
   "mcpServers": {
+    "awsdocs": {
+      "type": "http",
+      "url": "https://knowledge-mcp.global.ap

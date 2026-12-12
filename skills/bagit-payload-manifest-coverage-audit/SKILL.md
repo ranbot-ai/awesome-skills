@@ -3,7 +3,7 @@ name: bagit-payload-manifest-coverage-audit
 description: Compare each parsed BagIt payload manifest with a bounded inventory of the payload files actually staged. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, agent, workflow, rag]
+tags: [python, ai, agent, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bagit-payload-manifest-coverage-audit
 ---
 
@@ -17,7 +17,7 @@ Compare each parsed BagIt payload manifest with a bounded inventory of the paylo
 ## When to Use
 
 - Use when a transfer omits a payload member or lists it multiple times after repackaging.
-- Use the linked related guides for upstream creation or deployment workflows.
+- Choose `bagit-tagmanifest-coverage-audit` if a tag manifest is missing a payload manifest.
 
 ## Prerequisites
 

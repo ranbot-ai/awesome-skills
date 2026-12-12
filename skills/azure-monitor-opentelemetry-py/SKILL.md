@@ -3,7 +3,7 @@ name: azure-monitor-opentelemetry-py
 description: Azure Monitor OpenTelemetry Distro for Python. Use for one-line Application Insights setup with auto-instrumentation. 
 category: Document Processing
 source: antigravity
-tags: [python, api, ai, workflow, document, azure, cro]
+tags: [python, api, ai, document, azure, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-monitor-opentelemetry-py
 ---
 

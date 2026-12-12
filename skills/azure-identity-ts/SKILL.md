@@ -3,7 +3,7 @@ name: azure-identity-ts
 description: Authenticate to Azure services with various credential types. 
 category: Creative & Media
 source: antigravity
-tags: [typescript, api, ai, workflow, kubernetes, azure, rag, cro]
+tags: [typescript, api, ai, kubernetes, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-identity-ts
 ---
 

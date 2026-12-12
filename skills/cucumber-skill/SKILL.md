@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cucu
 # Cucumber BDD Skill
 ## When to Use
 
-Use this skill when you need generates Cucumber BDD tests with Gherkin feature files and step definitions in Java, JavaScript, or Ruby. Use when user mentions "Cucumber", "Gherkin", "Feature/Scenario", "Given/When/Then", "BDD". Triggers on: "Cucumber", "Gherkin", "BDD", "Feature file", "Given/When/Then", "step...
+Use to express acceptance scenarios as Cucumber features and connect Gherkin steps to the project’s test language and fixtures.
 
 
 ## Example prerequisites
@@ -185,4 +185,7 @@ Set environment variables: `LT_USERNAME`, `LT_ACCESS_KEY`
 // CucumberHooks.java
 ChromeOptions browserOptions = new ChromeOptions();
 HashMap<String, Object> ltOptions = new HashMap<>();
-l
+ltOptions.put("user", System.getenv("LT_USERNAME"));
+ltOptions.put("accessKey", System.getenv("LT_ACCESS_KEY"));
+ltOptions.put("build", "Cucumber Build");
+ltOptions.put("name", scenario.ge

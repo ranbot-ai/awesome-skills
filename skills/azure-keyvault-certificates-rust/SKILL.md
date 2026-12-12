@@ -3,7 +3,7 @@ name: azure-keyvault-certificates-rust
 description: Azure Key Vault Certificates SDK for Rust. Use for creating, importing, and managing certificates. 
 category: Development & Code Tools
 source: antigravity
-tags: [api, ai, workflow, security, azure, rag]
+tags: [api, ai, security, azure, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-keyvault-certificates-rust
 ---
 
@@ -183,8 +183,8 @@ Assign these Key Vault roles:
 | crates.io | https://crates.io/crates/azure_security_keyvault_certificates |
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+Use the Rust guide to manage certificate versions and their lifecycle in Key Vault.
 
 ## Limitations
 - Use this skill only when the task clearly matches the scope described above.
-- Do not treat the output as a substitute for environment-specific validation, testing, o
+- Do not treat the output as a substitute for environment-specific validation, testing, or e

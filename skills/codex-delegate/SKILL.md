@@ -58,7 +58,7 @@ search the whole home directory and trust an arbitrary relay. The chosen CLI ver
 configuration, tool integrations and effective sandbox must be verified before dispatch.
 
 ```bash
-node "<skill-dir>/scripts/relay.mjs" --brief brief.txt --cd /path/to/repo
+node "<reviewed-runtime>/scripts/relay.mjs" --brief brief.txt --cd /path/to/repo
 # read-only (review/diagnosis, no edits):   add --read-only
 # continue the exact Codex session:         add --session <threadId>  (from result.json; send only the delta brief)
 # fallback when no thread id is available:  add --resume-last
@@ -93,4 +93,4 @@ Codex's `result.json` includes its own summary and gate claims. **Re-verify, don
 
 - **Re-run the project's gates yourself** (the test/lint/build commands from step 1). Never take
   "gates passed" on faith.
-- **Read the diff**
+- **Read the

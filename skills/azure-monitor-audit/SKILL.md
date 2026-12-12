@@ -1,6 +1,6 @@
 ---
 name: azure-monitor-audit
-description: Configure Azure Monitor and Activity Log for auditing. Set up diagnostic settings and log analytics. Use when auditing Azure activity. 
+description: Route Azure Activity Logs and resource diagnostics to Log Analytics. Use for Azure Monitor diagnostic settings, Azure Policy coverage, KQL investigations and alerts. 
 category: Document Processing
 source: antigravity
 tags: [react, markdown, api, ai, agent, llm, template, document, security, azure]

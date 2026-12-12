@@ -1,6 +1,6 @@
 ---
 name: codebase-cleanup-tech-debt
-description: Identify technical debt from actual code and change history, estimate its impact, and prioritize bounded improvements with explicit assumptions. 
+description: Compatibility alias of code-refactoring-tech-debt. Estimate technical debt from code and change history and prioritize improvements. 
 category: Document Processing
 source: antigravity
 tags: [python, react, markdown, api, ai, workflow, design, document, security, aws]

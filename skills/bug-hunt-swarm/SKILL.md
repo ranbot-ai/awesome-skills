@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bug-
 # Bug Hunt Swarm
 ## When to Use
 
-Use this skill when you need parallel read-only multi-agent root-cause investigation for bugs, regressions, crashes, flaky behavior, or unexplained failures. Use when the user asks to investigate a bug, find the root cause, trace a regression, understand why something broke, or wants a ranked diagnosis with the...
+Use when parallel read-only investigation of an observed regression or crash is requested and authorized. Check competing explanations against the same reproduction.
 
 
 Investigate a bug with four read-only sub-agents in parallel, then have the main agent rank the likely causes and recommend the fastest path to prove or fix the issue. This skill is diagnosis-first: do not edit files or implement fixes as part of this workflow.
@@ -132,4 +132,8 @@ Check for:
 3. A minimal non-mutating command that could raise confidence quickly
 4. What evidence is missing and how to collect it without broad churn
 
-This sub-agent is read-only
+This sub-agent is read-only. It must not edit files, apply patches, or make any other workspace changes.
+
+Recommended sub-agent role: `reviewer`
+
+Report only hypotheses that mat

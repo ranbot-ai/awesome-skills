@@ -3,7 +3,7 @@ name: azure-data-tables-java
 description: Build table storage applications using the Azure Tables SDK for Java. Works with both Azure Table Storage and Cosmos DB Table API. 
 category: AI & Agents
 source: antigravity
-tags: [api, ai, workflow, design, azure, rag]
+tags: [api, ai, design, azure, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-data-tables-java
 ---
 

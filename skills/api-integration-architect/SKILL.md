@@ -3,13 +3,12 @@ name: api-integration-architect
 description: Design, implement, debug, and optimize API integrations with expert-level patterns for REST, GraphQL, webhooks, and authentication flows. 
 category: Document Processing
 source: antigravity
-tags: [python, api, claude, ai, agent, workflow, template, design, document, security]
+tags: [python, api, claude, ai, agent, template, design, document, security, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/api-integration-architect
 ---
 
 ## When to Use
-- Use when this upstream workflow matches the user's stated goal.
-- Use when the task requires the procedures documented in this skill.
+- Use when connecting two services requires decisions about authentication, data mapping, retries or handling a partial failure.
 
 # API Integration Architect
 
@@ -144,4 +143,4 @@ class APIClient:
                             "correlation_id": cid,
                             "status_code": response.status_code,
                         },
-            
+                   

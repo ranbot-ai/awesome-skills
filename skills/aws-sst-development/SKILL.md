@@ -14,7 +14,7 @@ Supporting files are included at skill-relative paths. See [UPSTREAM-NOTICE.md](
 # SST v4 for AWS
 ## When to Use
 
-Use this skill when you need sST v4 (Ion) expert for managing AWS resources as code with the Pulumi-backed framework. Use when writing or editing sst.config.ts, building infra/ modules (sst.aws.Function/Bucket/Dynamo/Cron/Service/Router, sst.Secret, sst.Linkable, raw aws.* Pulumi resources), wiring resource links,...
+Use for an SST v4 project when changing infrastructure definitions, resource links or stage configuration in `sst.config.ts`. Review the target stage before deployment.
 
 
 SST v4 (the "Ion" engine) is a Pulumi-backed IaC framework: you describe AWS
@@ -90,4 +90,5 @@ consistency, but recognize a project may differ).
   Use `$interpolate` (or `pulumi.interpolate`). A bare top-level
   `` `${bucket.arn}/*` `` stringifies the `Output` to a `[Output<T>]` placeholder
   and produces a broken ARN that only fails at deploy time (it type-checks and
-  
+  `sst dev` runs fine). The fix is `$interpolate`​`` `${bucket.arn}/*` ``. This
+  has caused prod deploy outages. See `references/authoring.md` § Output

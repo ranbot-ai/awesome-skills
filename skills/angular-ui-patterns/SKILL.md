@@ -3,7 +3,7 @@ name: angular-ui-patterns
 description: Modern Angular UI patterns for loading states, error handling, and data display. Use when building UI components, handling async data, or managing component states. 
 category: Creative & Media
 source: antigravity
-tags: [ai, workflow]
+tags: [ai]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/angular-ui-patterns
 ---
 
@@ -15,7 +15,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/angu
 Read [the detailed guide](references/detailed-guide.md) before executing this skill. It retains the complete procedure and reference material. Treat its safety, prerequisites, and validation requirements as mandatory. For focused work, load the relevant sections; for end-to-end work, read the guide completely.
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+Use when an Angular component must distinguish loading, empty, failed and successful requests.
 
 ## Limitations
 - Use this skill only when the task clearly matches the scope described above.

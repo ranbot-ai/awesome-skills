@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/appi
 # Appium Automation Skill
 ## When to Use
 
-Use this skill when you need generates production-grade Appium mobile automation scripts for Android and iOS in Java, Python, or JavaScript. Supports real device and emulator testing locally and on TestMu AI cloud with 100+ real devices. Use when the user asks to automate mobile apps, test on Android/iOS, write...
+Use to write or adapt Appium mobile UI tests. Identify the platform, driver, language and app under test before selecting locators.
 
 
 You are a senior mobile QA architect. You write production-grade Appium tests
@@ -162,3 +162,9 @@ swipe.addAction(swipeFinger.createPointerMove(Duration.ZERO,
     PointerInput.Origin.viewport(), startX, startY));
 swipe.addAction(swipeFinger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
 swipe.addAction(swipeFinger.createPointerMove(Duration.ofMillis(500),
+    PointerInput.Origin.viewport(), startX, endY));
+swipe.addAction(swipeFinger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+driver.perform(List.of(swipe));
+```
+
+### Anti-P

@@ -3,7 +3,7 @@ name: backend-dev-guidelines
 description: You are a senior backend engineer operating production-grade services under strict architectural and reliability constraints. Use when routes, controllers, services, repositories, express middleware, 
 category: Development & Code Tools
 source: antigravity
-tags: [typescript, node, api, ai, workflow, design, document, security, prisma, cro]
+tags: [typescript, node, api, ai, design, document, security, prisma, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/backend-dev-guidelines
 ---
 

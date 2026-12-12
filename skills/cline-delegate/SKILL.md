@@ -63,7 +63,7 @@ When a separately reviewed relay is installed, the upstream example uses it. It 
 positional instruction, captures the JSON event stream, and writes `result.json`.
 
 ```bash
-node "<skill-dir>/scripts/relay.mjs" --brief brief.txt --cd /path/to/repo
+node "<reviewed-runtime>/scripts/relay.mjs" --brief brief.txt --cd /path/to/repo
 # choose a model / provider:        add --model <id>  --provider <name>
 # read-only planning pass:          add --plan   (forces --auto-approve false)
 # deny approval-required tools:     add --auto-approve false
@@ -103,4 +103,4 @@ incomplete, re-dispatch a corrected brief in a fresh run and review again.
 
 The relay explicitly passes Cline's `--auto-approve`, defaulting to `true` in act mode. Cline
 plan mode can request a switch to act mode, so `--plan` forces `--auto-approve false`; the relay
-rejects `--plan --auto-approve true`. That pair expresses planning intent; it is not an OS-enforced re
+rejects `--plan --auto-approve true`. That pair expresses planning intent; it is not an OS-enfo

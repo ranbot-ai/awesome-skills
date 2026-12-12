@@ -8,8 +8,9 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/depe
 ---
 
 ## When to Use
-- Use when this upstream workflow matches the user's stated goal.
-- Use when the task requires the procedures documented in this skill.
+
+<!-- AAS modified the selection guidance and example on 2026-12-12. -->
+- Use when an Ontoly graph needs to explain why one package depends on another, directly or through intermediate modules.
 
 # Dependency Analysis
 
@@ -53,10 +54,9 @@ Do not implement compiler, query, MCP, SDK, or business logic in the skill. Do n
 
 ## Examples
 
-```text
-User: Apply this skill to my current task.
-Assistant: Follow the workflow in this skill, cite limitations, and ask before risky steps.
-```
+> Why does our command-line tool depend on the web renderer?
+
+Use Ontoly to trace the dependency chain. Verify the imports and package declarations, then distinguish a runtime dependency from a test-only edge.
 
 ## Limitations
 

@@ -3,13 +3,12 @@ name: apify-generate-output-schema
 description: Generate output schemas (dataset_schema.json, output_schema.json, key_value_store_schema.json) for an Apify Actor by analyzing its source code. Use when creating or updating Actor output schemas. 
 category: Document Processing
 source: antigravity
-tags: [python, javascript, typescript, pdf, api, ai, agent, workflow, template, document]
+tags: [python, javascript, typescript, pdf, api, ai, agent, template, document, image]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/apify-generate-output-schema
 ---
 
 ## When to Use
-- Use when this upstream workflow matches the user's stated goal.
-- Use when the task requires the procedures documented in this skill.
+- Use when an existing Apify Actor needs dataset fields or output links described in its schema files. Start from a representative output record.
 
 # Generate Actor output schema
 
@@ -98,4 +97,4 @@ Present findings to user: list all discovered dataset output fields, key-value s
 If existing output schemas were found in the repository during Phase 1 (step 5), follow their conventions:
 - Match the **description writing style** (sentence case vs. lowercase, period vs. no period, etc.)
 - Match the **field naming convention** (camelCase vs. snake_case) — this must also match the actual keys produced by the Actor code
-- Match the **example value style** (e
+- Match the **example value 

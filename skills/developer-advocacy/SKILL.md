@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/deve
 # Developer Advocacy
 ## When to Use
 
-Use this skill when you need when the user wants to do developer advocacy activities including conference talks, live coding, podcasts, and building in public. Trigger phrases include "developer advocacy," "devrel," "conference talk," "CFP," "call for papers," "live coding," "podcast," "building in public,"...
+Use for developer advocacy planning, talks, demos and outreach. Define the audience and technical goal before choosing the activity.
 
 
 This skill helps you with developer advocacy activities: conference talks, live coding demos, podcast appearances, and building in public. Covers talk proposals, demo prep, social presence, and measuring impact.
@@ -144,4 +144,8 @@ Use a separate demo account and synthetic data. Hide secrets, production dashboa
 
 **Pre-demo checklist:**
 - [ ] Close unnecessary apps
-- [ ] Clear browser histor
+- [ ] Clear browser history/tabs
+- [ ] Notifications OFF (Slack, email, calendar)
+- [ ] Font size: 24pt+ for terminal, 20pt+ for editor
+- [ ] Git stash/branch for clean starting point
+- [ ] Environment var

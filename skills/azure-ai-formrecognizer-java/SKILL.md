@@ -3,7 +3,7 @@ name: azure-ai-formrecognizer-java
 description: Build document analysis applications using the Azure AI Document Intelligence SDK for Java. 
 category: Document Processing
 source: antigravity
-tags: [pdf, api, ai, workflow, template, document, azure]
+tags: [pdf, api, ai, template, document, azure]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-ai-formrecognizer-java
 ---
 

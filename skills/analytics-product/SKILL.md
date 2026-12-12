@@ -163,6 +163,4 @@ def calculate_cohort_retention(events_df):
     return retention
 ```
 
-## Faixas ilustrativas de retencao (nao sao benchmarks de mercado)
-
-Estes numeros nao possuem fonte ou validacao externa. Use apenas como exemplo de formato; substitua por
+Depois da tabela, enumere todas as semanas desde a semana 0 ate o horizonte pedido, inclusive colunas ausentes. Para cada cohort com base positiva, use o total inicial da 

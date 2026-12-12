@@ -1,6 +1,6 @@
 ---
 name: change-management
-description: Implement change management processes. Configure CAB reviews, change windows, and rollback procedures. Use when managing production changes. 
+description: Review production change requests, classify risk and plan CAB approval, emergency changes and freeze exceptions. Use for change records and deployment traceability. 
 category: Security & Systems
 source: antigravity
 tags: [markdown, ai, agent, automation, workflow, template, document, security, vulnerability]

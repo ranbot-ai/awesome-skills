@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/desi
 # Design — spatial composition
 ## When to Use
 
-Use this skill when you need design — spatial composition.
+Use to refine the spacing, alignment and visual balance of an existing layout.
 
 
 A model cannot trust its own UI output. Everything else follows from two failures.
@@ -76,4 +76,4 @@ document.querySelectorAll('*').forEach(el=>{const r=el.getBoundingClientRect();
   if(r.right>innerWidth+1||r.left<-1) console.log(Math.round(r.right), el);});
 ```
 
-**Safety net:** `overflow-x: clip` on `body` (prefer `clip` over `hidden` — it clips without creating a scroll container, so it won't break `position:sticky`/anchored layo
+**Safety net:** `overflow-x: clip` on `body` (prefer `clip` over `hidden` — it clips without creating a scroll container, so it won't break `position:s

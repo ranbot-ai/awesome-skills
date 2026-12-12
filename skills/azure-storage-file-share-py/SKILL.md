@@ -3,7 +3,7 @@ name: azure-storage-file-share-py
 description: Azure Storage File Share SDK for Python. Use for SMB file shares, directories, and file operations in the cloud. 
 category: AI & Agents
 source: antigravity
-tags: [python, api, ai, workflow, azure, rag, cro]
+tags: [python, api, ai, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-storage-file-share-py
 ---
 

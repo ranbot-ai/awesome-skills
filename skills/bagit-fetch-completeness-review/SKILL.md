@@ -3,7 +3,7 @@ name: bagit-fetch-completeness-review
 description: Review which saved fetch.txt destinations remain unmaterialized and check the observed size against any declared length. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, agent, workflow, rag]
+tags: [python, ai, agent, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bagit-fetch-completeness-review
 ---
 
@@ -17,7 +17,7 @@ Review which saved fetch.txt destinations remain unmaterialized and check the ob
 ## When to Use
 
 - Use when a bag intentionally arrives with payload holes and the reviewer needs an offline inventory of missing files.
-- Use the linked related guides for upstream creation or deployment workflows.
+- Choose `bagit-payload-fixity-verification` if the member is present and you need to verify its bytes.
 
 ## Prerequisites
 

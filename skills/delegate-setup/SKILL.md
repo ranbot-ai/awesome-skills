@@ -1,9 +1,9 @@
 ---
 name: delegate-setup
 description: Configure approved delegation lanes across installed implementer CLIs, including optional model and effort choices, then write global or project config only after explicit user approval. 
-category: AI & Agents
+category: Document Processing
 source: antigravity
-tags: [node, claude, ai, agent, security, cro]
+tags: [node, claude, ai, agent, document, security, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/delegate-setup
 ---
 
@@ -42,7 +42,7 @@ Example lane: **feature** → implementer `opencode`, model `opencode/grok`, var
 9. Never edit `AGENTS.md`, `CLAUDE.md`, or other user agent-instruction files.
 10. Never run a `*-delegate` relay from this skill.
 
-(`<skill-dir>` is this skill’s install directory — the folder that contains this `SKILL.md`.)
+(`<reviewed-runtime>` is the separately reviewed upstream runtime directory. The AAS documentation does not include this helper.)
 
 ## Flow
 
@@ -54,7 +54,7 @@ This is a docs-only tree: scripts/discover.mjs, config.mjs and lane.mjs are abse
 
 
 ```bash
-node "<skill-dir>/scripts/discover.mjs"
+node "<reviewed-runtime>/scripts/discover.mjs"
 ```
 
 Summarize installed vs missing, auth (`true` / `false` / `null` = unknown), and whether models were
@@ -64,7 +64,7 @@ work), `unsupported`, or `failed`.
 ### 2. Load existing (effective map)
 
 ```bash
-node "<skill-dir>/scripts/config.mjs" load --cwd "$PWD"
+node "<reviewed-runtime>/scripts/config.mjs" load --cwd "$PWD"
 ```
 
 - Neither present → “No lanes configured yet.”
@@ -88,7 +88,7 @@ anything — one question, three options, not a wizard:
 - **Interview** → the four questions (allocation policy, never model rankings) and how to ask them
   (one medium per round) live in [references/setup-dialogue.md](references/setup-dialogue.md) — read
   it before you ask.
-- **Usage scan** → `node "<skill-dir>/scripts/discover.mjs" --usage`. Tell the user it is metadata
+- **Usage scan** → `node "<reviewed-runtime>/scripts/discover.mjs" --usage`. Tell the user it is metadata
   only before running it. Each discovered CLI gains `usage: { sessions, lastUsed }`; `null` means no
   probe is wired — unknown, not unused.
 - **Both** → run the scan first, then ask only what the numbers cannot answer.
@@ -99,5 +99,4 @@ anything — one question, three options, not a wizard:
 decide:
 
 - **Quick defaults** — the user hired your opinion. A full map is legitimate, dials included; label
-  every lane `my opinion`, say plainly that the map is your opinion, and keep it cheap to revise.
-- **Interview / usage scan** — ev
+  every lane `my opinion`, say plainly that the map is your opinion, and k

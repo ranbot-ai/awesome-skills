@@ -102,6 +102,4 @@ Wave 1 (Parallel):
   - Worker A: Tier1 Batch A (HN, HuggingFace Papers)
   - Worker B: Tier1 Batch B (OneUsefulThing, Paul Graham)
 
-Wait for results → Evaluate count
-
-If < 15
+decision: Wait for results and evaluate co

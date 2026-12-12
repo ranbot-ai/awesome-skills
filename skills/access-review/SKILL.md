@@ -1,6 +1,6 @@
 ---
 name: access-review
-description: Conduct periodic access reviews and certifications. Implement access governance and recertification workflows. Use when managing access compliance. 
+description: Use for quarterly access audits and permission recertification in AWS IAM, GitHub and Okta. Review possible dormant accounts, record owner decisions and prepare evidence from approved exports. 
 category: Document Processing
 source: antigravity
 tags: [python, markdown, api, ai, agent, llm, automation, workflow, template, document]
@@ -10,7 +10,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/acce
 
 # Access Review
 
-Implement periodic access review processes for AWS IAM, GitHub, Okta, and other identity providers, including automated reporting, certification workflows, and unused permission detection.
+Implement periodic access review processes for AWS IAM, GitHub, Okta, and other identity providers, including reporting, certification workflows, and unused permission detection.
 
 ## Access Review Process
 
@@ -102,44 +102,21 @@ revoked solely because a report marks it stale.
 
 ## GitHub Access Review
 
-```bash
-#!/usr/bin/env bash
-# github-access-review.sh - Partial organization inventory
-set -euo pipefail
-umask 077
+Use approved private exports for one organization and review period. Keep each
+run in a new private location. Preserve prior reports and record missing scopes,
+permission errors, page counts and export times before joining records.
 
-ORG="your-org"
-OUTPUT_DIR="./access-review/github/$(date +%Y-%m)"
-mkdir -p "$OUTPUT_DIR"
+| Evidence | Decision to review | Limits |
+| --- | --- | --- |
+| Organization membership and owner roster | Does every owner still have a current sponsor? | Site administration alone does not establish organization ownership. |
+| Repository grants and team membership | Can the reviewer trace direct and inherited roles to an approved request? | Check expected repositories against the export inventory. |
+| Outside collaborators and pending invitations | Is there an active sponsor and an expiry date? | A pending invitation is distinct from active membership. |
+| Deploy key inventory | Does a current service owner confirm the need for each grant? | Use opaque identifiers only. Never collect key material. |
 
-echo "=== GitHub Organization Access Review ==="
+For a denied, truncated or missing export mark the relevant scope incomplete.
+Do not infer that a missing repository has no grants. Keep branch policy review
+separate from membership certification.
 
-echo "--- Organization Members ---"
-gh api orgs/$ORG/members --paginate \
-  --jq '.[] | [.login, .site_admin] | @csv' \
-  > "$OUTPUT_DIR/org-members.csv"
+## Okta Access Review
 
-echo "--- Organization Owners ---"
-gh api "orgs/$ORG/members?role=admin" --paginate \
-  --jq '.[] | .login' \
-  > "$OUTPUT_DIR/org-owners.txt"
-
-echo "--- Outside Collaborators ---"
-gh api orgs/$ORG/outside_collaborators --paginate \
-  --jq '.[] | .login' \
-  > "$OUTPUT_DIR/outside-collaborators.txt"
-
-echo "--- Repository Access Per Repo ---"
-for repo in $(gh api "orgs/$ORG/repos" --paginate --jq '.[].name'); do
-  echo "Repo: $repo"
-  gh api "repos/$ORG/$repo/collaborators" --paginate \
-    --jq '.[] | [.login, .role_name] | @csv' \
-    > "$OUTPUT_DIR/repo-$repo-access.csv"
-done
-
-echo "--- Team Memberships ---"
-for team in $(gh api orgs/$ORG/teams --paginate --jq '.[].slug'); do
-  echo "Team: $team"
-  gh api "orgs/$ORG/teams/$team/members" --paginate \
-    --jq '.[] | .login' \
-    > "$OUTPUT_DIR/tea
+Use a secret-aware SDK/client against the approved Okta HTTPS d

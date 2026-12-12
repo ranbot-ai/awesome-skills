@@ -3,7 +3,7 @@ name: azure-mgmt-fabric-py
 description: Azure Fabric Management SDK for Python. Use for managing Microsoft Fabric capacities and resources. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, workflow, azure, rag, cro]
+tags: [python, ai, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-mgmt-fabric-py
 ---
 

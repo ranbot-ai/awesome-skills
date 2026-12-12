@@ -3,7 +3,7 @@ name: api-integration
 description: Designs event-driven architectures, webhook systems, API chaining flows, ETL pipelines, and integration patterns between services. 
 category: Development & Code Tools
 source: antigravity
-tags: [python, api, ai, agent, design, security]
+tags: [python, api, ai, agent, workflow, design, security]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/api-integration
 ---
 
@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/api-
 # API Integration Skill
 ## When to Use
 
-Use this skill when you need designs event-driven architectures, webhook systems, API chaining flows, ETL pipelines, and integration patterns between services. Use whenever the user asks about webhooks, event streaming, API composition, connecting two or more APIs, building pipelines, Pub/Sub, Kafka topics, ETL...
+Use when connecting APIs through webhooks, event delivery or multi-step workflows. Define the event contract, retries and failure handling.
 
 
 Design integration patterns, webhook flows, event pipelines, and API composition strategies.
@@ -35,9 +35,11 @@ Headers:
 ```json
 {
   "event": "order.created",
-  "delivery_id": "uuid",
-  "created_at": "ISO8601",
-  "data": { ... }
+  "delivery_id": "d8aa4f52-e094-41f2-b41e-b18737724dae",
+  "created_at": "2026-01-02T03:04:05Z",
+  "data": {
+    "order_id": "sample-1"
+  }
 }
 ```
 

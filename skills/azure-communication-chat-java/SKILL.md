@@ -3,7 +3,7 @@ name: azure-communication-chat-java
 description: Build real-time chat applications with thread management, messaging, participants, and read receipts. 
 category: AI & Agents
 source: antigravity
-tags: [api, ai, workflow, azure, rag]
+tags: [api, ai, azure, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-communication-chat-java
 ---
 

@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/debu
 # Interactive Debugger
 ## When to Use
 
-Use this skill when you need interactively debug source code — set breakpoints, step through execution line by line, inspect live variable state, evaluate expressions against the running program, and navigate the call stack to trace root causes. Use when a program crashes, raises unexpected exceptions, produces...
+Use for interactive debugging when the program can be run in an approved environment and the problem needs breakpoints, stepping or state inspection.
 
 
 Use when a program crashes, produces wrong output, or you need to understand exactly
@@ -107,4 +107,8 @@ to filter noise. Fall back to full breakpoints + stepping only when you need int
 If you expected `compute()` to be called, but it never is, then the bug is in the caller — not `compute()`, but whatever
 was supposed to call it.
 
-**Set breakpoints instead of prints.** When you
+**Set breakpoints instead of prints.** When you feel the urge to print something, set a breakpoint instead.
+
+## Know Your State
+
+Every `dap` execution command returns full context automatically: current location, 

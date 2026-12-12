@@ -3,7 +3,7 @@ name: copywriting
 description: Write rigorous, conversion-focused marketing copy for landing pages and emails. Enforces brief confirmation and strict no-fabrication rules. 
 category: Business & Marketing
 source: antigravity
-tags: [ai, workflow, document, marketing, copywriting]
+tags: [ai, document, marketing, copywriting]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/copywriting
 ---
 
@@ -248,12 +248,10 @@ If the copy feels clever but unclear,
 rewrite it until it feels obvious.
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+Use when a marketing page needs a clearer value proposition, headline or call to action.
 
 ## Example
 
 **User request:**
 
 > Write rigorous, conversion-focused marketing copy for landing pages and emails.
-
-#

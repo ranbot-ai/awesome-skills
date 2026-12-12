@@ -31,6 +31,8 @@ Disclosure: This skill and the `clearstream/sec-edgar-filings-rag-api` Apify Act
 
 ## Prerequisites
 
+Use a public filing identifier for the initial query. Check provider quotas and charges first. Keep access keys out of logs and verify extracted numbers against the filing date, units and period before comparison.
+
 - Network access to `mcp.apify.com` (for Streamable HTTP MCP) or `api.apify.com` (for REST).
 - An Apify account and credential in the `APIFY_TOKEN` environment variable (free tier at https://console.apify.com/settings/integrations includes `$5/month` usage credit with no credit card required). Ask before the user creates an account, and never ask them to paste a token into chat.
 - Pricing: `$2.25` per 1,000 filings on the Apify free Pay-Per-Event tier (`$0` billed on failed or empty runs; `onlyNewItems: true` avoids charging for previously seen filings). Always confirm with the user before running large multi-ticker batches that could consume paid balance.
@@ -81,7 +83,4 @@ printf 'Authorization: Bearer %s\n' "$APIFY_TOKEN" | \
 
 Confirm that the JSON array is non-empty and matches the requested tickers and form types. Present:
 1. A filing summary table (Ticker, Form Type, Filing Date, Accession Number, Source EDGAR URL).
-2. Extracted XBRL financial ratios and any flagged anomalies for `10-K`/`10-Q` records.
-3. Form 4 insider transaction rows (Insider, Title, Buy/Sell Code, Shares, Price, Filing Date) when `4` is requested.
-
-Report missing fields explicitly as `null` or `
+2. Extracted XBRL financial ratios and 

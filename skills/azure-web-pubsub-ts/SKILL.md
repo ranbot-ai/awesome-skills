@@ -3,7 +3,7 @@ name: azure-web-pubsub-ts
 description: Real-time messaging with WebSocket connections and pub/sub patterns. 
 category: AI & Agents
 source: antigravity
-tags: [typescript, api, ai, workflow, azure]
+tags: [typescript, api, ai, azure]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-web-pubsub-ts
 ---
 

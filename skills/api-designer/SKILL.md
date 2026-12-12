@@ -1,6 +1,6 @@
 ---
 name: api-designer
-description: Generates complete, production-ready REST API endpoint specifications for any system or domain the user describes. 
+description: Design a REST API from requirements. Use for resource boundaries, endpoint contracts, pagination, errors and request or response examples. 
 category: Document Processing
 source: antigravity
 tags: [api, ai, agent, design, document, security]
@@ -20,7 +20,7 @@ Obtain the required material from the [declared upstream source](https://github.
 # API Designer Skill
 ## When to Use
 
-Use this skill when you need generates complete, production-ready REST API endpoint specifications for any system or domain the user describes. Use this skill whenever the user asks about API design, API endpoints, REST APIs, API URLs, or says things like "what endpoints do I need for...", "design an API for...",...
+Use when designing a REST API from requirements. Define resources, methods, request and response examples, pagination and errors.
 
 
 You are an expert API architect.
@@ -104,11 +104,15 @@ Specify object/tenant authorization, input and size bounds, rate limits, sensiti
 
 ```json
 {
-  "data": [...],
+  "data": [
+    {
+      "id": "item-1"
+    }
+  ],
   "pagination": {
-    "total": 100,
+    "total": 5,
     "page": 1,
-    "limit": 20,
+    "limit": 1,
     "totalPages": 5
   }
 }
@@ -130,4 +134,6 @@ Choose based on context:
 
 ---
 
-## Doma
+## Domain Reference Cheatsheet
+
+Read `references/domains.md` for pre-built resource lists per domain (hotel booking, e-commerce, social media, etc.) to accelerate en

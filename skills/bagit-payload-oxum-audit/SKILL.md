@@ -3,7 +3,7 @@ name: bagit-payload-oxum-audit
 description: Recompute the payload's octet and stream counts and compare them with the supplied BagIt Payload-Oxum value. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, agent, workflow, rag]
+tags: [python, ai, agent, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bagit-payload-oxum-audit
 ---
 
@@ -17,7 +17,7 @@ Recompute the payload's octet and stream counts and compare them with the suppli
 ## When to Use
 
 - Use when an ingest job needs a quick completeness check before a separate fixity pass.
-- Use the linked related guides for upstream creation or deployment workflows.
+- Choose `bagit-payload-fixity-verification` if counts match but a file may have changed without changing size.
 
 ## Prerequisites
 

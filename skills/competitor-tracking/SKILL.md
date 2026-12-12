@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/comp
 # Competitor Tracking
 ## When to Use
 
-Use this skill when you need systematic competitor analysis for developer tools. Track features, pricing, positioning, content strategy, and community sentiment for direct and indirect competitors. Trigger phrases: "competitor analysis", "track competitors", "competitive intelligence", "competitor research", "what...
+Track changes in competing developer products across dated snapshots. Use `competitor-profiling` for a one-time profile.
 
 
 Systematic framework for tracking competitors in the developer tools space, from identification through ongoing monitoring and battlecard creation.
@@ -156,4 +156,11 @@ Use social listening tools to track developer sentiment toward competitors acros
 
 **Churn signals:**
 - "Migrating away from [competitor]"
-- "Looking for [competitor] altern
+- "Looking for [competitor] alternative"
+- "Frustrated with [competitor]"
+- "Canceling [competitor]"
+
+**Praise signals (learn from them):**
+- "Love [competitor]'s [feature]"
+- "[Competitor] just works"
+- "Best part of [competitor] i

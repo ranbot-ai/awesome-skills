@@ -1,15 +1,14 @@
 ---
 name: connection-auth-rules
 description: Build a Connection Auth Rules for a Monte Carlo connection type. Fetches live connector schemas and transform steps from the apollo-agent repo. 
-category: Document Processing
+category: AI & Agents
 source: antigravity
-tags: [python, api, ai, agent, workflow, template, document, rag, cro]
+tags: [python, api, ai, agent, template, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/connection-auth-rules
 ---
 
 ## When to Use
-- Use when this upstream workflow matches the user's stated goal.
-- Use when the task requires the procedures documented in this skill.
+- Use when a Monte Carlo connector needs authentication rules derived from the connection type schema. Keep real credentials out of examples.
 
 # Connection Auth Rules Builder
 
@@ -129,4 +128,4 @@ If the connector needs steps (e.g. decoding a PEM certificate, constructing a de
 | Field | Required | Description |
 |-------|----------|-------------|
 | `type` | yes | Step type name (e.g. `"load_private_key"`) |
-| `input` | yes | Dict 
+| `input` | yes |

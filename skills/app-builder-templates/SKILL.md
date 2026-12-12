@@ -1,9 +1,9 @@
 ---
 name: templates
-description: Project scaffolding templates for new applications. Use when creating new projects from scratch. Contains 12 templates for various tech stacks. 
+description: Project scaffolding templates for new applications. Use when creating new projects from scratch. Contains 13 templates for various tech stacks. 
 category: Creative & Media
 source: antigravity
-tags: [python, react, node, nextjs, api, ai, workflow, template, prisma, stripe]
+tags: [python, react, node, nextjs, api, ai, template, prisma, stripe, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/app-builder/templates
 ---
 
@@ -23,6 +23,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/app-
 | [nextjs-fullstack](nextjs-fullstack/TEMPLATE.md) | Next.js + Prisma | Full-stack web app |
 | [nextjs-saas](nextjs-saas/TEMPLATE.md) | Next.js + Stripe | SaaS product |
 | [nextjs-static](nextjs-static/TEMPLATE.md) | Next.js + Framer | Landing page |
+| [nuxt-app](nuxt-app/TEMPLATE.md) | Nuxt 3 + Pinia | Vue full-stack app |
 | [express-api](express-api/TEMPLATE.md) | Express + JWT | REST API |
 | [python-fastapi](python-fastapi/TEMPLATE.md) | FastAPI | Python API |
 | [react-native-app](react-native-app/TEMPLATE.md) | Expo + Zustand | Mobile app |
@@ -43,7 +44,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/app-
 4. Follow its tech stack and structure
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+Use when starting a new project from a listed stack. For an existing application, check its framework and lockfile before proposing scaffolding. Treat template versions as historical examples and verify compatibility separately.
 
 ## Limitations
 - Use this skill only when the task clearly matches the scope described above.

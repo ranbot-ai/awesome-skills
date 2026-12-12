@@ -67,7 +67,7 @@ running on the user's own hardware - llama.cpp's server, Ollama, vLLM, LM Studio
 that serves the same API. Pair `--model` with `--api-base`:
 
 ```bash
-node "<skill-dir>/scripts/relay.mjs" --brief brief.txt --cd /path/to/repo \
+node "<reviewed-runtime>/scripts/relay.mjs" --brief brief.txt --cd /path/to/repo \
   --model openai/<served-model-name> --api-base http://127.0.0.1:<port>/v1
 ```
 
@@ -89,4 +89,4 @@ before dispatching a long brief.
 
 The listed flags reduce known automatic requests; they do not prove offline operation. Model requests, repository config/lint/hooks and dependencies may still use the network. Enforce egress outside the child when offline behavior is required.
 
-No account or provider registration is inv
+No account or provider registration

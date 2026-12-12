@@ -3,7 +3,7 @@ name: copilot-sdk
 description: Build applications that programmatically interact with GitHub Copilot. The SDK wraps the Copilot CLI via JSON-RPC, providing session management, custom tools, hooks, MCP server integration, and stream
 category: AI & Agents
 source: antigravity
-tags: [python, node, mcp, ai, workflow, cro]
+tags: [python, node, mcp, ai, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/copilot-sdk
 ---
 
@@ -23,7 +23,7 @@ Read [the detailed guide](references/detailed-guide.md) before executing this sk
 - **Runtime:** Node.js 18+ / Python 3.8+ / Go 1.21+ / .NET 8.0+
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+Use when an application needs to manage a GitHub Copilot SDK session programmatically.
 
 ## Limitations
 - Use this skill only when the task clearly matches the scope described above.

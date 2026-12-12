@@ -3,7 +3,7 @@ name: cc-skill-coding-standards
 description: Universal coding standards, best practices, and patterns for TypeScript, JavaScript, React, and Node.js development. 
 category: AI & Agents
 source: antigravity
-tags: [javascript, typescript, react, node, ai, workflow, cro]
+tags: [javascript, typescript, react, node, ai, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cc-skill-coding-standards
 ---
 
@@ -17,7 +17,7 @@ Universal coding standards applicable across all projects.
 Read [the detailed guide](references/detailed-guide.md) before executing this skill. It retains the complete procedure and reference material. Treat its safety, prerequisites, and validation requirements as mandatory. For focused work, load the relevant sections; for end-to-end work, read the guide completely.
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+Use when reviewing JavaScript or TypeScript for consistent names, structure and maintainability.
 
 ## Limitations
 - Use this skill only when the task clearly matches the scope described above.

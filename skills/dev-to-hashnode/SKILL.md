@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/dev-
 # Dev.to & Hashnode Publishing
 ## When to Use
 
-Use this skill when you need when the user wants to publish on Dev.to, Hashnode, or other developer blogging platforms. Trigger phrases include "Dev.to," "Hashnode," "developer blog," "cross-posting," "technical blogging," "canonical URL," or "developer content platform.".
+Use this skill when the user wants to publish on Dev.to, Hashnode, or other developer blogging platforms. Trigger phrases include "Dev.to," "Hashnode," "developer blog," "cross-posting," "technical blogging," "canonical URL," or "developer content platform.".
 
 
 Developer blogging platforms offer built-in audiences of hundreds of thousands of developers. This skill covers cross-posting strategy, platform-specific optimization, and building followers on Dev.to and Hashnode.
@@ -158,4 +158,4 @@ series: "Building a CLI from Scratch"
 | **Subtitle** | Use for SEO keywords |
 | **Cover image** | 1600x840 optimal size |
 | **SEO title** | Can differ from article title |
-| **SEO d
+| **SEO description** |

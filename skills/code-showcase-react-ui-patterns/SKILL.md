@@ -1,9 +1,9 @@
 ---
 name: code-showcase-react-ui-patterns
-description: Modern React UI patterns for loading states, error handling, and data fetching. Use when building UI components, handling async data, or managing UI states. 
-category: Creative & Media
+description: Use when a React list flashes a loading spinner on refresh, error handling hides a retry, or a form accepts duplicate submissions. Includes a standalone React web example. 
+category: Document Processing
 source: antigravity
-tags: [typescript, react, claude, ai, security]
+tags: [typescript, react, api, claude, ai, design, document, security, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/code-showcase-react-ui-patterns
 ---
 
@@ -11,55 +11,59 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/code
 # React UI Patterns
 ## When to Use
 
-Use this skill when you need modern React UI patterns for loading states, error handling, and data fetching. Use when building UI components, handling async data, or managing UI states.
+Use this Claude Code Showcase edition to reproduce a state transition in a standalone React web component. For a general design checklist across a project, see `react-ui-patterns`. For network cache configuration or server retry policies, use the relevant client or server documentation.
 
+## Loading and error states
 
-## Core Principles
+Start with the request that failed. Distinguish an initial load from a refresh, and missing data from a successful empty result. Reuse cached rows only when they still belong to the same user, query and permissions. Clear them on a scope change. Show a retry without exposing raw exceptions.
 
-1. **Never show stale UI** - Loading spinners only when actually loading
-2. **Always surface errors** - Users must know when something fails
-3. **Optimistic updates** - Make the UI feel instant
-4. **Progressive disclosure** - Show content as it becomes available
-5. **Graceful degradation** - Partial data is better than no data
+### React web example
 
-## Loading State Patterns
+Save as `Results.tsx` in a React project with the automatic JSX runtime. The parent owns fetching and passes a stable ID for each row. Omit `items` until the first successful response. Set `failed` on error and clear it after recovery.
 
-### The Golden Rule
+```tsx
+type ResultsProps = {
+  items?: ReadonlyArray<{ id: string; label: string }>;
+  loading: boolean;
+  failed: boolean;
+  retry: () => void;
+};
 
-**Show loading indicator ONLY when there's no data to display.**
-
-```typescript
-// CORRECT - Only show loading when no data exists
-const { data, loading, error, refetch } = useGetItemsQuery();
-
-if (error) return <ErrorState error={error} onRetry={refetch} />;
-if (loading && !data) return <LoadingState />;
-if (!data?.items.length) return <EmptyState />;
-
-return <ItemList items={data.items} />;
+export function Results({ items, loading, failed, retry }: ResultsProps) {
+  if (!items && loading) return <p role="status">Loading…</p>;
+  if (!items) {
+    return (
+      <div role="alert">
+        {failed ? 'Could not load results.' : 'Results unavailable.'}
+        <button type="button" onClick={retry}>Try again</button>
+      </div>
+    );
+  }
+  return (
+    <section aria-label="Results">
+      {loading && <p role="status">Refreshing…</p>}
+      {failed && !loading && (
+        <div role="alert">
+          Refresh failed. Showing previous results.
+          <button type="button" onClick={retry}>Try again</button>
+        </div>
+      )}
+      {items.length === 0
+        ? <p>No results found.</p>
+        : <ul>{items.map(item => <li key={item.id}>{item.label}</li>)}</ul>}
+    </section>
+  );
+}
 ```
 
-```typescript
-// WRONG - Shows spinner even when we have cached data
-if (loading) return <LoadingState />; // Flashes on refetch!
-```
+### Verify the transitions
 
-### Loading State Decision Tree
+1. Start without items and delay the response. Expect a loading status, then an empty message for `[]`. An idle query with no response must not claim there are zero results.
+2. Provide one row and trigger a refresh. Keep the row visible. Force a refresh failure and verify the row and retry control remain available.
+3. Activate retry with the keyboard. Check that the parent starts one request, clears the alert after success and restores focus appropriately. Change the account or query and verify the previous rows disappear.
+4. If a check fails, capture the failing props, fix the branch or parent state and repeat that transition. Record a regression test with the project's existing test runner.
 
-```
-Is there an error?
-  → Yes: Show error state with retry option
-  → No: Continue
-
-Is it loading AND we have no data?
-  → Yes: Show loading indicator (spinner/skeleton)
-  → No: Continue
-
-Do we have data?
-  → Yes, with items: Show the data
-  → Yes, but empty: Show empty state
-  → No: Show loading (fallback)
-```
+The remaining snippets illustrate separate patterns. Supply your own hooks, components and toast API. Keep the React Native list example separate from DOM components.
 
 ### Skeleton vs Spinner
 
@@ -91,8 +95,8 @@ const [createItem, { loading }] = useCreateItemMutation({
   onCompleted: () => {
     toast.success({ title: 'Item created' });
   },
-  onError: (error) => {
-    console.error('createItem failed:', error);
+  onError: () => {
+    // Send only approved, redacted diagnostic fields to telemetry.
     toast.error({ title: 'Failed to create item' });
   },
 });
@@ -109,12 +113,11 @@ const [createItem] = useCreateItemMutation({
 
 ```typescript
 interface ErrorStateProps {
-  error: Error;
   onRetry?: () => void;
   title?: string;
 }
 
-const ErrorState = ({ error, onRetry, title }: ErrorStateProps) => (
+const ErrorState = ({ onRetry, title }: ErrorStateProps) => (
   <div className="error-state">
     <Icon name="exclamation-circle" />
     <h3>{title ?? 'Something went wrong'}</h3>
@@ -160,68 +163,4 @@ const ErrorState = ({ error, onRetry, title }: ErrorStateProps) => (
 </Button>
 ```
 
-## Empty States
-
-### Empty State Requirements
-
-Every list/collection MUST have an empty state:
-
-```tsx
-// WRONG - No empty state
-return <FlatList data={items} />;
-
-// CORRECT - Explicit empty state
-return (
-  <FlatList
-    data={items}
-    ListEmptyComponent={<EmptyState />}
-  />
-);
-```
-
-### Contextual Empty States
-
-```tsx
-// Search with no results
-<EmptyState
-  icon="search"
-  title="No results found"
-  description="Try different search terms"
-/>
-
-// List with no items yet
-<EmptyState
-  icon="plus-circle"
-  title="No items yet"
-  description="Create your first item"
-  action={{ label: 'Create Item', onClick: handleCreate }}
-/>
-```
-
-## Form Submission Pattern
-
-```tsx
-const MyForm = () => {
-  const [submit, { loading }] = useSubmitMutation({
-    onCompleted: handleSuccess,
-    onError: handleError,
-  });
-
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!isValid) {
-      toast.error({ title: 'Please fix errors' });
-      return;
-    }
-    await submit({ variables: { input: values } });
-  };
-
-  return (
-    <form onSubmit={handleSubmit}>
-      <Input
-        value={values.name}
-        onChange={handleChange('name')}
-        error={touched.name ? errors.name : undefined}
-      />
-      <Button
-        typ
+## Empty Sta

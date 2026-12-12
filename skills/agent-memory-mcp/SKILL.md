@@ -1,6 +1,6 @@
 ---
 name: agent-memory-mcp
-description: A hybrid memory system that provides persistent, searchable knowledge management for AI agents (Architecture, Patterns, Decisions). 
+description: Guide to the external agentMemory MCP server and its dashboard for persistent, searchable agent knowledge. Requires a separate setup. 
 category: AI & Agents
 source: antigravity
 tags: [node, mcp, ai, agent, design, document, rag]
@@ -97,7 +97,7 @@ View analytics on memory usage.
 
 ## Dashboard
 
-This skill includes a standalone dashboard to visualize memory usage.
+The external agentMemory project provides the dashboard. Verify the reviewed checkout includes the dashboard script before using it.
 
 ```bash
 npm run start-dashboard <absolute_path_to_target_workspace>

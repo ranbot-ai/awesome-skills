@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/desi
 # Design thinking
 ## When to Use
 
-Use this skill when you need direction and intent for frontend design. Use with design when defining purpose, tone, domain, color world, and review bar; includes cross-domain lens from cinema, architecture, marketing, UX, automotive, industrial design.
+Use when a frontend brief lacks a clear audience, purpose or visual direction.
 
 
 Apply with the **design** skill on every design task. Do this before coding.
@@ -78,4 +78,7 @@ When defining direction, choose which disciplines fit the product and apply 2–
 - **Goals and tasks**: Design around user goals and key tasks; reduce steps to completion.
 - **Information architecture**: Clear grouping and hierarchy; cognitive load minimal.
 - **Feedback and state**: Every action has visible feedback; loading, success, error states considered.
-- **Accessibility**: Color contrast, focus order, semantics. (Reduced motion: honor the user's 
+- **Accessibility**: Color contrast, focus order, semantics. (Reduced motion: honor the user's `prefers-reduced-motion` setting, including personal projects.)
+- **Progressive disclosure**: Show essentials first; detail on demand (expand, modal, step).
+
+### Automotive (

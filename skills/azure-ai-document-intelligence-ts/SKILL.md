@@ -3,7 +3,7 @@ name: azure-ai-document-intelligence-ts
 description: Extract text, tables, and structured data from documents using prebuilt and custom models. 
 category: Document Processing
 source: antigravity
-tags: [typescript, node, pdf, api, ai, workflow, template, document, azure]
+tags: [typescript, node, pdf, api, ai, template, document, azure]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-ai-document-intelligence-ts
 ---
 

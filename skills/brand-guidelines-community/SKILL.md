@@ -1,6 +1,6 @@
 ---
 name: brand-guidelines-community
-description: To access Anthropic's official brand identity and style resources, use this skill. 
+description: Compatibility alias of brand-guidelines-anthropic. Apply the local snapshot of Anthropic colors and typography only when that brand is requested. 
 category: Document Processing
 source: antigravity
 tags: [python, pptx, ai, design, document]

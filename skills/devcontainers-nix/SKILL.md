@@ -29,8 +29,9 @@ Devcontainer features, lifecycle hooks, Nix shell hooks, direnv and dependency i
 
 ### Basic Configuration
 
+**.devcontainer/devcontainer.json**
+
 ```json
-// .devcontainer/devcontainer.json
 {
   "name": "My Project",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
@@ -59,8 +60,9 @@ Devcontainer features, lifecycle hooks, Nix shell hooks, direnv and dependency i
 
 ### Docker Compose Dev Container
 
+**.devcontainer/devcontainer.json**
+
 ```json
-// .devcontainer/devcontainer.json
 {
   "name": "Full Stack Dev",
   "dockerComposeFile": "docker-compose.yml",
@@ -208,4 +210,4 @@ nix flake lock --update-input nixpkgs
 
 ## Devbox (Nix Made Simple)
 
-Devbox wraps Nix with a friendli
+Devbox wraps Nix with a frie

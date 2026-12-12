@@ -3,7 +3,7 @@ name: azure-eventgrid-py
 description: Azure Event Grid SDK for Python. Use for publishing events, handling CloudEvents, and event-driven architectures. 
 category: AI & Agents
 source: antigravity
-tags: [python, api, ai, workflow, azure, cro]
+tags: [python, api, ai, azure, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-eventgrid-py
 ---
 
@@ -170,4 +170,4 @@ Namespace topics support CloudEvents; construct the namespace client with `names
 6. **Set appropriate event types** for routing and filtering
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the over
+Use the Python guide to publish or consume discrete events routed through Event G

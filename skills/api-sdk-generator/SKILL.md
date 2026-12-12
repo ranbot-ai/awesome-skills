@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/api-
 # API SDK & Codegen Skill
 ## When to Use
 
-Use this skill when you need generates client SDK code, API wrapper libraries, request/response models, and language-specific usage patterns for any REST API. Use whenever the user asks to "generate an SDK", "write a client library", "create API wrappers", "generate TypeScript types from my API", "write a Python...
+Use to generate a client SDK from an existing API contract. Identify the target language, runtime, authentication scheme and error conventions.
 
 
 Generate API-specific client drafts; production readiness requires the actual contract, tests and target-language review.
@@ -176,4 +176,4 @@ def paginate_pages(fetch_page, max_pages=100):
     raise RuntimeError("Pagination limit reached")
 ```
 
-This helper requires a page-envelope endpoint, not `UsersResource.list` above, w
+This helper requires a page-envelope endpoint, not `UsersResource.list` above, which returns a list. Adapt cursor/page semantics to the actual API, validate envelopes and bound total items/time. Encode path identifiers (including slashes), pass query va

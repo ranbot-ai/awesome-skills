@@ -3,7 +3,7 @@ name: azure-storage-blob-java
 description: Build blob storage applications using the Azure Storage Blob SDK for Java. 
 category: AI & Agents
 source: antigravity
-tags: [ai, workflow, azure, rag, cro]
+tags: [ai, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-storage-blob-java
 ---
 

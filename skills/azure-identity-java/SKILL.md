@@ -3,7 +3,7 @@ name: azure-identity-java
 description: Authenticate Java applications with Azure services using Microsoft Entra ID (Azure AD). 
 category: Development & Code Tools
 source: antigravity
-tags: [api, ai, workflow, kubernetes, azure, rag, cro]
+tags: [api, ai, kubernetes, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-identity-java
 ---
 

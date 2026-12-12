@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/code
 # Systematic Debugging
 ## When to Use
 
-Use this skill when you need four-phase debugging methodology with root cause analysis. Use when investigating bugs, fixing test failures, or troubleshooting unexpected behavior. Emphasizes NO FIXES WITHOUT ROOT CAUSE FIRST.
+Use when a reproducible failure needs root cause analysis before proposing a patch.
 
 
 ## Core Principle
@@ -156,4 +156,8 @@ Signs you're doing it right:
 
 ## Integration with Other Skills
 
-- **testin
+- **testing-patterns**: Create test that reproduces the bug before fixing
+
+## Limitations
+
+- Use this skill only when the task clearly matches its upst

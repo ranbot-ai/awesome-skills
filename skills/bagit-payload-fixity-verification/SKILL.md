@@ -3,7 +3,7 @@ name: bagit-payload-fixity-verification
 description: Recompute SHA-256 or SHA-512 against the exact authorized bytes of one BagIt payload member. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, agent, workflow, rag]
+tags: [python, ai, agent, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bagit-payload-fixity-verification
 ---
 
@@ -17,7 +17,7 @@ Recompute SHA-256 or SHA-512 against the exact authorized bytes of one BagIt pay
 ## When to Use
 
 - Use when a transferred file has the expected size but could have changed during handoff.
-- Use the linked related guides for upstream creation or deployment workflows.
+- Choose `bagit-payload-manifest-coverage-audit` if you need to find unlisted paths across the bag.
 
 ## Prerequisites
 

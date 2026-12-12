@@ -3,7 +3,7 @@ name: azure-eventhub-py
 description: Azure Event Hubs SDK for Python streaming. Use for high-throughput event ingestion, producers, consumers, and checkpointing. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, workflow, azure, rag]
+tags: [python, ai, azure, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-eventhub-py
 ---
 

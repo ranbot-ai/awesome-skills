@@ -1,16 +1,16 @@
 ---
 name: app-store-optimization
-description: Complete App Store Optimization (ASO) toolkit for researching, optimizing, and tracking mobile app performance on Apple App Store and Google Play Store 
-category: Creative & Media
+description: Draft Apple App Store and Google Play metadata and analyze supplied reviews and performance data with local ASO calculators. Requires owner data for ranking and conversion analysis. 
+category: Development & Code Tools
 source: antigravity
-tags: [claude, ai, workflow, template, design, firebase, rag, seo, cro, marketing]
+tags: [python, ai, workflow, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/app-store-optimization
 ---
 
 
 # App Store Optimization (ASO) Skill
 
-This comprehensive skill provides complete ASO capabilities for successfully launching and optimizing mobile applications on the Apple App Store and Google Play Store.
+Use the local tools to prepare a draft listing or review evidence supplied by the app owner. Label assumptions and missing metrics explicitly.
 
 ## Scope, evidence and safe use
 
@@ -23,38 +23,24 @@ Predefine the A/B metric, eligible traffic, relative minimum detectable effect, 
 Verified 2026-10-23 against [Google Play listing limits](https://support.google.com/googleplay/android-developer/answer/9859152) and [Apple version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information): Google app name is 30 characters; Apple Connect specifies 100 UTF-8 bytes for keywords. [Apple product-page guidance](https://developer.apple.com/app-store/product-page/) permits spaces inside keyword phrases, discourages duplicates and says promotional text does not affect search ranking. Verify current store/device requirements before submission; review and indexing times are variable. Native rating prompts must follow current platform rules, without incentives or screening for favorable reviews.
 
 
-## Capabilities
+## When to Use
 
-### Research & Analysis
-- **Keyword Research**: Analyze keyword volume, competition, and relevance for app discovery
-- **Competitor Analysis**: Deep-dive into top-performing apps in your category
-- **Market Trend Analysis**: Identify emerging trends and opportunities in your app category
-- **Review Sentiment Analysis**: Extract insights from user reviews to identify strengths and issues
-- **Category Analysis**: Evaluate optimal category and subcategory placement strategies
+Choose this skill for a draft listing, a review of supplied conversion data or a pre-launch plan. For live rank monitoring or translation, identify the missing data source or human reviewer before promising a result.
 
-### Metadata Optimization
-- **Title Optimization**: Create compelling titles with optimal keyword placement (platform-specific character limits)
-- **Description Optimization**: Craft both short and full descriptions that convert and rank
-- **Subtitle/Promotional Text**: Optimize Apple-specific subtitle (30 chars) and promotional text (170 chars)
-- **Keyword Field**: Maximize Apple's 100-byte keyword field with strategic selection
-- **Category Selection**: Data-driven recommendations for primary and secondary categories
-- **Icon Best Practices**: Guidelines for designing high-converting app icons
-- **Screenshot Optimization**: Strategies for creating screenshots that drive installs
-- **Preview Video**: Best practices for app preview videos
-- **Localization**: Multi-language optimization strategies for global reach
+## Workflow
 
-### Conversion Optimization
-- **A/B Testing Framework**: Plan and track metadata experiments for continuous improvement
-- **Visual Asset Testing**: Test icons, screenshots, and videos for maximum conversion
-- **Store Listing Optimization**: Comprehensive page optimization for impression-to-install conversion
-- **Call-to-Action**: Optimize CTAs in descriptions and promotional materials
+1. Confirm the store, locale, app version, date range and one decision. For example, “Which title should we test for the Italian listing?”
+2. Inventory the authorized inputs. Separate verified features from proposed ones. If the owner has only a description, draft copy and list missing measurements. Leave ranking forecasts out.
+3. Pick one function from the table. Read its implementation before use. In a reviewed local Python 3 environment, pass the matching object as named arguments. Never run pasted review text or load credentials.
+4. Check the result against the source. Count Apple keywords as UTF-8 bytes including commas. Remove duplicate title terms. Reject unsupported claims even when the generator suggests them. Check the proposed wording with a native speaker.
+5. Return the current and proposed field, length and unit, supporting observation, uncertainty and next decision. Keep unrelated fields fixed in a proposed experiment. Stop at a draft.
 
-### Rating & Review Management
-- **Review Monitoring**: Track and analyze user reviews for actionable insights
-- **Response Strategies**: Templates and best practices for responding to reviews
-- **Rating Improvement**: Tactical approaches to improve app ratings organically
-- **Issue Identification**: Surface common problems and feature requests from reviews
+## Local functions
 
-### Launch & Update Strategies
-- **Pre-Launch Checklist**: Complete validation before submitting to stores
-- **Launch Timing**: Optimize release timing for m
+| Module | Function and inputs | Result and boundary |
+| --- | --- | --- |
+| [keyword_analyzer.py](keyword_analyzer.py) | `analyze_keyword_set(keywords_data)` | Compare supplied keyword, search_volume, competing_apps and relevance_score values. Omit incomplete rows and explain why. |
+| [metadata_optimizer.py](metadata_optimizer.py) | `optimize_app_metadata(platform, app_info, target_keywords)` | Draft title, description and Apple keyword suggestions. Check phrases manually because the helper splits terms. |
+| [competitor_analyzer.py](competitor_analyzer.py) | `analyze_competitor_set(category, competitors_data, platform)` | Compare supplied app_name, title, description, rating, ratings_count and keywords for the same market. |
+| [review_analyzer.py](review_analyzer.py) | `analyze_reviews(app_name, reviews)` | Group supplied reviews. Inspect representative redacted text before reporting a theme. |
+| [aso_scorer.py](aso_scorer.py) | `calculate_aso_score(metadata, ratings, keyword_performance, conversion)` | In

@@ -3,7 +3,7 @@ name: azure-containerregistry-py
 description: Azure Container Registry SDK for Python. Use for managing container images, artifacts, and repositories. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, workflow, image, azure, cro]
+tags: [python, ai, image, azure, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-containerregistry-py
 ---
 

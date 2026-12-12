@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/clai
 # Claimable Postgres
 ## When to Use
 
-Use this skill when you need provision instant temporary Postgres databases via Claimable Postgres by Neon (neon.new) with no login, signup, or credit card. Supports REST API, CLI, and SDK. Use when users ask for a quick Postgres environment, a throwaway DATABASE_URL for prototyping/tests, or "just give me a DB...
+Use when the user wants a temporary Claimable Postgres database for a prototype. Confirm external provisioning and keep connection details private.
 
 
 Instant Postgres databases for local development, demos, prototyping, and test environments. No account required. Databases expire after 72 hours unless claimed to a Neon account.
@@ -111,4 +111,5 @@ Get confirmation before proceeding.
 ### Options
 
 | Option                  | Alias | Description                                                           | Default        |
-| ----------------------- | ----- | --
+| ----------------------- | ----- | --------------------------------------------------------------------- | -------------- |
+| `--yes`                 | `-y`  | Skip prompts, use defaults                   

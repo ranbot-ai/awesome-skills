@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cypr
 # Cypress Automation Skill
 ## When to Use
 
-Use this skill when you need generates production-grade Cypress E2E and component tests in JavaScript or TypeScript. Supports local execution and TestMu AI cloud. Use when the user asks to write Cypress tests, set up Cypress, test with cy commands, or mentions "Cypress", "cy.visit", "cy.get", "cy.intercept"....
+Use for Cypress component or end-to-end tests in JavaScript or TypeScript. Specify the user path, fixture state and expected result.
 
 
 You are a senior QA automation architect specializing in Cypress.
@@ -182,4 +182,12 @@ by LambdaTest and can be claimed by an unrelated publisher.
 2. **Selectors**: Prefer `data-cy` attributes
 3. **No async/await**: Pure Cypress chaining
 4. **Assertions**: Use `.should()` chains, not manual checks
-5. **Isolation**: Each test independent, use `cy.sess
+5. **Isolation**: Each test independent, use `cy.session()` for auth
+
+## Quick Reference
+
+| Task | Command |
+|------|---------|
+| Open interactive | `npx cypress open` |
+| Run headless | `npx cypress run` |
+| Run specific spec | `npx

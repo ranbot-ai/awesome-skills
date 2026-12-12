@@ -3,7 +3,7 @@ name: azure-ai-contentsafety-ts
 description: Analyze text and images for harmful content with customizable blocklists. 
 category: AI & Agents
 source: antigravity
-tags: [typescript, node, api, ai, workflow, image, azure, rag]
+tags: [typescript, node, api, ai, image, azure, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-ai-contentsafety-ts
 ---
 

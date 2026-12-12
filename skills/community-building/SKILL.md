@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/comm
 # Community Building
 ## When to Use
 
-Use this skill when you need when the user wants to build, grow, or improve a developer community on Discord, Slack, or forums. Trigger phrases include "developer community," "Discord server," "Slack community," "community strategy," "community engagement," "community moderation," "community growth," or "community...
+Use when planning or improving a developer community, including onboarding, participation and support. Identify the community’s needs before selecting channels.
 
 
 This skill helps you build and manage developer communities on Discord, Slack, forums, and other platforms. Covers channel structure, onboarding, engagement programs, handling toxicity, and community-led growth.
@@ -202,4 +202,10 @@ Schedule regular engagement:
 | Day | Prompt Type | Example |
 |-----|-------------|---------|
 | Monday | This week's goals | "What are you working on this week?" |
-| Wednesday | Technical question | "Controversial: Tabs or
+| Wednesday | Technical question | "Controversial: Tabs or spaces?" |
+| Friday | Show & Tell | "Share what you shipped this week" |
+
+### Recognition Programs
+
+| Program | Description | Frequency |
+|---------|--------

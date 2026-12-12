@@ -3,7 +3,7 @@ name: azure-maps-search-dotnet
 description: Azure Maps SDK for .NET. Location-based services including geocoding, routing, rendering, geolocation, and weather. Use for address search, directions, map tiles, IP geolocation, and weather data. 
 category: AI & Agents
 source: antigravity
-tags: [ai, workflow, azure]
+tags: [ai, azure]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-maps-search-dotnet
 ---
 
@@ -17,7 +17,7 @@ Azure Maps SDK for .NET providing location-based services: geocoding, routing, r
 Read [the detailed guide](references/detailed-guide.md) before executing this skill. It retains the complete procedure and reference material. Treat its safety, prerequisites, and validation requirements as mandatory. For focused work, load the relevant sections; for end-to-end work, read the guide completely.
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+Use the .NET guide to resolve addresses, coordinates and points of interest through Maps Search.
 
 ## Limitations
 - Use this skill only when the task clearly matches the scope described above.

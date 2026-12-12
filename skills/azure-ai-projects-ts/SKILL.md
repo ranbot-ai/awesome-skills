@@ -3,7 +3,7 @@ name: azure-ai-projects-ts
 description: High-level SDK for Azure AI Foundry projects with agents, connections, deployments, and evaluations. 
 category: Document Processing
 source: antigravity
-tags: [typescript, api, mcp, ai, agent, gpt, workflow, document, azure, rag]
+tags: [typescript, api, mcp, ai, agent, gpt, document, azure, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-ai-projects-ts
 ---
 

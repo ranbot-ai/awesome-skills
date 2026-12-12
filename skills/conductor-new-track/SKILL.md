@@ -189,7 +189,7 @@ Validate uniqueness:
 
 ## Specification Generation
 
-Create `conductor/tracks/{trackId}/spec.md`:
+Draft the contents of `conductor/tracks/{trackId}/spec.md` for review. Write the files only after both approvals.
 
 ```markdown
 # Specification: {Track Title}
@@ -255,7 +255,7 @@ Is this specification correct?
 
 ## Plan Generation
 
-After spec approval, generate `conductor/tracks/{trackId}/plan.md`:
+After spec approval, draft `conductor/tracks/{trackId}/plan.md` for review:
 
 ### Plan Structure
 
@@ -277,6 +277,4 @@ After spec approval, generate `conductor/tracks/{trackId}/plan.md`:
 
 ### Tasks
 
-- [ ] Task 1.1: {Description}
-- [ ] Task 1.2: {Description}
-- [ ] Task 1.3: {Description}
+- [ ] Task 1.

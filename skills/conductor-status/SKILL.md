@@ -63,10 +63,10 @@ For each track in `conductor/tracks/`:
 
 Read `conductor/tracks/{trackId}/plan.md`:
 
-- Count total tasks (lines matching `- [x]`, `- [~]`, `- [ ]` with Task prefix)
+- Count total tasks (lines matching `- [x]`, `- [~]`, `- [ ]` or `- [!]` with Task prefix)
 - Count completed tasks (`[x]`)
 - Count in-progress tasks (`[~]`)
-- Count pending tasks (`[ ]`)
+- Count pending tasks (`[ ]`) and blocked tasks (`[!]`) separately
 - Identify current phase (first phase with incomplete tasks)
 - Identify next pending task
 
@@ -159,5 +159,4 @@ Commands: /conductor:implement {trackId} | /conductor:new-track | /conductor:rev
 
 ```
 ================================================================================
-                    TRACK STATUS: {Track Title}
-===
+   

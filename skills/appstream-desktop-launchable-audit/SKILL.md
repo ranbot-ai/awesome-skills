@@ -3,7 +3,7 @@ name: appstream-desktop-launchable-audit
 description: Compare declared AppStream desktop-id launchables with the desktop files staged for the same release. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, agent, workflow]
+tags: [python, ai, agent]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/appstream-desktop-launchable-audit
 ---
 
@@ -17,7 +17,7 @@ Compare declared AppStream desktop-id launchables with the desktop files staged 
 ## When to Use
 
 - Use when a software center lists the package but its declared launch target is missing.
-- Use the linked related guides for upstream creation or deployment workflows.
+- Choose `flatpak-exported-desktop-artifact-audit` if the issue is whether exported Flatpak filenames agree with the application ID.
 
 ## Prerequisites
 

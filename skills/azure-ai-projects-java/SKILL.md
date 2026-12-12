@@ -3,7 +3,7 @@ name: azure-ai-projects-java
 description: Azure AI Projects SDK for Java. High-level SDK for Azure AI Foundry project management including connections, datasets, indexes, and evaluations. 
 category: Document Processing
 source: antigravity
-tags: [api, ai, workflow, document, azure, cro]
+tags: [api, ai, agent, document, azure, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-ai-projects-java
 ---
 
@@ -151,4 +151,4 @@ try {
 | Samples | https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/ai/azure-ai-projects/src/samples |
 
 ## When to Use
-This skill is a
+Use the Java gu

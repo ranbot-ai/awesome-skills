@@ -3,7 +3,7 @@ name: avalonia-viewmodels-zafiro
 description: Optimal ViewModel and Wizard creation patterns for Avalonia using Zafiro and ReactiveUI. 
 category: AI & Agents
 source: antigravity
-tags: [react, api, ai, workflow, rag]
+tags: [react, api, ai, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/avalonia-viewmodels-zafiro
 ---
 
@@ -38,7 +38,7 @@ For real-world implementations, refer to the **Angor** project:
 - `HomeViewModel.cs`: Simple section ViewModel using functional-reactive commands.
 
 ## When to Use
-This skill is applicable to execute the workflow or actions described in the overview.
+Use when state or commands belong in a Zafiro view model for an Avalonia screen.
 
 ## Limitations
 - Use this skill only when the task clearly matches the scope described above.

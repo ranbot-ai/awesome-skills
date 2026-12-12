@@ -3,7 +3,7 @@ name: design-how-make-motion
 description: Turn an approved product story into a short motion video with a timing sheet, review cuts and measured export checks. 
 category: Creative & Media
 source: antigravity
-tags: [node, ai, workflow, template, design, cro]
+tags: [react, node, ai, workflow, template, design, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/design-how-make-motion
 ---
 
@@ -39,3 +39,5 @@ Run `npm run typecheck` and `npm run stills -- example` from the copied template
 ## Source
 
 Adapted from [design.how](https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/make-motion) by Arlan Marat. See [MIT license](LICENSE).
+
+The rendering template declares React and Remotion dependencies in `template/package.json`. Inspect the template and its lockfile in a working copy before installing or rendering.

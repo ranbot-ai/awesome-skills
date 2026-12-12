@@ -3,7 +3,7 @@ name: bagit-declaration-encoding-audit
 description: Check the two-line BagIt 1.0 declaration against a defined ASCII-compatible UTF-8 tag-file profile. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, agent, workflow, rag]
+tags: [python, ai, agent, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bagit-declaration-encoding-audit
 ---
 
@@ -17,7 +17,7 @@ Check the two-line BagIt 1.0 declaration against a defined ASCII-compatible UTF-
 ## When to Use
 
 - Use when an ingest pipeline rejects bagit.txt after an editor rewrites its version, encoding marker or byte order mark.
-- Use the linked related guides for upstream creation or deployment workflows.
+- Choose `bagit-payload-manifest-coverage-audit` if the declaration parses but a payload path is missing.
 
 ## Prerequisites
 

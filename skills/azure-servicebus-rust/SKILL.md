@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azur
 # Azure Service Bus library for Rust
 ## When to Use
 
-Use this skill when you need azure Service Bus library for Rust. Send and receive messages using queues, topics, and subscriptions. Triggers: "service bus rust", "ServiceBusClient rust", "send message servicebus rust", "receive message servicebus rust", "queue rust messaging", "topic subscription rust".
+Use the Rust Service Bus client for brokered messages on queues or topics.
 
 
 Client library for Azure Service Bus — enterprise message broker with queues and publish-subscribe topics.
@@ -146,4 +146,9 @@ Always complete messages after successful processing to prevent redelivery.
 
 ## RBAC Roles
 
-For Entra ID auth, as
+For Entra ID auth, assign one of these roles:
+
+| Role                              | Access           |
+| --------------------------------- | ---------------- |
+| `Azure Service Bus Data Sender`   | Send messages    |
+| `Azure Service Bus Data Receive

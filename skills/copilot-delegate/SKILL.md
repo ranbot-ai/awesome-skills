@@ -71,7 +71,7 @@ Use a separately installed and reviewed upstream relay. It runs `copilot -p` wit
 captures the JSONL event stream, and writes `result.json`.
 
 ```bash
-node "<skill-dir>/scripts/relay.mjs" --brief brief.txt --cd /path/to/repo
+node "<reviewed-runtime>/scripts/relay.mjs" --brief brief.txt --cd /path/to/repo
 # choose a model:                    add --model <name>
 # set reasoning effort:              add --effort <level>
 # read-only planning pass:           add --read-only  (forces --mode plan)
@@ -105,4 +105,4 @@ See [references/review-and-land.md](references/review-and-land.md).
 ### 5. Land it
 
 If the work is good, commit it. The relay never commits — the diff and `result.json` are the
-record; run `git status` and `git diff` first to confirm exactly what ch
+record; run `git status` and `git diff` first to confirm exactly 

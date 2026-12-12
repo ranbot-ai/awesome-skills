@@ -1,9 +1,9 @@
 ---
 name: azure-ai-translation-text-py
 description: Azure AI Text Translation SDK for real-time text translation, transliteration, language detection, and dictionary lookup. Use for translating text content in applications. 
-category: AI & Agents
+category: Document Processing
 source: antigravity
-tags: [python, api, ai, workflow, azure, rag]
+tags: [python, api, ai, document, azure, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-ai-translation-text-py
 ---
 

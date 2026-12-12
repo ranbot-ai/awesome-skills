@@ -3,7 +3,7 @@ name: azure-monitor-query-py
 description: Azure Monitor Query SDK for Python. Use for querying Log Analytics workspaces and Azure Monitor metrics. 
 category: Document Processing
 source: antigravity
-tags: [python, api, ai, workflow, document, azure, rag, cro]
+tags: [python, api, ai, document, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-monitor-query-py
 ---
 

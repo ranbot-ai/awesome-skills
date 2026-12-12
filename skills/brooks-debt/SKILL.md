@@ -3,7 +3,7 @@ name: brooks-debt
 description: Tech debt assessment that identifies, classifies, and prioritizes maintainability problems — helping teams build a refactoring roadmap — drawing on twelve classic engineering books. 
 category: Document Processing
 source: antigravity
-tags: [ai, template, document, security, rag]
+tags: [ai, template, document, security, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/brooks-debt
 ---
 
@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/broo
 # Brooks-Lint — Tech Debt Assessment
 ## When to Use
 
-Use this skill when you need tech debt assessment that identifies, classifies, and prioritizes maintainability problems — helping teams build a refactoring roadmap — drawing on twelve classic engineering books. Triggers when: user asks about tech debt, refactoring priorities, what to clean up first, or asks "why...
+Use when prioritizing technical debt across a codebase. Tie each proposed improvement to maintenance cost, risk and evidence.
 
 
 ## Setup

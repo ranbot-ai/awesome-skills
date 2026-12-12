@@ -11,7 +11,9 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/acci
 # commitments
 ## When to Use
 
-Use this skill when you need triage acc's open promises and close them with honest real-world verdicts via acc_act(runtime="outcome").
+Use this skill to triage acc's open promises and close them with honest real-world verdicts via acc_act(runtime="outcome").
+
+<!-- AAS modified the usage guidance on 2026-12-12. -->
 
 
 Routing sugar over the two MCP verbs — no logic lives here.

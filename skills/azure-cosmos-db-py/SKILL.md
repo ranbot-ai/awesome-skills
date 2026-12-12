@@ -3,7 +3,7 @@ name: azure-cosmos-db-py
 description: Build production-grade Azure Cosmos DB NoSQL services following clean code, security best practices, and TDD principles. 
 category: Document Processing
 source: antigravity
-tags: [python, api, ai, workflow, template, document, security, azure, rag, cro]
+tags: [python, api, ai, template, design, document, security, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-cosmos-db-py
 ---
 

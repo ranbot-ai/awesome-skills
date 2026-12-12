@@ -1,6 +1,6 @@
 ---
 name: apify-integration-development
-description: Curated upstream guidance for Apify Integration Development; use when the workflow matches the user goal. 
+description: Design an Apify Actor integration for another application, from choosing the integration pattern to handling run results. 
 category: Document Processing
 source: antigravity
 tags: [python, node, markdown, api, mcp, claude, ai, agent, llm, automation]
@@ -8,8 +8,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/apif
 ---
 
 ## When to Use
-- Use when this upstream workflow matches the user's stated goal.
-- Use when the task requires the procedures documented in this skill.
+- Choose this when a host application needs to start an Actor and consume its results. For an existing Actor's output metadata, see apify-generate-output-schema.
 
 # Apify Integration Development
 
@@ -67,4 +66,4 @@ These invariants were extracted from every existing Apify integration. Apply the
 Model the integration's resources on Apify's domain (Actor / Run / Dataset / KV Store / Task). Users coming from Apify Console should find the same concepts under the same names.
 
 ### Asynchronous run flow with bounded polling
-Actors can run for seconds to hours. Use the asynchronous flow, never the 300-sec
+Actors can run for seconds to hours. Use the asynchrono

@@ -1,6 +1,6 @@
 ---
 name: devcontainer-setup
-description: Creates devcontainers with Claude Code, language-specific tooling (Python/Node/Rust/Go), and persistent volumes. Use when adding devcontainer support to a project, setting up isolated development envi
+description: Draft a new devcontainer configuration for Python, Node, Rust or Go projects. Covers editor settings, language features and persistent volumes. The upstream template and setup helpers are not bundled.
 category: Development & Code Tools
 source: antigravity
 tags: [python, typescript, node, claude, ai, agent, automation, workflow, template, design]
@@ -13,7 +13,7 @@ Supporting files are included at skill-relative paths. See [UPSTREAM-NOTICE.md](
 
 # Devcontainer Setup Skill
 
-Creates a pre-configured devcontainer with Claude Code and language-specific tooling.
+Draft a development container from the project requirements. Verify the base image and tools before proposing lifecycle commands.
 
 ## When to Use
 - User asks to "set up a devcontainer" or "add devcontainer support"
@@ -82,12 +82,12 @@ If multiple languages are detected, configure all of them in the following prior
 3. **Rust** - Uses devcontainer feature
 4. **Go** - Uses devcontainer feature
 
-For multi-language `postCreateCommand`, chain all setup commands:
+For a trusted Python and npm project with uv, npm and both lockfiles available, an optional `postCreateCommand` could be:
 ```
-uv run /opt/post_install.py && uv sync && npm ci
+uv sync --locked && npm ci
 ```
 
-Extensions and settings from all detected languages should be merged into the configuration.
+Review package scripts and build hooks before enabling lifecycle commands. Leave the command unset if dependencies or authorization are missing. Merge the arrays and objects below into the named fields, preserving existing entries.
 
 ## Phase 2: Generate Configuration
 
@@ -100,7 +100,7 @@ Then apply language-specific modifications below.
 
 ## Base Template Features
 
-The base template includes:
+The historical upstream design describes these tools. Check the actual image before relying on them:
 
 - **Historical upstream design:** Claude Code and optional marketplace plugins; none are bundled or approved for automatic activation
 - **Python 3.13** via uv (fast binary download)
@@ -119,7 +119,7 @@ The base template includes:
 
 **Dockerfile additions:**
 
-The base Dockerfile already includes Python 3.13 via uv. If a different version is required (detected from `pyproject.toml`), modify the Python installation:
+If uv is available, choose a Python version compatible with `pyproject.toml`. Replace the placeholder before using this Dockerfile fragment:
 
 ```dockerfile
 # Install Python via uv (fast binary download, not source compilation)
@@ -130,15 +130,5 @@ RUN uv python install <version> --default
 
 Add to `customizations.vscode.extensions`:
 ```json
-"ms-python.python",
-"ms-python.vscode-pylance",
-"charliermarsh.ruff"
-```
-
-Add to `customizations.vscode.settings`:
-```json
-"python.defaultInterpreterPath": ".venv/bin/python",
-"[python]": {
-  "editor.defaultFormatter": "charliermarsh.ruff",
-  "editor.codeActionsOnSave": {
-    "source.organizeIm
+[
+  "ms-python.python"

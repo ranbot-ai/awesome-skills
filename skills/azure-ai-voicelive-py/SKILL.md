@@ -3,7 +3,7 @@ name: azure-ai-voicelive-py
 description: Build real-time voice AI applications with bidirectional WebSocket communication. 
 category: AI & Agents
 source: antigravity
-tags: [python, api, ai, gpt, workflow, azure, cro]
+tags: [python, api, ai, gpt, azure, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-ai-voicelive-py
 ---
 

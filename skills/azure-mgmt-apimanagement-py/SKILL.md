@@ -3,7 +3,7 @@ name: azure-mgmt-apimanagement-py
 description: Azure API Management SDK for Python. Use for managing APIM services, APIs, products, subscriptions, and policies. 
 category: Development & Code Tools
 source: antigravity
-tags: [python, api, ai, workflow, azure]
+tags: [python, api, ai, azure]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-mgmt-apimanagement-py
 ---
 

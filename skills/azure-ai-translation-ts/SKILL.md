@@ -3,7 +3,7 @@ name: azure-ai-translation-ts
 description: Text and document translation with REST-style clients. 
 category: Document Processing
 source: antigravity
-tags: [typescript, node, api, ai, llm, workflow, document, azure, rag, cro]
+tags: [typescript, node, api, ai, llm, document, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-ai-translation-ts
 ---
 

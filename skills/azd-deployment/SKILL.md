@@ -133,8 +133,9 @@ hooks:
 
 ### Parameter Injection Pattern
 
+**infra/main.parameters.json**
+
 ```json
-// infra/main.parameters.json
 {
   "parameters": {
     "environmentName": { "value": "${AZURE_ENV_NAME}" },
@@ -179,4 +180,4 @@ output BACKEND_PRINCIPAL_ID string = backend.outputs.principalId
 
 Inventory custom domains, ingress, role assignments and other Portal-managed settings before preparing a deployment. Move desired settings into reviewed infrastructure code or prepare a specific restoration plan. Setting a property to `null` is not a general guarantee that Azure will preserve an out-of-band edit. Repeated deployment may create new image revisions and execute hooks again; inspect those effects rather than claiming every hook is idempotent.
 
-Reference an existing container registry explicitly in the project's Bicep when it is meant to remain externally ma
+Reference an existing container registry explicitly in the project's Bicep when it is meant to remain externally 

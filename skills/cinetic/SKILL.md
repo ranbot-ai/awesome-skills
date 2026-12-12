@@ -24,6 +24,8 @@ Use Cinetic for a short film or animated product demo when the requested output 
 
 ## Prerequisites and boundaries
 
+- Review `kit/package.json` and `kit/package-lock.json` before installing the scaffold. Use `--no-install` for a source-only preview. Check lifecycle scripts and downloads in an isolated project before allowing execution.
+
 - Node 22 or later, ffmpeg 6 or later with ffprobe, and Chromium for rendering. Remotion may download its browser on the first render. Check Remotion's separate license before use.
 - Scaffold into a new, user-authorized project folder. Start with `--no-install` when dependency setup is outside the task. Rendering writes local output files, and asset lookups can send search terms to external providers. Use public or non-sensitive queries. Keep optional provider keys in the environment and omit paid services unless the user's request authorizes them.
 - Use the kit and rendering tools only with trusted film projects. The preview and analysis tools can evaluate project source, including expressions in film constants. For an existing video from another source, keep it outside unfamiliar project trees and run any analysis from a trusted workspace.
@@ -56,6 +58,4 @@ Hold every film to all nine.
    on every frame, never on a sheet ([smooth motion](references/motion/entrances.md#smooth-motion)).
 6. **Type is an event, set clean.** One sans voice (`fonts.inter` unless the brand has its own), sentence case, weight
    430-550, sized by word count (84-100 px for 5-6 words, 110-150 px for 3-4, 160-240 px for 1-2, one spectacle size of
-   280-700 px a film, optional when UI or photographs lead). 2-6 words at once, one line on screen at a time, over its
-   picture, beside its object or centred, built 1-3 at a time, never faded in. At most one emphasised word a statement,
-   in the accent, in at most two statements a film. Ever
+   280-700 px a film, optional when UI or photographs lead). 2-6 words a

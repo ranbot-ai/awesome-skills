@@ -3,7 +3,7 @@ name: cc-skill-clickhouse-io
 description: ClickHouse database patterns, query optimization, analytics, and data engineering best practices for high-performance analytical workloads. 
 category: Business & Marketing
 source: antigravity
-tags: [javascript, typescript, api, ai, workflow, design, rag]
+tags: [javascript, typescript, api, ai, design, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cc-skill-clickhouse-io
 ---
 

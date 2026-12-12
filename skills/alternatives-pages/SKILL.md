@@ -11,7 +11,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/alte
 # Alternatives Pages
 ## When to Use
 
-Use this skill when you need create "[Competitor] alternative" and comparison pages for developer tools. Build honest, high-converting comparison content that ranks for competitive search terms. Trigger phrases: "alternatives page", "comparison page", "vs page", "[competitor] alternative", "competitor comparison",...
+Use when drafting an alternatives or comparison page. Verify product differences with dated sources and label evaluation criteria.
 
 
 Create effective "[Competitor] alternative" and comparison pages that rank for competitive keywords, convert developers honestly, and support your competitive positioning.
@@ -161,4 +161,12 @@ Look for patterns in:
 **6. Verdict/Recommendation**
 - "Choose [Your Product] if..."
 - "Choose [Competitor] if..."
-- Be honest abou
+- Be honest about competitor's strengths
+
+## Honest Comparison Tables
+
+### Table Best Practices
+
+**Do:**
+- Include features you don't have that competitor does
+- Use nuanced indicators (full support, part
