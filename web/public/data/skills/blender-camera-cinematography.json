@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-camera-cinematography",
+  "name": "blender-camera-cinematography",
+  "slug": "blender-camera-cinematography",
+  "description": "Cinematic camera work in Blender including framing, lenses, composition, camera animation, and shot language beyond basic rendering setup via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-camera-cinematography",
+  "content": "\n# Camera Cinematography\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/camera-cinematography/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/camera-cinematography). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nIntentional framing. Lens language. Motivated camera moves. Shot-ready cameras.\n\n## When to Use\n\n- Cinematic stills and turntables with purpose\n- Animated camera moves (dolly, crane, orbit, handheld)\n- Matching reference camera / lens feel\n- Shot layout for lookdev and portfolio\n\n## Workflow\n\n```\nShot intent → Camera + target empty → Lens/FOV → Composition\n  → Focus/DoF → Move (if animated) → Viewport check → Render/comp\n```\n\n## Naming\n\n- `CAM_[Shot]_[Angle]`\n- `EMPTY_CamTarget_[Shot]`\n- Collection: `COL_Cameras`\n\n## Lens Guide\n\n| Feel | Focal (FF equiv) | Notes |\n|------|------------------|-------|\n| Wide establishing | 18–28mm | Distortion; watch edges |\n| Story / product | 35–50mm | Natural |\n| Portrait / hero | 85–135mm | Compression |\n| Tele drama | 150mm+ | Flat space |\n\nSensor fit and resolution affect FOV — set camera sensor intentionally.\n\n## Composition Checklist\n\n- [ ] Subject readable in silhouette\n- [ ] Headroom / lead room intentional\n- [ ] Horizon level (unless motivated)\n- [ ] Foreground / mid / background depth\n- [ ] Avoid tangent mergers on edges\n\n## Camera Animation\n\n| Move | Use |\n|------|-----|\n| Orbit | Product / character showcase |\n| Dolly in | Reveal / tension |\n| Crane | Scale / establishing |\n| Handheld noise | Documentary / horror unease |\n| Locked off | Archviz / product purity |\n\nAnimate camera + target empties; prefer slow ease-in/out.\n\n## DoF\n\n- Focus on primary subject empty\n- F-stop for style: shallow for hero, deeper for environments\n- Preview in Eevee; final in Cycles if needed\n\n## Constraints\n\n### MUST DO\n- Name cameras and targets\n- Match aspect ratio to delivery\n- Check framing at start, mid, end of moves\n\n### MUST NOT DO\n- Default 50mm for every shot without intent\n- Animate FOV wildly unless motivated\n- Crop critical silhouette out of frame\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Lens And Composition | [`references/lens-and-composition.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/camera-cinematography/references/lens-and-composition.md) | When needed |\n| Camera Move Library | [`references/camera-move-library.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/camera-cinematography/references/camera-move-library.md) | When needed |\n| Dof Guide | [`references/dof-guide.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/camera-cinematography/references/dof-guide.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "document",
+    "cro"
+  ],
+  "useCases": [
+    "Cinematic stills and turntables with purpose",
+    "Animated camera moves (dolly, crane, orbit, handheld)",
+    "Matching reference camera / lens feel",
+    "Shot layout for lookdev and portfolio"
+  ],
+  "scrapedAt": "2026-12-13T21:15:39.478Z"
+}

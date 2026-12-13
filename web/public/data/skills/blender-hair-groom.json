@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-hair-groom",
+  "name": "blender-hair-groom",
+  "slug": "blender-hair-groom",
+  "description": "Hair and fur grooming in Blender using curves, particle hair, geometry nodes, and game hair-card workflows. Use for characters, creatures, and real-time hair cards via MCP.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-hair-groom",
+  "content": "\n# Hair Groom\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/hair-groom/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/hair-groom). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nBelievable hair flow. Scalp coverage. Cards for games. Curves/particles for cinematic.\n\n## When to Use\n\n- Character scalp hair, beards, brows\n- Creature fur / mane / whiskers\n- Game hair-card generation and placement\n- Cinematic curve/particle grooms\n\n## Path Decision\n\n```\nTarget = Game / real-time  → Hair cards (+ optional proxy curves)\nTarget = Cinematic        → Curves or particle hair + materials\nTarget = Both             → High groom → bake cards / textures\n```\n\n## Workflow (Game Cards)\n\n```\nScalp mesh → Guide curves → Card strips along flow\n  → Atlas UVs → Alpha/normal hair texture → LOD cards → Export\n```\n\n## Workflow (Cinematic)\n\n```\nScalp → Particle/curve groom → Clump/frizz/noise\n  → Hair shader (melanin/roughness) → Render test → Cache if needed\n```\n\n## Groom Principles\n\n1. **Flow first** — Primary direction before flyaways\n2. **Density hierarchy** — Dense roots, controlled tips\n3. **Clumps** — Hair reads as groups, not spaghetti\n4. **Silhouette** — Outer shape more important than strand count\n5. **Scalp bleed** — Avoid bald patches at hairline\n\n## Card Guidelines\n\n| LOD | Cards (guide) | Notes |\n|-----|---------------|-------|\n| Hero close-up | 80–200 | Layered shells |\n| Standard | 30–80 | Main masses |\n| Distant | 8–20 | Cap + few strips |\n\n- Name: `SM_HairCard_[Region]`\n- Atlas: `T_Hair_[Name]_RGBA` (alpha in A)\n- Prefer opacity clip or hashed for Eevee preview\n\n## Naming\n\n- Guides: `CRV_HairGuide_[Region]`\n- Cards: `SM_HairCard_[Region]`\n- Collection: `COL_Hair_[Character]`\n\n## Constraints\n\n### MUST DO\n- Establish hairline and parting early\n- Match card UVs to atlas layout\n- Test silhouette from game camera angles\n\n### MUST NOT DO\n- Uniform card width everywhere\n- Skip root density near scalp\n- Over-detail flyaways before primary masses\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Hair Card Atlas | [`references/hair-card-atlas.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/hair-groom/references/hair-card-atlas.md) | When needed |\n| Groom Flow Regions | [`references/groom-flow-regions.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/hair-groom/references/groom-flow-regions.md) | When needed |\n| Cinematic Vs Game | [`references/cinematic-vs-game.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/hair-groom/references/cinematic-vs-game.md) | When needed |\n",
+  "tags": [
+    "node",
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "rag"
+  ],
+  "useCases": [
+    "Character scalp hair, beards, brows",
+    "Creature fur / mane / whiskers",
+    "Game hair-card generation and placement",
+    "Cinematic curve/particle grooms"
+  ],
+  "scrapedAt": "2026-12-13T21:15:56.678Z"
+}

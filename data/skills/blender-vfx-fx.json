@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-vfx-fx",
+  "name": "blender-vfx-fx",
+  "slug": "blender-vfx-fx",
+  "description": "Cinematic and game VFX in Blender including smoke, fire, particles, trails, and Geometry Nodes FX setups via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-vfx-fx",
+  "content": "\n# VFX / FX\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vfx-fx/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vfx-fx). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nReadable effects. Controlled simulation domains. Game sprites vs cinematic volumes.\n\n## When to Use\n\n- Smoke, fire, dust, sparks, debris\n- Magic / sci-fi energy FX\n- Muzzle flashes, trails, impacts\n- Geometry Nodes driven particle systems\n\n## Path Decision\n\n```\nGame real-time → Meshes/cards/ribbons + emissive mats (+ GN)\nCinematic     → Mantaflow / particles / GN → render → comp\nHybrid        → Sim in Blender → bake flipbooks/meshes for engine\n```\n\n## Workflow\n\n```\nBrief (silhouette + timing) → Proxy emitter → Sim/GN prototype\n  → Art-direct motion → Materials/lights → Cache → Render/comp or export\n```\n\n## Effect Types\n\n| Type | Blender Approach |\n|------|------------------|\n| Smoke/fire | Mantaflow domain + flow; keep domain tight |\n| Sparks | Particle Newtonian + collision + trail |\n| Debris | Rigid body shards (`physics-sim`) |\n| Magic ribbons | Curves / GN extrude + emissive |\n| Dust hit | Short particle burst + soft sprites |\n\n## Domain Rules (Volume)\n\n- Domain only as large as needed\n- Resolution from low → high after motion approved\n- Open borders intentionally; avoid wasted empty voxels\n- Collection: `COL_FX_[Shot]`\n\n## Naming\n\n- Emitters: `FX_Emit_[Name]`\n- Domains: `FX_Domain_[Name]`\n- Caches: document frame range in brief\n\n## Game Export Notes\n\n- Prefer mesh cards / GN instances over volume export\n- Atlas flipbooks when baking fire/smoke for engines\n- Keep pivot at logical spawn point\n\n## Constraints\n\n### MUST DO\n- Approve motion at low res before high-res sim\n- Light FX intentionally (emissive + key)\n- Cache before final render\n\n### MUST NOT DO\n- Huge empty domains\n- Unbounded particle counts\n- Skip timing brief (start/peak/end frames)\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Fx Timing Brief | [`references/fx-timing-brief.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vfx-fx/references/fx-timing-brief.md) | When needed |\n| Volume Domain Rules | [`references/volume-domain-rules.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vfx-fx/references/volume-domain-rules.md) | When needed |\n| Game Fx Export | [`references/game-fx-export.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vfx-fx/references/game-fx-export.md) | When needed |\n",
+  "tags": [
+    "node",
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "document"
+  ],
+  "useCases": [
+    "Smoke, fire, dust, sparks, debris",
+    "Magic / sci-fi energy FX",
+    "Muzzle flashes, trails, impacts",
+    "Geometry Nodes driven particle systems"
+  ],
+  "scrapedAt": "2026-12-13T21:16:20.893Z"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "antigravity-blender-anime-style",
+  "name": "blender-anime-style",
+  "slug": "blender-anime-style",
+  "description": "Anime and cel-shaded art direction for Blender with hard color breaks, toon shaders, clean silhouettes, and anime proportion language.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-anime-style",
+  "content": "\n# Anime Style\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/anime-style/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/anime-style). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nHard color breaks. Clean silhouettes. Cel shading. Anime proportion language.\n\n## When to Use\n\n- Anime / cel-shaded characters and props\n- Toon shader lookdev\n- Hard shadow graphic looks (not soft PBR)\n\n## Core Tenets\n\n1. **Flat tonal regions** — 2–4 value steps max per material\n2. **Hard shadow terminators** — Specular as graphic shapes\n3. **Line / silhouette clarity** — Optional freestyle or inverted hull\n4. **Proportion language** — Eyes, hair masses, simplified anatomy\n5. **Palette discipline** — Limited hues; accent sparingly\n\n## Shading Approach\n\n| Method | Use |\n|--------|-----|\n| Shader Toon / ColorRamp on diffuse | Fast Eevee/Cycles toon |\n| Emission + ramp | Graphic unlit regions |\n| Freestyle / grease pencil lines | Contours |\n| Solidify inverted hull | Thick outlines |\n\n## Modeling Notes\n\n- Simplify secondary forms; hair as masses\n- Creases where color breaks need support\n- Avoid noisy micro detail fighting flat shading\n\n## Lighting\n\n- Single clear key for graphic shadows\n- Rim optional for separation\n- Avoid heavy soft GI wash unless intentional\n\n## Vs stylized-style\n\n- `stylized-style` = broad NPR / hand-painted\n- `anime-style` = cel breaks, anime proportions, toon stack\n\n## Constraints\n\n### MUST DO\n- Limit value steps\n- Keep silhouette iconic\n- Test with toon lighting early\n\n### MUST NOT DO\n- Full PBR roughness noise as primary look\n- Over-subsurface that melts cel breaks\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Cel Shader Setup | [`references/cel-shader-setup.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/anime-style/references/cel-shader-setup.md) | When needed |\n| Anime Proportion | [`references/anime-proportion.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/anime-style/references/anime-proportion.md) | When needed |\n\n## Examples\n\nLight a face from the side with a two-band ramp. Turn the head thirty degrees and check that the cheek shadow moves without speckling.\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "cro"
+  ],
+  "useCases": [
+    "Anime / cel-shaded characters and props",
+    "Toon shader lookdev",
+    "Hard shadow graphic looks (not soft PBR)"
+  ],
+  "scrapedAt": "2026-12-13T21:15:36.082Z"
+}

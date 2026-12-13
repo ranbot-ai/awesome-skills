@@ -1,0 +1,29 @@
+{
+  "id": "antigravity-blender-asset-optimization",
+  "name": "blender-asset-optimization",
+  "slug": "blender-asset-optimization",
+  "description": "Validates and optimizes Blender assets for polycount, topology, UV efficiency, material count, naming, collections, and game-ready performance. Use before export on all production assets via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-asset-optimization",
+  "content": "\n# Asset Optimization\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/asset-optimization/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/asset-optimization). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nEnforce budgets. Clean geometry. Game-ready validation gate before export.\n\n## When to Use\n\n- Before every export\n- After modeling complete\n- LOD generation\n- Scene-wide performance audit\n- Pre-delivery validation\n\n## Workflow\n\n```\nAudit → Identify Issues → Fix → Re-Audit → LOD Generation → Validation Report\n```\n\n## Audit Checklist\n\nRun via MCP scene queries where possible:\n\n### Geometry\n- [ ] Triangle count vs budget (`../references/polycount-budgets.md`)\n- [ ] Duplicate vertices merged\n- [ ] Loose geometry removed\n- [ ] Non-manifold fixed\n- [ ] Interior faces deleted\n- [ ] Applied transforms (scale 1,1,1)\n\n### UVs\n- [ ] Pack efficiency > 75%\n- [ ] Texel density consistent\n- [ ] No unintended overlaps\n\n### Materials\n- [ ] Count within budget\n- [ ] No unused slots\n- [ ] Names follow `MAT_` convention\n\n### Organization\n- [ ] All objects named `SM_` prefix\n- [ ] Collections organized per convention\n- [ ] Collision meshes in `COL_Collision`\n\n## Optimization Techniques\n\n| Issue | Fix |\n|-------|-----|\n| Over budget | Remove unseen geo, decimate, bake detail |\n| High triangle count on flat surfaces | Reduce subdiv/bevel segments |\n| Many draw calls | Merge materials; atlas textures |\n| Repeated geometry | Convert to instances |\n| Heavy modifiers | Apply and merge strategically |\n\n## LOD Generation\n\n```\nLOD0: Full detail (hero)\nLOD1: 50% tris — remove micro-bevels, small greebles\nLOD2: 25% tris — decimate modifier; preserve silhouette\nLOD3: 10% tris — impostor/card or simple proxy\n```\n\nNaming: `SM_Asset_LOD0`, `SM_Asset_LOD1`, etc.\n\nUse Decimate modifier:\n- Planar mode for hard surface\n- Collapse mode for organic\n- Always verify silhouette after decimate\n\n## Modifier Cleanup\n\nBefore export:\n1. Apply stack OR export with modifiers per engine support\n2. Remove unused modifiers\n3. Collapse mirror/array if instances not needed\n4. Document which modifiers remain live\n\n## Scene Audit Report Template\n\n```markdown\n## Optimization Report: [Asset/Scene]\n\n**Total Triangles:** [count] (budget: [target])\n**Draw Calls (materials):** [count]\n**Objects:** [count]\n**Issues Fixed:** [list]\n\n### Per-Object Breakdown\n| Object | Tris | Materials | Status |\n|--------|------|-----------|--------|\n| SM_... | ... | ... | PASS/FAIL |\n```\n\n## MCP Integration\n\n1. Query polycount per object via MCP\n2. Query material count via MCP\n3. Run cleanup operations via MCP\n4. Generate LOD duplicates via MCP\n5. Validate naming conventions via MCP scene tree\n\n## Constraints\n\n### MUST DO\n- Run full validation before export\n- Document polycount in production brief\n- Create LODs for hero assets in games\n- Fix all non-manifold before export\n- Output validation report\n\n### MUST NOT DO\n- Export without budget check\n- Decimate deforming meshes without testing\n- Remove collision proxies\n- Skip naming convention validation\n- Optimize hero face/hands below animation needs\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Full validation | `../references/validation-checklist.md` | Final gate |\n| Polycount budgets | `../references/polycount-budgets.md` | Budget setting |\n| LOD strategies | [`references/lod-strategies.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/asset-optimization/references/lod-strategies.md) | LOD creation |\n",
+  "tags": [
+    "markdown",
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "template",
+    "document",
+    "cro"
+  ],
+  "useCases": [
+    "Before every export",
+    "After modeling complete",
+    "LOD generation",
+    "Scene-wide performance audit",
+    "Pre-delivery validation"
+  ],
+  "scrapedAt": "2026-12-13T21:15:37.608Z"
+}

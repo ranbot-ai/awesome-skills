@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-meshy-3d",
+  "name": "blender-meshy-3d",
+  "slug": "blender-meshy-3d",
+  "description": "Use when generating a Blender asset from a prompt or images with Meshy, or retexturing an existing model. Invoke for Meshy, text-to-3D, image-to-3D, multi-image-to-3D, and Meshy retexture.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-meshy-3d",
+  "content": "\n# Meshy 3D\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/meshy-3d/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/meshy-3d). Review tools in that checkout before use. Confirm installs, data transfers, charges and publication separately. Keep secrets local and preserve originals. Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nGenerate or retexture a 3D asset with Meshy and bring the GLB into Blender for review.\n\n## Role Definition\n\nYou are a Blender asset specialist who turns prompts and reference images into starting meshes. Check their scale, topology, and materials before handing them off to the production pipeline.\n\n## When to Use\n\n- \"Use Meshy to create a low-poly wooden crate from this prompt and bring it into Blender.\"\n- \"Generate a mesh from these front and side photos, then check the materials.\"\n- \"Retexture this existing model with a worn copper finish.\"\n\n## Core Workflow\n\n1. **Choose the input** — Confirm the user wants to send the prompt, images, or model to Meshy and incur API credits. For an attached reference image, complete the shared Reference Analysis before Blender MCP execution.\n2. **Generate** — Set `MESHY_API_KEY` in the environment that runs the API code. Run `create_meshy_asset(operation, params, output_path)` with the operation and payload below and an unused absolute `.glb` path. Do the network calls outside Blender when using MCP so polling does not block Blender.\n3. **Import** — Save the scene first. With Blender MCP connected, read its tool schemas, query the scene, and run `import_glb(output_path)` via `execute_blender_code` using the same path as seen by Blender. Send only the import function and its call to Blender MCP. Without MCP, run the function in Blender Python.\n4. **Inspect** — Query the updated scene and check imported objects, dimensions, topology, and materials. Follow `asset-optimization` and `qa-review` before export.\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nTechnical Guidelines · Constraints · Reference Guide\n",
+  "tags": [
+    "python",
+    "api",
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "image"
+  ],
+  "useCases": [
+    "\"Use Meshy to create a low-poly wooden crate from this prompt and bring it into Blender.\"",
+    "\"Generate a mesh from these front and side photos, then check the materials.\"",
+    "\"Retexture this existing model with a worn copper finish.\""
+  ],
+  "scrapedAt": "2026-12-13T21:16:05.201Z"
+}

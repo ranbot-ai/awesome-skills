@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-scene-assembly",
+  "name": "blender-scene-assembly",
+  "slug": "blender-scene-assembly",
+  "description": "Large scene layout in Blender with collections, linking, overrides, streaming-friendly organization, and set assembly via MCP.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-scene-assembly",
+  "content": "\n# Scene Assembly\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/scene-assembly/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/scene-assembly). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nLayouts that scale. Clear collections. Linking/overrides for big sets.\n\n## When to Use\n\n- Levels, dioramas, cinematic sets\n- Assembling modular kits into spaces\n- Library linking / collection instances\n- Outliner structure for team scenes\n\n## Workflow\n\n```\nBlock layout (greybox) → Modular assemble → Set dressing\n  → Lighting volumes → Cameras → QA pass → Optimize visibility\n```\n\n## Collection Structure\n\n```\nCOL_Layout\nCOL_Modular_Geo\nCOL_SetDressing\nCOL_Lights\nCOL_Cameras\nCOL_FX\nCOL_Collision\nCOL_Trash / COL_Ref\n```\n\n## Linking Strategy\n\n| Approach | When |\n|----------|------|\n| Collection instance | Repeated modular pieces |\n| Library link + override | Shared hero assets across scenes |\n| Append | One-off ownership transfer |\n\nPrefer non-destructive linking for repeated kits.\n\n## Layout Rules\n\n1. Greybox scale and navigation first\n2. Snap to grid for modular kits\n3. Hide heavy collections while dressing\n4. Keep world origin meaningful (level zero)\n\n## Performance Hygiene\n\n- Instance repeated meshes\n- Cull unseen interiors\n- Separate streaming volumes if game-oriented\n- Avoid unique high materials on every duplicate\n\n## Handoff\n\n- Dressing → `set-dressing`\n- Mood → `lighting` + style skill\n- Gate → `qa-review`\n\n## Constraints\n\n### MUST DO\n- Establish collection hierarchy early\n- Greybox before final dressing\n- Name cameras and light groups\n\n### MUST NOT DO\n- Dump everything in Scene Collection\n- Apply library overrides casually without need\n- Duplicate hero meshes instead of instancing\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Collection Template | [`references/collection-template.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/scene-assembly/references/collection-template.md) | When needed |\n| Linking Overrides | [`references/linking-overrides.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/scene-assembly/references/linking-overrides.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "template",
+    "cro"
+  ],
+  "useCases": [
+    "Levels, dioramas, cinematic sets",
+    "Assembling modular kits into spaces",
+    "Library linking / collection instances",
+    "Outliner structure for team scenes"
+  ],
+  "scrapedAt": "2026-12-13T21:16:14.604Z"
+}

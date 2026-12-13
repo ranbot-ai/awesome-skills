@@ -1,0 +1,28 @@
+{
+  "id": "antigravity-blender-procedural-modeling",
+  "name": "blender-procedural-modeling",
+  "slug": "blender-procedural-modeling",
+  "description": "Procedural asset creation for rocks, buildings, vegetation, roads, terrain, pipes, cables, and sci-fi panels using Geometry Nodes and modifier-based workflows in Blender via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-procedural-modeling",
+  "content": "\n# Procedural Modeling\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/procedural-modeling/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/procedural-modeling). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nParametric assets with art-directable variation. Geometry Nodes priority. Bake for game export.\n\n## When to Use\n\n- Rocks, cliffs, terrain features\n- Modular building generation\n- Road and path systems\n- Pipe/cable networks\n- Sci-fi panel arrays\n- Vegetation placement systems\n\n## Workflow\n\n```\nDefine Parameters → Build Procedural System → Validate Variations\n    → Realize/Bake → Optimize → Export\n```\n\n## System Categories\n\n| System | Primary Tool | Output |\n|--------|--------------|--------|\n| Rocks | Geo Nodes + noise | Static mesh |\n| Buildings | Geo Nodes stack | Modular pieces |\n| Roads | Curve + Geo Nodes | Mesh strip |\n| Pipes | Curve to mesh | Network |\n| Vegetation | Scatter GN | Instanced/baked |\n| Sci-fi panels | Array + random | Trim sheet geo |\n\n## Rock Generation\n\n```\nBase shape (ico sphere) → Displace (multi-scale noise)\n    → Decimate → Subdivide (selective) → Weighted Normal\n    → Variation: seed input controls all noise\n```\n\nExpose: `seed`, `scale`, `roughness`, `density`\n\n## Building Generation\n\n```\nFootprint curve → Extrude floors → Window boolean pattern\n    → Balcony probability → Roof type switch → Material ID\n```\n\nOutput separate meshes per floor module for game kits.\n\n## Road Systems\n\n```\nCenterline curve → Resample → Cross-section profile\n    → Bridge blend at intersections → UV follow curve\n```\n\n## Pipe/Cable Networks\n\n```\nNode graph points → Connect minimum spanning → Curve segments\n    → Profile sweep → Collision offset → Clamp size range\n```\n\n## Sci-Fi Panels\n\n```\nGrid subdivide → Random inset/extrude → Bevel\n    → Panel index → Material variation\n    → Bake to trim sheet layout\n```\n\n## Variation Testing\n\nTest at parameter extremes:\n- Minimum scale/density\n- Maximum scale/density\n- Seed 0, 42, 9999 (reproducibility check)\n\n## Game Export Decision\n\n| Approach | When |\n|----------|------|\n| Keep procedural in Blender only | Iteration phase |\n| Realize single variant | Standard game prop |\n| Bake multiple seeds as LOD variants | Background variety |\n| Export node group to engine | Only if engine supports |\n\n## MCP Integration\n\n1. Build procedural systems via MCP\n2. Set seed/density parameters via MCP\n3. Realize geometry via MCP\n4. Query output polycount per variation\n5. Export realized meshes\n\n## Constraints\n\n### MUST DO\n- Expose seed for reproducibility\n- Test min/max parameter bounds\n- Realize before game engine export\n- Optimize after realize (asset-optimization)\n- Document parameter ranges in production brief\n\n### MUST NOT DO\n- Export unrealsized geometry nodes to game without validation\n- Infinite variation without performance testing\n- Procedural where manual hero quality required\n- Skip UV planning on procedural output\n- Hardcode random without seed control\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Geo nodes patterns | `../geometry-nodes/SKILL.md` | Node setup |\n| Environment integration | `../environment-artist/SKILL.md` | Scene placement |\n",
+  "tags": [
+    "node",
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "document",
+    "cro"
+  ],
+  "useCases": [
+    "Rocks, cliffs, terrain features",
+    "Modular building generation",
+    "Road and path systems",
+    "Pipe/cable networks",
+    "Sci-fi panel arrays"
+  ],
+  "scrapedAt": "2026-12-13T21:16:09.757Z"
+}

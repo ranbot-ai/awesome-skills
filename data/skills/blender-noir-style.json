@@ -1,0 +1,20 @@
+{
+  "id": "antigravity-blender-noir-style",
+  "name": "blender-noir-style",
+  "slug": "blender-noir-style",
+  "description": "Noir art direction for Blender with high-contrast lighting, wet streets, silhouettes, and monochrome or limited-color grading.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-noir-style",
+  "content": "\n# Noir Style\n\n## When to Use\n\nNoir art direction for Blender with high-contrast lighting, wet streets, silhouettes, and monochrome or limited-color grading.\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/noir-style/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/noir-style). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nShadows as design. Silhouettes. Wet ground mirrors. Limited color or mono.\n\n## Tenets\n1. Motivated hard keys / blinds / neon slash\n2. Negative fill\n3. Smoke/fog shafts\n4. Costume readable in silhouette\n5. Grade crushed but detailed shadows\n\n## Examples\n\nLight a desk through blinds. Keep detail in the dark side of the face and check the image in grayscale.\n\n## Further reading\n\n- [Noir lighting](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/noir-style/references/noir-lighting.md)\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "design",
+    "image"
+  ],
+  "useCases": [],
+  "scrapedAt": "2026-12-13T21:16:07.901Z"
+}

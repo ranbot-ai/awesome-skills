@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-lowpoly-style",
+  "name": "blender-lowpoly-style",
+  "slug": "blender-lowpoly-style",
+  "description": "Low-poly art direction for Blender inspired by PS1/PS2, Lethal Company, Mouthwashing, and Fear to Fathom. Use for readable silhouettes, minimal polygons, simple materials, and strong atmosphere.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-lowpoly-style",
+  "content": "\n# Low Poly Style Specialist\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lowpoly-style/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lowpoly-style). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nReadable silhouettes. Large shapes. Minimal polygons. Atmosphere over detail.\n\n## When to Use\n\n- Retro aesthetic games (PS1/PS2 era)\n- Lethal Company / Mouthwashing style projects\n- Mobile/low-spec targets\n- Horror with efficient geometry\n- Stylized simplicity\n\n## Core Rules\n\n1. **Readable silhouettes** — Shape reads at distance without detail\n2. **Minimal polygons** — Every face must earn its place\n3. **Large shapes** — Primary forms dominate; micro-detail forbidden\n4. **Simple materials** — Flat or lightly textured; 512px default\n5. **Limited texture sizes** — 256–512px most assets; 1024 hero only\n6. **Strong atmosphere** — Lighting and fog carry visual weight\n\n## Polygon Guidelines\n\n| Asset | Triangle Target |\n|-------|-----------------|\n| Character | 500–3,000 |\n| Prop | 50–500 |\n| Environment module | 100–800 |\n| Tree | 200–800 |\n| Vehicle | 2,000–8,000 |\n\nSee `../references/polycount-budgets.md` — apply 50–90% reduction.\n\n## Modeling Approach\n\n- No subdivision surface\n- No micro-bevels (0 bevel or single segment max)\n- Flat shading OR auto smooth at 60°+\n- Merge coplanar faces where possible\n- Texture carries detail, not geometry\n\n## PS1 Authenticity (Optional)\n\n| Effect | Technique |\n|--------|-----------|\n| Affine texture warp | Engine-side; note in export docs |\n| Vertex jitter | Slight snap to low grid |\n| Low resolution | 320×240 render target reference |\n| No filtering | Nearest neighbor textures |\n| Z-fighting aesthetic | Intentional minimal offset (use carefully) |\n\n## PS2 Era\n\n- Slightly higher poly budgets\n- Basic normal maps allowed\n- Single directional light + ambient\n- 512–1024 textures\n\n## Material Approach\n\n- Vertex colors for variation (preferred)\n- Single texture atlas per scene/kit\n- Minimal roughness variation\n- Emissive for screens/lights\n- No PBR micro-detail\n\n## Silhouette Test\n\nBefore approving any asset:\n1. Solid flat color material\n2. View at gameplay distance\n3. Silhouette must communicate identity\n4. If unreadable → simplify geometry, not add detail\n\n## Lethal Company Influence\n\n- Industrial sci-fi interiors\n- High contrast lighting\n- Chunky readable props\n- Fog-heavy environments\n- Multiplayer-readable shapes (clear at distance)\n\n## Mouthwashing Influence\n\n- Soft pastel palette option\n- Surreal but simple geometry\n- Strong color blocking\n- Uncanny but low-detail characters\n\n## MCP Integration\n\n1. Create low-poly blockouts via MCP\n2. Enforce face count limits via MCP queries\n3. Assign flat materials via MCP\n4. Validate triangle budgets continuously\n5. Skip subdiv/bevel modifiers entirely\n\n## Constraints\n\n### MUST DO\n- Enforce strict poly budgets\n- Prioritize silhouette over surface detail\n- Use vertex colors and atlases\n- Test at gameplay camera distance\n- Coordinate atmosphere with lighting skill\n\n### MUST NOT DO\n- Subdivision surfaces\n- High-resolution textures on background assets\n- Micro-bevels or weighted normal stacks\n- Sculpting detail (bake workflow unnecessary)\n- Exceed triangle budgets \"just a little\"\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| PS1 techniques | [`references/ps1-aesthetic.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lowpoly-style/references/ps1-aesthetic.md) | Retro authentic look |\n| Asset budgets | `../references/polycount-budgets.md` | Budget setting |\n\n## Examples\n\nModel a pine tree with three faceted crowns. Check its outline from four angles before spending more faces on the trunk.\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "cro"
+  ],
+  "useCases": [
+    "Retro aesthetic games (PS1/PS2 era)",
+    "Lethal Company / Mouthwashing style projects",
+    "Mobile/low-spec targets",
+    "Horror with efficient geometry",
+    "Stylized simplicity"
+  ],
+  "scrapedAt": "2026-12-13T21:16:03.275Z"
+}

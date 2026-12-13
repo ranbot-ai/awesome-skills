@@ -1,0 +1,27 @@
+{
+  "id": "antigravity-blender-geometry-nodes",
+  "name": "blender-geometry-nodes",
+  "slug": "blender-geometry-nodes",
+  "description": "Blender Geometry Nodes for procedural modeling, scatter systems, vegetation, buildings, pipes, cables, and reusable node groups. Use for procedural asset generation and instancing pipelines via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-geometry-nodes",
+  "content": "\n# Geometry Nodes\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/geometry-nodes/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/geometry-nodes). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nReusable procedural systems. Parametric assets. Performance-aware instancing.\n\n## When to Use\n\n- Scatter systems (rocks, vegetation, debris)\n- Parametric buildings, roads, pipes, cables\n- Procedural variation without unique modeling\n- Kit assembly with randomization\n- Non-destructive iteration on large scenes\n\n## Workflow\n\n```\nDefine Parameters → Build Node Tree → Create Node Group (GN_)\n    → Test Variations → Bake/Instance Decision → Export Integration\n```\n\n## Node Group Standards\n\n- Prefix: `GN_[System]_[Descriptor]`\n- Expose only necessary inputs (seed, density, scale range)\n- Document input ranges in group name or custom properties\n- Version node groups: `GN_Scatter_Rocks_v02`\n\n## Core Patterns\n\n### Scatter System\n```\nMesh Surface → Distribute Points on Faces → Instance on Points\n    → Randomize Rotation (Z) → Randomize Scale → Realize (optional)\n```\n\n### Building Generator\n```\nFloor Count (input) → Repeat Mesh → Stack Instances\n    → Window Cut Pattern → Material Variation → Output\n```\n\n### Cable/Pipe Routing\n```\nCurve Input → Curve to Mesh (profile) → Subdivide → Set Material\n    → Multiple curves from single path node\n```\n\n### Rock Formation\n```\nIco Sphere → Displace (noise) → Decimate → Instance Scatter\n```\n\n## Randomization\n\n| Parameter | Typical Range |\n|-----------|---------------|\n| Scale | 0.8–1.2 (uniform or per-axis) |\n| Rotation Z | 0–360° |\n| Density | 0.1–2.0 per m² |\n| Seed | Integer for reproducibility |\n\nAlways expose seed as group input for art direction iteration.\n\n## Performance Rules\n\n| Scenario | Approach |\n|----------|----------|\n| Game export | Realize instances → decimate → export mesh |\n| Background scatter | Keep instanced; limit count |\n| Hero procedural | Bake to static mesh for engine |\n| Viewport preview | Limit instance count attribute |\n\n## Reusable Systems Library\n\n| Group | Purpose |\n|-------|---------|\n| GN_Scatter_Objects | Generic surface scatter |\n| GN_Array_Modular | Linear modular repetition |\n| GN_Curve_Pipe | Pipe/cable along curve |\n| GN_Wall_Variant | Parametric wall sections |\n| GN_Vegetation_Cluster | Tree/bush clustering |\n\n## MCP Integration\n\n1. Create geometry nodes modifier via MCP\n2. Configure group inputs via MCP\n3. Query instance count and final polycount\n4. Realize geometry for export via MCP\n5. Organize GN objects in dedicated collection\n\n## Integration with Export\n\nBefore export:\n1. Apply geometry nodes modifier OR\n2. Realize instances and merge OR\n3. Export as instances if engine supports (Unreal HISM)\n\nDocument which approach per target engine.\n\n## Constraints\n\n### MUST DO\n- Create reusable node groups, not one-off trees\n- Expose seed and density as inputs\n- Test at min/max parameter extremes\n- Realize/bake before game export unless engine supports instances\n- Name groups with `GN_` prefix\n\n### MUST NOT DO\n- Million-instance scatter without LOD/culling plan\n- Nested realize operations (performance killer)\n- Hardcode values that should be inputs\n- Export procedural without polycount validation\n- Skip variation testing at boundary values\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Scatter recipes | [`references/scatter-systems.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/geometry-nodes/references/scatter-systems.md) | Environment scatter |\n| Building generators | [`references/building-generators.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/geometry-nodes/references/building-generators.md) | Architectural procedural |\n",
+  "tags": [
+    "node",
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "document"
+  ],
+  "useCases": [
+    "Scatter systems (rocks, vegetation, debris)",
+    "Parametric buildings, roads, pipes, cables",
+    "Procedural variation without unique modeling",
+    "Kit assembly with randomization",
+    "Non-destructive iteration on large scenes"
+  ],
+  "scrapedAt": "2026-12-13T21:15:55.776Z"
+}

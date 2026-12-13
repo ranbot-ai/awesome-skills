@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-vehicle-artist",
+  "name": "blender-vehicle-artist",
+  "slug": "blender-vehicle-artist",
+  "description": "Dedicated vehicle modeling for cars, trucks, aircraft, ships, boats, mechs, and transit assets with proportion, panel flow, and game LOD awareness in Blender via MCP.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-vehicle-artist",
+  "content": "\n# Vehicle Artist\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vehicle-artist/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vehicle-artist). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nProportion-driven vehicles. Clear body language. Manufacturing panel flow. Engine-ready LODs.\n\n## When to Use\n\n- Cars, trucks, bikes, aircraft, boats, ships\n- Mechs and large mechanical walkers\n- Transit / industrial vehicles\n- When vehicle work should not live under generic hard-surface\n\n## Design Principles\n\n1. **Proportion blockout first** — Wheelbase, cabin, mass distribution\n2. **Centerline symmetry** — Mirror early; break only for damage/wear\n3. **Panel flow** — Seams follow stamped/assembled construction\n4. **Functional readability** — Lights, intakes, doors, wheels read clearly\n5. **Separate systems** — Body, wheels, glass, interior, lights as objects\n\n## Workflow\n\n```\nOrtho refs → Chassis blockout → Body volumes → Wheel/suspension\n  → Panel breaks → Booleans/cutters → Bevels → Glass/lights\n  → Interior (LOD-aware) → UVs → Materials → LODs → Collision → Export\n```\n\n## Blockout Checklist\n\n- [ ] Overall length / width / height locked\n- [ ] Wheel size and stance correct\n- [ ] Cabin / canopy silhouette readable\n- [ ] Ground clearance intentional\n- [ ] Symmetry axis established\n\n## Object Split (Game)\n\n| Object | Why |\n|--------|-----|\n| `SM_Vehicle_Body` | Main shell |\n| `SM_Vehicle_Wheel_*` | Spin / steer |\n| `SM_Vehicle_Glass` | Transparency / sorting |\n| `SM_Vehicle_Light_*` | Emissive materials |\n| `SM_Vehicle_Interior` | Cull on distant LODs |\n\n## LOD Guidance\n\n| LOD | Focus |\n|-----|-------|\n| LOD0 | Full panels, interior if visible |\n| LOD1 | Simplified panels, remove micro |\n| LOD2 | Body + wheels + glass only |\n| LOD3 | Impostor / ultra-low hull |\n\nUse `lod-pipeline` for generation and validation.\n\n## Collision\n\n- Simple convex hulls per major volume\n- Wheel capsules/cylinders separate if physics-driven\n- See `collision-proxy`\n\n## Constraints\n\n### MUST DO\n- Lock proportions before panel detail\n- Keep wheels as separate objects when animated\n- Plan LODs and collision with body\n\n### MUST NOT DO\n- Detail interior before exterior silhouette\n- Boolean chaos without cutter collection\n- Single merged mesh for all systems on game vehicles\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Proportion Blockout | [`references/proportion-blockout.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vehicle-artist/references/proportion-blockout.md) | When needed |\n| Vehicle Object Split | [`references/vehicle-object-split.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vehicle-artist/references/vehicle-object-split.md) | When needed |\n| Vehicle Lod Targets | [`references/vehicle-lod-targets.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vehicle-artist/references/vehicle-lod-targets.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "design",
+    "cro"
+  ],
+  "useCases": [
+    "Cars, trucks, bikes, aircraft, boats, ships",
+    "Mechs and large mechanical walkers",
+    "Transit / industrial vehicles",
+    "When vehicle work should not live under generic hard-surface"
+  ],
+  "scrapedAt": "2026-12-13T21:16:20.412Z"
+}

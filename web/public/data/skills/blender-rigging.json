@@ -1,0 +1,28 @@
+{
+  "id": "antigravity-blender-rigging",
+  "name": "blender-rigging",
+  "slug": "blender-rigging",
+  "description": "Production rigging in Blender with armatures, IK/FK, constraints, weight painting, mechanical rigs, facial rigs, and drivers. Use before animation on deforming assets via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-rigging",
+  "content": "\n# Rigging\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/rigging/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/rigging). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nFunctional rigs supporting intended motion. Clean deformation. Engine-compatible bone hierarchies.\n\n## When to Use\n\n- Character/creature deformation rigs\n- Mechanical constraint rigs\n- Facial expression rigs\n- Prop rigs (doors, vehicles, weapons)\n- Before any animation work\n\n## Workflow\n\n```\nSkeleton Design → Bone Placement → Hierarchy → Constraints/IK\n    → Weight Painting → Deformation Test → Export Prep\n```\n\n## Armature Naming\n\nPrefix: `ARM_[AssetName]`\nBones: `[side]_[region]_[name]` — e.g., `L_arm_upper`, `spine_01`, `jaw`\n\n## Bone Hierarchy\n\n```\nARM_Character\n├── root\n├── spine_01 → spine_02 → spine_03\n│   ├── L_clavicle → L_arm_upper → L_arm_lower → L_hand\n│   └── R_clavicle → R_arm_upper → R_arm_lower → R_hand\n├── L_leg_upper → L_leg_lower → L_foot → L_toe\n└── R_leg_upper → R_leg_lower → R_foot → R_toe\n```\n\n## IK vs FK\n\n| Use IK | Use FK |\n|--------|--------|\n| Legs (ground contact) | Spine (flexible arc) |\n| Arms (hand placement) | Shoulder overlap |\n| Feet planting | Finger detail |\n| Mechanical reach | Whip/tail motion |\n\nStandard: IK legs, FK spine; switchable arms for game characters.\n\n## Constraints\n\n| Constraint | Use |\n|------------|-----|\n| IK | Limb positioning |\n| Copy Rotation | Mechanical sync |\n| Limit Rotation | Joint ranges |\n| Stretch To | Tentacles, pistons |\n| Child Of | Weapon attach/detach |\n| Shrinkwrap | Ground contact (use carefully) |\n\n## Weight Painting\n\n```\n1. Automatic weights as starting point only\n2. Clean weights: normalize per vertex (max 4 influences)\n3. Smooth problematic areas (shoulders, hips)\n4. Test extreme poses: T-pose, arms up, crouch, jaw open\n5. Gradient weights at joints — no hard 1.0/0.0 at bend center\n```\n\n## Mechanical Rigs\n\n- Empty objects as control handles\n- Constraints instead of weight painting\n- Hinge limits match real joint ranges\n- Parent hierarchy mirrors mechanical assembly\n\n## Facial Rigs\n\n| Approach | Use Case |\n|----------|----------|\n| Bone-based | Game characters |\n| Shape keys | Cinematics, dialog |\n| Hybrid | Hero game characters |\n\nMinimum game facial: jaw open, blink L/R, brow up/down.\n\n## Drivers\n\n- Gear rotation sync\n- Auto eyelid blink\n- Weapon reload mechanism\n- Procedural antenna/wire motion\n\n## MCP Integration\n\n1. Create armature via MCP\n2. Parent mesh with automatic weights via MCP\n3. Query bone count and hierarchy\n4. Validate weight groups via MCP if supported\n5. Export armature with mesh via export-pipeline\n\n## Deformation Test Poses\n\n- T-pose / A-pose (bind pose)\n- Arms fully raised\n- Deep crouch\n- Neck rotation extremes\n- Jaw wide open (characters)\n\n## Constraints\n\n### MUST DO\n- Rig after retopology complete\n- Name bones consistently\n- Limit bone influences to 4 per vertex (game engines)\n- Test deformation at extremes before animation\n- Document control scheme for animators\n\n### MUST NOT DO\n- Auto weights without cleanup (hero assets)\n- Scale bones in bind pose\n- Rig before topology validated\n- Skip IK pole targets on limbs\n- Mix multiple root bones without documentation\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Humanoid rig | [`references/humanoid-rig.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/rigging/references/humanoid-rig.md) | Characters |\n| Mechanical rig | [`references/mechanical-rig.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/rigging/references/mechanical-rig.md) | Props, vehicles |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "design",
+    "document",
+    "cro"
+  ],
+  "useCases": [
+    "Character/creature deformation rigs",
+    "Mechanical constraint rigs",
+    "Facial expression rigs",
+    "Prop rigs (doors, vehicles, weapons)",
+    "Before any animation work"
+  ],
+  "scrapedAt": "2026-12-13T21:16:14.124Z"
+}

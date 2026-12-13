@@ -1,0 +1,25 @@
+{
+  "id": "antigravity-blender-lod-pipeline",
+  "name": "blender-lod-pipeline",
+  "slug": "blender-lod-pipeline",
+  "description": "Dedicated LOD generation, naming, screen-size targets, and validation for game meshes in Blender via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-lod-pipeline",
+  "content": "\n# LOD Pipeline\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lod-pipeline/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lod-pipeline). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nIntentional LOD chains. Preserve silhouette. Validate reductions.\n\n## When to Use\n\n- Game assets needing LOD0–N\n- Batch LOD for modular kits\n- Before Unity/Unreal/Godot export\n\n## Workflow\n\n```\nApprove LOD0 → Generate LOD1..N → Fix silhouette breaks\n  → Naming → Screen-size table → Export verify\n```\n\n## Typical Budgets (guide)\n\n| LOD | Tris vs LOD0 | Keep |\n|-----|--------------|------|\n| LOD0 | 100% | Full detail |\n| LOD1 | 40–60% | Major forms |\n| LOD2 | 15–30% | Silhouette |\n| LOD3 | 5–10% | Blob / impostor candidate |\n\nTune per asset importance and camera.\n\n## Generation Methods\n\n1. **Decimate (planar/collapse)** — fast props\n2. **Manual retopo low** — hero characters/vehicles\n3. **Delete interiors / small parts** — vehicles, buildings\n4. **Bake normals from LOD0 → low** — when detail must move to texture\n\n## Naming\n\n```\nSM_Asset_LOD0\nSM_Asset_LOD1\nSM_Asset_LOD2\n```\n\nCollection: `COL_LODs_[Asset]`\n\n## Validation Checklist\n\n- [ ] Silhouette matches at intended distance\n- [ ] No major holes / inverted normals\n- [ ] UVs still valid (or rebaked)\n- [ ] Materials slots consistent across LODs\n- [ ] Vertex colors/UVs needed by shader preserved\n- [ ] LOD transitions planned (screen size %)\n\n## Screen Size Starters\n\n| LOD | Screen size (UE-like guide) |\n|-----|-----------------------------|\n| LOD0 | 1.0 – 0.5 |\n| LOD1 | 0.5 – 0.25 |\n| LOD2 | 0.25 – 0.1 |\n| LOD3 | 0.1 – 0.0 |\n\n## Constraints\n\n### MUST DO\n- Protect silhouette before poly reduction\n- Keep LOD0 as source of truth\n- Document budgets in production brief\n\n### MUST NOT DO\n- Blind decimate until unrecognizable\n- Different material slot counts across LODs without reason\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Lod Budgets | [`references/lod-budgets.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lod-pipeline/references/lod-budgets.md) | When needed |\n| Lod Validation | [`references/lod-validation.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lod-pipeline/references/lod-validation.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "document",
+    "cro"
+  ],
+  "useCases": [
+    "Game assets needing LOD0–N",
+    "Batch LOD for modular kits",
+    "Before Unity/Unreal/Godot export"
+  ],
+  "scrapedAt": "2026-12-13T21:16:02.351Z"
+}

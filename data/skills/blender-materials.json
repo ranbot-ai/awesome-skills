@@ -1,0 +1,27 @@
+{
+  "id": "antigravity-blender-materials",
+  "name": "blender-materials",
+  "slug": "blender-materials",
+  "description": "Blender PBR and stylized material creation for metal, wood, concrete, fabric, glass, dirt, rust, and procedural shaders. Use for look development, material reuse, and production shading in Blender via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-materials",
+  "content": "\n# Materials\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/materials/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/materials). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nProduction shading with material reuse. PBR-accurate or intentionally stylized. Minimal unique materials.\n\n## When to Use\n\n- Look development after UVs\n- Procedural material creation\n- Master material library setup\n- Material variation from shared masters\n- Engine export material preparation\n\n## Workflow\n\n```\nMaster Materials → Instance Variations → Object Assignment\n    → Vertex Color/Mask Setup → Validation → Export Prep\n```\n\n## Master Material Library\n\nCreate reusable masters in `MAT_` prefix:\n\n| Master | Base Setup |\n|--------|------------|\n| MAT_Metal_Base | Principled: Metallic 1, adjustable Roughness |\n| MAT_Plastic_Base | Principled: Metallic 0, Specular 0.5 |\n| MAT_Fabric_Base | Principled + Sheen |\n| MAT_Glass_Base | Principled: Transmission 1, IOR 1.45 |\n| MAT_Emissive_Base | Principled: Emission strength variable |\n| MAT_Organic_Base | Subsurface scattering enabled |\n\nInstance variations: duplicate master, adjust parameters only.\n\n## PBR Value Ranges\n\n| Material | Metallic | Roughness | Notes |\n|----------|----------|-----------|-------|\n| Polished metal | 1.0 | 0.1–0.3 | |\n| Brushed metal | 1.0 | 0.4–0.6 | Anisotropic if available |\n| Painted metal | 0.0 | 0.3–0.5 | Base color = paint |\n| Plastic | 0.0 | 0.3–0.6 | |\n| Rubber | 0.0 | 0.7–0.9 | |\n| Concrete | 0.0 | 0.8–0.95 | |\n| Wood (raw) | 0.0 | 0.5–0.7 | |\n| Glass | 0.0 | 0.0 | Transmission 1 |\n| Skin | 0.0 | 0.4–0.6 | Subsurface 0.1–0.3 |\n| Fabric | 0.0 | 0.7–0.9 | Sheen |\n\n## Procedural Material Patterns\n\n**Wear mask:** Noise → ColorRamp → Lerp between clean/worn\n**Edge wear:** Bevel node → Pointiness or Ambient Occlusion\n**Dirt accumulation:** AO inverted → multiply with dirt color\n**Rust:** Noise mask on metal → orange/brown color override\n\n## Material Count Budget\n\n| Asset Type | Max Materials |\n|------------|---------------|\n| Hero prop | 3–5 |\n| Standard prop | 1–2 |\n| Modular piece | 1 (atlas) |\n| Character | 3–8 (body, cloth, eyes, hair) |\n| Environment module | 1–2 |\n\n## Vertex Color Usage\n\n- RGB: variation masks (wear, moss, color variation)\n- R: wear amount, G: dirt, B: wetness\n- Document channel usage in material notes\n\n## Stylized Materials\n\nSee stylized-style skill. Key differences:\n- Flatten roughness range\n- Hand-painted base color priority\n- Rim light via Fresnel mix\n- NPR toon shaders if project requires\n\n## MCP Integration\n\n1. Create material slots via MCP\n2. Assign materials to objects via MCP\n3. Set principled BSDF parameters via MCP\n4. Query material count per scene\n5. Verify material names follow convention\n\n## Constraints\n\n### MUST DO\n- Reuse master materials; instance variations\n- Name materials `MAT_[Surface]_[Descriptor]`\n- Match PBR values to style skill direction\n- Limit material count per asset budget\n- Test materials in target lighting setup\n\n### MUST NOT DO\n- Unique material per object (unless hero)\n- PBR values outside physically plausible range (realistic style)\n- Skip vertex color masks for variation\n- Leave default material names\n- Finalize materials before UVs complete\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Surface recipes | [`references/surface-recipes.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/materials/references/surface-recipes.md) | Specific materials |\n| Procedural nodes | [`references/procedural-patterns.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/materials/references/procedural-patterns.md) | Wear, dirt, variation |\n",
+  "tags": [
+    "node",
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "document"
+  ],
+  "useCases": [
+    "Look development after UVs",
+    "Procedural material creation",
+    "Master material library setup",
+    "Material variation from shared masters",
+    "Engine export material preparation"
+  ],
+  "scrapedAt": "2026-12-13T21:16:04.723Z"
+}

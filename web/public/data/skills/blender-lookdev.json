@@ -1,0 +1,24 @@
+{
+  "id": "antigravity-blender-lookdev",
+  "name": "blender-lookdev",
+  "slug": "blender-lookdev",
+  "description": "Look development loop for Blender assets combining materials, lighting, camera, and screenshot comparison until shading reads correctly via MCP.",
+  "category": "Development & Code Tools",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-lookdev",
+  "content": "\n# Lookdev\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lookdev/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lookdev). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nMaterial + light + camera loop. Screenshot compare. Stop when it reads.\n\n## When to Use\n\n- Finalizing asset shading before export/portfolio\n- Turntable / grey shader checks\n- Matching material references\n- Bridging `materials` and `lighting` intentionally\n\n## Workflow\n\n```\nClay/grey pass → Base materials → Neutral light rig\n  → Beauty light → Screenshot → Gap list → Iterate (≤3–5)\n  → Optional grade → QA\n```\n\n## Standard Rigs\n\n| Rig | Use |\n|-----|-----|\n| Neutral 3-point | Evaluate materials fairly |\n| HDRI studio | Product / character |\n| In-situ scene lights | Final context |\n\nKeep a reusable `COL_Lookdev_Lights` + `CAM_Lookdev_*`.\n\n## Checklist\n\n- [ ] Values read in grayscale\n- [ ] Specular roughness believable\n- [ ] Edges catch light (bevels/normals)\n- [ ] Emissive under control\n- [ ] No pure black / pure white traps unless stylized\n- [ ] Matches reference palette if provided\n\n## Iteration Rule\n\nEach pass: change one major variable (material OR light OR camera), then screenshot.\n\n## Constraints\n\n### MUST DO\n- Grey pass before fancy textures when forms unsure\n- Capture screenshots each iteration\n- Hand off to `qa-review` before ship\n\n### MUST NOT DO\n- Fix modeling problems only with roughness maps\n- Infinite tweak loops without gap list\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Lookdev Rig | [`references/lookdev-rig.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lookdev/references/lookdev-rig.md) | When needed |\n| Lookdev Checklist | [`references/lookdev-checklist.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lookdev/references/lookdev-checklist.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow"
+  ],
+  "useCases": [
+    "Finalizing asset shading before export/portfolio",
+    "Turntable / grey shader checks",
+    "Matching material references",
+    "Bridging `materials` and `lighting` intentionally"
+  ],
+  "scrapedAt": "2026-12-13T21:16:02.804Z"
+}

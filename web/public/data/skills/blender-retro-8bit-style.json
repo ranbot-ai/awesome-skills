@@ -1,0 +1,18 @@
+{
+  "id": "antigravity-blender-retro-8bit-style",
+  "name": "blender-retro-8bit-style",
+  "slug": "blender-retro-8bit-style",
+  "description": "Retro 8-bit art direction for Blender-assisted pixel/low-res aesthetics inspired by NES-era constraints.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-retro-8bit-style",
+  "content": "\n# Retro 8-bit Style\n\n## When to Use\n\nRetro 8-bit art direction for Blender-assisted pixel/low-res aesthetics inspired by NES-era constraints.\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/retro-8bit-style/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/retro-8bit-style). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nSevere palette limits. Chunky read. Sprite logic.\n\n## Constraints\nVery low color count, high contrast characters, simple props, avoid gradients unless dithered.\n\n## Examples\n\nDraw a four-color chest and test its outline against two floor tiles without smoothing.\n\n## Further reading\n\n- [Eight bit constraints](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/retro-8bit-style/references/eight-bit-constraints.md)\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai"
+  ],
+  "useCases": [],
+  "scrapedAt": "2026-12-13T21:16:13.637Z"
+}

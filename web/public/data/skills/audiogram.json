@@ -1,0 +1,25 @@
+{
+  "id": "antigravity-audiogram",
+  "name": "audiogram",
+  "slug": "audiogram",
+  "description": "Use for audiogram requests such as “make an audiogram”, “turn a podcast into a video”.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/audiogram",
+  "content": "\n# Audiogram\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/iart-ai/youtube-video-skills/blob/56115b5b31972e8cd63d9682ec90d7e06d991b86/skills/audiogram/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/iart-ai/youtube-video-skills/tree/56115b5b31972e8cd63d9682ec90d7e06d991b86/skills/audiogram). Review tools in that checkout before use. Confirm installs, data transfers, charges and publication separately. Keep secrets local and preserve originals.\n\nTurn an audio clip — a podcast highlight, a voiceover, a quote — into a short, captioned video that stops the scroll in a muted feed. The moving element (a waveform or equalizer bars) signals \"there is sound here,\" the captions carry the message for the 80% who watch on mute, and cover art + title + a progress bar give it a finished, branded frame.\n\n## When to use\n\n- A podcast soundbite or quote clip for Reels / TikTok / Shorts / feed posts.\n- A voiceover or narration that needs a visual so it can post as video.\n- Music or any audio where a reactive waveform/bars is the hero.\n\n## The one rule that prevents 90% of bugs\n\n**Drive every bar height from the current frame, never from a real-time analyser loop.** Live `AnalyserNode` + `requestAnimationFrame` reads \"what is playing right now\" — but a video renderer paints frames out of order and faster/slower than real time, so the wave desyncs or freezes. Instead, decode the whole file to amplitude samples once, then compute the displayed value as a pure function of the frame. In Remotion this is `useAudioData()` + `visualizeAudio()`; in plain canvas it is `decodeAudioData()` into a sample array you index by frame.\n\n```tsx\nimport { useAudioData, visualizeAudio } from \"@remotion/media-utils\";\nimport { useCurrentFrame, useVideoConfig } from \"remotion\";\n\nconst audioData = useAudioData(staticFile(\"episode.mp3\"));\nif (!audioData) return null; // still loading\nconst { fps } = useVideoConfig();\nconst bars = visualizeAudio({\n  audioData,\n  frame: useCurrentFrame(),\n  fps,\n  numberOfSamples: 32, // MUST be a power of two\n}); // → Float array, length 32, each 0–1, low freq → high freq\n```\n\n## Two ways to render the wave\n\n| Look | Data | API | Best for |\n|---|---|---|---|\n| Equalizer **bars** | frequency spectrum, values 0–1 | `visualizeAudio()` | music, energy, \"feed the bars\" |\n| Smooth **oscilloscope wave** | time-domain amplitude, −1…1 | `visualizeAudioWaveform()` | voice, podcasts, a calm minimal look |\n\n`visualizeAudio` returns lows on the left, highs on the right. For a centered equalizer, take the first N bars and **mirror** them around the middle so the bass sits in the center. `numberOfSamples` must be a power of two (16/32/64); use 16–32 for a chunky branded look, 64+ for a detailed spectrum. See [`references/waveform-render.md`](https://github.com/iart-ai/youtube-video-skills/blob/56115b5b31972e8cd63d9682ec90d7e06d991b86/skills/audiogram/references/waveform-render.md) for full bars and oscilloscope components.\n\n## Long files: don't load the whole episode\n\n`useAudioData()` reads the entire file into memory — fine for a 30–90s clip, slow and memory-heavy for a full episode. For anything long, trim first or use `useWindowedAudioData()`, which fetches only the audio around the current frame via HTTP range requests.\n\n```tsx\nimport { useWindowedAudioData } from \"@remotion/media-utils\";\nconst { audioData } = useWindowedAudioData(\n  staticFile(\"full-episode.mp3\"),\n  fps,\n  /* windowInSeconds */ 10,\n);\n```\n\nBest practice: **trim to the soundbite** (≤90s) before rendering. A tight clip is a better social asset and a lighter render.\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nThe layout · Captions synced to speech · Social framing\n",
+  "tags": [
+    "react",
+    "node",
+    "api",
+    "ai",
+    "workflow",
+    "cro"
+  ],
+  "useCases": [
+    "A podcast soundbite or quote clip for Reels / TikTok / Shorts / feed posts.",
+    "A voiceover or narration that needs a visual so it can post as video.",
+    "Music or any audio where a reactive waveform/bars is the hero."
+  ],
+  "scrapedAt": "2026-12-13T21:13:20.969Z"
+}

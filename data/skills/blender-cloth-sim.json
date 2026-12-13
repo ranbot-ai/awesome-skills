@@ -1,0 +1,24 @@
+{
+  "id": "antigravity-blender-cloth-sim",
+  "name": "blender-cloth-sim",
+  "slug": "blender-cloth-sim",
+  "description": "Garment blockout, cloth simulation, pin groups, and bake to shape keys or caches for characters and props in Blender via MCP.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-cloth-sim",
+  "content": "\n# Cloth Sim\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/cloth-sim/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/cloth-sim). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nGarment blockout → sim → art-direct → bake. Stable pins. Engine-friendly caches/shape keys.\n\n## When to Use\n\n- Dresses, capes, coats, flags, banners\n- Character clothing that needs drape\n- Baking sim to shape keys or Alembic/USD caches\n- Pre-roll settling before animation export\n\n## Workflow\n\n```\nGarment mesh (quad-friendly) → Vertex groups (pin/collide)\n  → Cloth modifier settings → Collision objects\n  → Pre-roll settle → Sim pass → Art-direct fixes\n  → Bake shape keys / cache → Cleanup → Export\n```\n\n## Mesh Prep\n\n- Quads preferred; even density on deforming areas\n- Avoid long skinny triangles on folds\n- Apply scale before sim\n- Separate garment from body collider\n\n## Vertex Groups\n\n| Group | Purpose |\n|-------|---------|\n| `PIN_Cloth` | Anchors (waist, shoulders, collar) |\n| `COL_Ignore` | Optional non-colliding regions |\n| `STIFF_High` | Belts, seams that should resist stretch |\n\n## Settings Starters\n\n| Look | Quality | Speed | Bending |\n|------|---------|-------|---------|\n| Soft dress | 8–12 | 1.0 | Low |\n| Stiff coat | 5–8 | 1.0 | Higher |\n| Flag/cape | 8–10 | 1.0–1.5 | Low–mid |\n\nTune mass and air viscosity for scale. Always run a settle pre-roll.\n\n## Bake Targets\n\n| Target | Use |\n|--------|-----|\n| Shape keys | Game poses / few frames |\n| Alembic/USD | Cinematic caches |\n| Armature weights | If converting to deform-only |\n\n## Constraints\n\n### MUST DO\n- Apply scale; define pin groups before long sims\n- Collide against simplified body capsule/mesh\n- Art-direct after sim (sculpt/corrective keys)\n\n### MUST NOT DO\n- Sim hero cloth on ultra-dense sculpt meshes\n- Skip pre-roll (starts mid-air / exploding)\n- Export raw unstable caches\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Cloth Settings Presets | [`references/cloth-settings-presets.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/cloth-sim/references/cloth-settings-presets.md) | When needed |\n| Pin And Collide | [`references/pin-and-collide.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/cloth-sim/references/pin-and-collide.md) | When needed |\n| Bake Targets | [`references/bake-targets.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/cloth-sim/references/bake-targets.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow"
+  ],
+  "useCases": [
+    "Dresses, capes, coats, flags, banners",
+    "Character clothing that needs drape",
+    "Baking sim to shape keys or Alembic/USD caches",
+    "Pre-roll settling before animation export"
+  ],
+  "scrapedAt": "2026-12-13T21:15:41.793Z"
+}

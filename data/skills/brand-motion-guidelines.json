@@ -1,0 +1,22 @@
+{
+  "id": "antigravity-brand-motion-guidelines",
+  "name": "brand-motion-guidelines",
+  "slug": "brand-motion-guidelines",
+  "description": "Use for brand motion guidelines requests such as “write motion guidelines”, “create a brand motion system”.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/brand-motion-guidelines",
+  "content": "\n# Brand Motion Guidelines\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/iart-ai/freelance-motion-skills/blob/fbee875e94fd2c8cbc499b7d259a1d228220516a/skills/brand-motion-guidelines/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/iart-ai/freelance-motion-skills/tree/fbee875e94fd2c8cbc499b7d259a1d228220516a/skills/brand-motion-guidelines).\n\nAuthor a brand motion system — the document that defines how a brand or product moves, the way mature design systems (Slack, IBM Carbon, Klarna, Material) do it. Output is a fill-in-ready template covering principles, easing/timing tokens, a motion library, logo rules, feedback states, accessibility, and do/don't examples.\n\n## When to use\n\nUse when a brand or product needs a documented motion language, when animation feels inconsistent across a team, when defining named easing/duration tokens for designers and engineers, or when adding a reduced-motion/accessibility standard. The output is a structured doc, not code.\n\n## Decision tree — scope the system, then pick the token\n\nTwo judgments: *how big a system does this brand actually need*, and *which token a given motion should use*. Don't build a 7-part system for a landing page; don't ship a one-pager for a multi-team design system.\n\n```\nHow many surfaces/teams will use this?\n├─ One site / one campaign → lightweight: principles + tokens + a short\n│   library. Skip deep logo/state sections unless relevant.\n├─ A product (app/web) → full 7-part doc; tokens are mandatory.\n└─ A brand across product + marketing + broadcast → full doc PLUS a\n    Motion Personality preset (see motion-art-direction) so every medium matches.\n\nPicking the token for a given motion:\n  duration: larger element / longer travel → longer token\n            (instant<fast<base<slow<slower)\n  easing:   entrance → decelerate · exit → accelerate (and shorter)\n            within-view move → standard · brand moment → emphasized\n            continuous loop → linear · playful accent → spring (sparingly)\n```\n\nRule of thumb: if a motion can't name the token it uses, it's a one-off — and one-offs are what make a system feel inconsistent.\n\n## What a motion system contains\n\nA complete motion guidelines doc has seven parts. Author them in order:\n\n1. **Motion principles** — 3-5 named beliefs that govern every animation.\n2. **Timing & easing tokens** — named durations and curves, so motion is consistent and engineer-implementable.\n3. **Motion library** — entrance, exit, and transition patterns mapped to tokens.\n4. **Logo animation rules** — how the mark may and may not move.\n5. **Feedback & state motion** — loading, success, error, hover, focus.\n6. **Accessibility** — reduced-motion, photosensitivity, focus visibility.\n7. **Do / Don't** — concrete examples that make the rules unambiguous.\n\n## Tokens are the core\n\nEverything else references the tokens. Define durations and curves once, as named tokens; the library and components reuse them. This is what makes a motion system implementable rather than decorative.\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nMotion library (map patterns to tokens) · The template (fill in) · Logo animation rules (fill in)\n",
+  "tags": [
+    "ai",
+    "workflow",
+    "template",
+    "design",
+    "document",
+    "cro",
+    "marketing"
+  ],
+  "useCases": [],
+  "scrapedAt": "2026-12-13T21:17:05.540Z"
+}

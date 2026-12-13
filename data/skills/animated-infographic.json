@@ -1,0 +1,22 @@
+{
+  "id": "antigravity-animated-infographic",
+  "name": "animated-infographic",
+  "slug": "animated-infographic",
+  "description": "Use for animated infographic requests such as “make an animated infographic”, “create an infographic video”.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/animated-infographic",
+  "content": "\n# Animated Infographic\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/iart-ai/motion-skills/blob/eaa73411fc299ef205c89ada88f0d74f018378d1/skills/animated-infographic/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/iart-ai/motion-skills/tree/eaa73411fc299ef205c89ada88f0d74f018378d1/skills/animated-infographic). Review tools in that checkout before use. Confirm installs, data transfers, charges and publication separately. Keep secrets local and preserve originals.\n\nBuild a *designed* infographic — icons, a few key numbers, short text, and simple shapes arranged with real visual hierarchy — then animate it in sequence so each element earns its moment. The craft is composition first, choreography second: a static layout that reads on its own, revealed in a staggered cascade that guides the eye exactly where you want it.\n\n## When to use\n\n- Mixed-layout explainers: \"X in 3 steps\", \"how it works\", \"by the numbers\", a stat-card grid.\n- Sequenced reveal of icon + stat + label + connector as a single designed scene.\n- Pictogram/icon animation, count-up key numbers, flow connectors between steps.\n\nThis skill owns the **composed infographic**. For a chart that *is* the content (bar chart race, animated line/area, a graph driven by a CSV), use **chart-animation** — and compose its chart as one block inside an infographic here rather than rebuilding it.\n\n## The one rule: design the static frame first\n\nA great animated infographic is a great *static* infographic that happens to move. Lay out and balance the full composition — every icon, number, and label in its final position — before adding a single keyframe. Animation then only controls *when* each already-placed element appears; it never decides layout. This prevents the most common failure: elements that fly to positions that were never designed, so the final held frame looks accidental.\n\nScope tightly: one central insight, **3–5 supporting data points**, in 30–90s. More than five competing elements and the cascade reads as chaos.\n\n## Visual hierarchy → reveal order\n\nReveal order *is* the hierarchy. The eye follows appearance, so animate elements in importance order, not layout order. Map each element to a tier, then reveal tier by tier.\n\n| Tier | Element | Reveal | Motion |\n|---|---|---|---|\n| 1 | Section title / central insight | first, alone | fade + slight rise |\n| 2 | Icon (anchors each item) | per item, leads its group | pop / scale-overshoot |\n| 3 | Key number (counter) | right after its icon | count-up, ease-out |\n| 4 | Label / caption | settles under the number | fade, no motion drama |\n| 5 | Connector / flow line | links items as they complete | draw-on (path length) |\n\nUse size, weight, and color for static hierarchy; use **timing and motion** for the animated layer. One loud thing at a time — never count two numbers at once.\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nStagger: the cascade · Animating icons: the pop · Key numbers: counters that settle\n",
+  "tags": [
+    "ai",
+    "workflow",
+    "design"
+  ],
+  "useCases": [
+    "Mixed-layout explainers: \"X in 3 steps\", \"how it works\", \"by the numbers\", a stat-card grid.",
+    "Sequenced reveal of icon + stat + label + connector as a single designed scene.",
+    "Pictogram/icon animation, count-up key numbers, flow connectors between steps."
+  ],
+  "scrapedAt": "2026-12-13T21:12:06.981Z"
+}

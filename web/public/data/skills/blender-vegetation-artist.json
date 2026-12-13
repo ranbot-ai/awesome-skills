@@ -1,0 +1,23 @@
+{
+  "id": "antigravity-blender-vegetation-artist",
+  "name": "blender-vegetation-artist",
+  "slug": "blender-vegetation-artist",
+  "description": "Vegetation and foliage authoring for Blender including trees, plants, grass cards, canopy LODs, and game-friendly leaf atlases via MCP.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-vegetation-artist",
+  "content": "\n# Vegetation Artist\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vegetation-artist/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vegetation-artist). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nBelievable plants. Card efficiency. Wind-ready pivots. Canopy LODs.\n\n## When to Use\n\n- Trees, bushes, grass, ivy, flowers\n- Forest kits and hero trees\n- Grass card / leaf atlas workflows\n\n## Path Decision\n\n```\nHero tree close-up → Branch hierarchy + leaf cards\nBackground forest → Billboards / GN instances + heavy LOD\nGrass field → Cards + GN scatter\n```\n\n## Workflow\n\n```\nTrunk/branch blockout → Branch levels → Leaf/card placement\n  → Atlas materials → Wind vertex colors → LODs → Scatter\n```\n\n## Game Plant Structure\n\n| Part | Notes |\n|------|-------|\n| Trunk | Opaque; solid materials |\n| Branches | Merge small twigs early on LODs |\n| Leaves | Alpha cards; atlas |\n| Impostor | Billboard or baked card for far LOD |\n\n## Atlas Rules\n\n- Pack leaf variants in one atlas\n- Consistent pivot at card base\n- Alpha tested or dithered for engines\n\n## Wind Prep\n\n- Vertex colors: `VC_Wind` (trunk=0 → tips=1)\n- Pivot at ground plant base\n- Optional GN wind for cinematic only\n\n## Constraints\n\n### MUST DO\n- Plan LODs with canopy silhouette\n- Keep leaf alpha cheap\n- Ground pivot correct for scatter\n\n### MUST NOT DO\n- Unique leaf mesh per leaf on game trees\n- Skip impostor for dense forests\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Leaf Atlas | [`references/leaf-atlas.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vegetation-artist/references/leaf-atlas.md) | When needed |\n| Tree Lod | [`references/tree-lod.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vegetation-artist/references/tree-lod.md) | When needed |\n| Wind Vertex Colors | [`references/wind-vertex-colors.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/vegetation-artist/references/wind-vertex-colors.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow"
+  ],
+  "useCases": [
+    "Trees, bushes, grass, ivy, flowers",
+    "Forest kits and hero trees",
+    "Grass card / leaf atlas workflows"
+  ],
+  "scrapedAt": "2026-12-13T21:16:19.946Z"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "antigravity-blender-lighting",
+  "name": "blender-lighting",
+  "slug": "blender-lighting",
+  "description": "Cinematic and game lighting in Blender including three-point lighting, HDRI, horror lighting, volumetrics, rim lighting, and mood-driven illumination. Use for look development and scene atmosphere via MCP.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-lighting",
+  "content": "\n# Lighting Artist\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lighting/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lighting). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nMood-driven illumination. Guide player attention. Support art direction.\n\n## When to Use\n\n- Scene look development\n- Cinematic renders and portfolio shots\n- Horror atmosphere setup\n- Game lighting blockout (baked or dynamic)\n- HDRI environment setup\n\n## Workflow\n\n```\nArt Direction → Key Light → Fill/Rim → Accent → Environment\n    → Volumetrics → Color Grade Prep → Validation Renders\n```\n\n## Three-Point Lighting\n\n| Light | Purpose | Typical Setup |\n|-------|---------|---------------|\n| Key | Primary illumination | 45° above, 30° side |\n| Fill | Shadow softening | Opposite key, 1/2–1/4 intensity |\n| Rim | Subject separation | Behind subject, bright edge |\n\nNaming: `LGT_Key_Main`, `LGT_Fill_Soft`, `LGT_Rim_Back`\n\n## Light Types\n\n| Type | Use Case |\n|------|----------|\n| Sun | Outdoor directional |\n| Area | Soft studio, windows |\n| Spot | Flashlights, stage, horror |\n| Point | Bulbs, emissive fill |\n\n## Color Temperature\n\n| Mood | Kelvin | RGB Approx |\n|------|--------|------------|\n| Candle/warm | 1800K | Orange |\n| Tungsten | 3200K | Warm white |\n| Daylight | 5500K | Neutral white |\n| Overcast | 6500K | Cool white |\n| Moonlight | 8000K+ | Blue |\n\nHorror: mix warm interior tungsten with cold exterior moonlight.\n\n## HDRI Workflow\n\n```\n1. Select HDRI matching mood (overcast for horror, clear for hero)\n2. Rotate to place brightest area as key\n3. Adjust strength (0.5–2.0 typical)\n4. Supplement with area lights for subject separation\n5. Hide HDRI in background if using solid color/fog\n```\n\n## Horror Lighting\n\nSee horror-style skill. Key techniques:\n- High contrast; deep shadows\n- Single source motivation (one visible lamp)\n- Flicker via noise modifier on strength\n- Volumetric fog for light shafts\n- Avoid flat even illumination\n\n## Volumetrics\n\n```\nWorld shader → Volume Scatter\nLight → Volume contribution enabled\nDensity: 0.01–0.1 (subtle to heavy fog)\nAnisotropy: 0.3–0.8 for visible light shafts\n```\n\n## Game vs Cinematic\n\n| Aspect | Game | Cinematic |\n|--------|------|-----------|\n| Light count | Minimal (performance) | Unlimited |\n| Baked | Lightmaps common | Path trace |\n| Dynamic | Real-time shadows | Ray traced |\n| Mood | Gameplay readability | Artistic freedom |\n\n## MCP Integration\n\n1. Create lights with naming convention via MCP\n2. Set color, intensity, angle via MCP\n3. Configure world HDRI via MCP\n4. Query light count and types\n5. Organize in `COL_Lights` collection\n\n## Constraints\n\n### MUST DO\n- Motivate every light source (visible fixture or logical source)\n- Name lights `LGT_[Role]_[Descriptor]`\n- Test readability of gameplay-critical areas\n- Match lighting to style skill (horror, realistic, etc.)\n- Separate lighting collections from geometry\n\n### MUST NOT DO\n- Flat ambient without direction\n- Over-light horror scenes\n- Ignore color temperature consistency\n- Place lights without purpose\n- Skip volumetric consideration for mood scenes\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Horror setups | [`references/horror-lighting-setups.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lighting/references/horror-lighting-setups.md) | Horror scenes |\n| Cinematic rigs | [`references/cinematic-light-rigs.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/lighting/references/cinematic-light-rigs.md) | Portfolio renders |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow"
+  ],
+  "useCases": [
+    "Scene look development",
+    "Cinematic renders and portfolio shots",
+    "Horror atmosphere setup",
+    "Game lighting blockout (baked or dynamic)",
+    "HDRI environment setup"
+  ],
+  "scrapedAt": "2026-12-13T21:16:01.286Z"
+}

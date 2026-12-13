@@ -1,0 +1,23 @@
+{
+  "id": "antigravity-blender-voxel-style",
+  "name": "blender-voxel-style",
+  "slug": "blender-voxel-style",
+  "description": "Voxel and Minecraft-adjacent art direction for Blender with block grid modeling, limited palettes, and chunk-friendly assets.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-voxel-style",
+  "content": "\n# Voxel Style\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/voxel-style/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/voxel-style). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nBlock grid language. Limited palette. Chunk-friendly forms.\n\n## When to Use\n\n- Minecraft-adjacent / voxel game assets\n- Blockout aesthetic as final style\n- Grid-snapped props and characters\n\n## Core Tenets\n\n1. **Grid snap** — Occupancy on explicit voxel size (e.g. 0.1 / 1.0m)\n2. **No diagonal organic bevels** — Cubes and stepped forms\n3. **Palette atlas** — Few colors; readable blocks\n4. **Silhouette via steps** — Not smooth curves\n5. **Chunk modularity** — Pieces fit tile sizes\n\n## Workflow\n\n```\nChoose voxel size → Block occupancy → Merge cubes\n  → Palette materials → Optional GN instance → Export\n```\n\n## Modeling Tips\n\n- Start from cubes; boolean union / merge by distance\n- Characters: stepped limbs, clear head block\n- Avoid subdivision surface (breaks voxel language)\n- Remesh to blocks only if converting from smooth\n\n## Materials\n\n- Flat colors or nearest-neighbor textures\n- Atlas preferred\n- Emission for glow blocks sparingly\n\n## Vs lowpoly-style\n\n- `lowpoly-style` allows irregular low tris / PS1 vibes\n- `voxel-style` enforces grid occupancy aesthetic\n\n## Constraints\n\n### MUST DO\n- Declare voxel size in brief\n- Snap consistently\n- Keep palette small\n\n### MUST NOT DO\n- Smooth shading that hides block edges (unless intentional glass)\n- Organic sculpt detail\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Voxel Grid | [`references/voxel-grid.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/voxel-style/references/voxel-grid.md) | When needed |\n| Voxel Characters | [`references/voxel-characters.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/voxel-style/references/voxel-characters.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow"
+  ],
+  "useCases": [
+    "Minecraft-adjacent / voxel game assets",
+    "Blockout aesthetic as final style",
+    "Grid-snapped props and characters"
+  ],
+  "scrapedAt": "2026-12-13T21:16:21.781Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "antigravity-blender-isometric-style",
+  "name": "blender-isometric-style",
+  "slug": "blender-isometric-style",
+  "description": "Isometric and strategy-game art direction for Blender including diorama framing, true-iso camera setup, readable silhouettes, and tile asset rules.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-isometric-style",
+  "content": "\n# Isometric Style\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/isometric-style/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/isometric-style). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nReadable dioramas. True iso framing. Tile-aware assets.\n\n## When to Use\n\n- Strategy / sim / city-builder assets\n- Isometric diorama renders\n- Orthographic hero presentations\n\n## Camera Setup\n\n```\nCamera type: Orthographic\nRotation: typically 54.736° / 30° patterns (true iso) OR project-specific dimetric\nScale: frame subject with padding for UI\nCAM_Iso_[Shot]\n```\n\nMatch project’s exact iso angles — do not invent per asset.\n\n## Asset Rules\n\n1. **Readable from iso angle first** — Not perspective hero camera\n2. **Tile footprint** — Document cell size (e.g. 1×1, 2×2)\n3. **Height clarity** — Vertical read without confusion\n4. **Edge contrast** — Separate from ground plane\n5. **LOD for dense maps** — Far tiles cheaper\n\n## Modeling\n\n- Avoid detail only visible from ground FPS view\n- Strong top/side planes\n- Anchor pivot to tile corner or center per kit standard\n\n## Presentation\n\n- Soft key + cool fill common for dioramas\n- Slight AO / ground shadow for lift\n- Optional `compositing` grade for portfolio\n\n## Constraints\n\n### MUST DO\n- Lock camera angle for the set\n- Document tile size and pivot rule\n- Check readability at game ortho scale\n\n### MUST NOT DO\n- Detail undersides invisible in iso\n- Mix perspective cameras into iso kits without reason\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Iso Camera | [`references/iso-camera.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/isometric-style/references/iso-camera.md) | When needed |\n| Tile Footprints | [`references/tile-footprints.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/isometric-style/references/tile-footprints.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "document",
+    "presentation"
+  ],
+  "useCases": [
+    "Strategy / sim / city-builder assets",
+    "Isometric diorama renders",
+    "Orthographic hero presentations"
+  ],
+  "scrapedAt": "2026-12-13T21:16:00.767Z"
+}

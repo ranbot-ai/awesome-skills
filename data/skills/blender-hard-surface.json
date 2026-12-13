@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-hard-surface",
+  "name": "blender-hard-surface",
+  "slug": "blender-hard-surface",
+  "description": "AAA hard surface modeling for sci-fi, industrial, military, vehicles, weapons, robotics, and mechanical props. Use for boolean/bevel workflows, panel lines, greebles, chamfers, and manufacturing-accurate surfaces in Blender via MCP.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-hard-surface",
+  "content": "\n# Hard Surface Artist\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/hard-surface/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/hard-surface). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nProduction hard surface modeling with manufacturing logic. Readable surfaces. Clean modifier stacks. MCP-first.\n\n## When to Use\n\n- Sci-fi consoles, spaceships, industrial equipment\n- Weapons, vehicles, robotics, military props\n- Mechanical assemblies with panels, vents, bolts\n- Any asset requiring crisp edges, booleans, chamfers\n\n## Design Principles\n\n1. **Primary forms first** — Silhouette reads at distance\n2. **Manufacturing logic** — Panel breaks follow construction seams\n3. **Surface hierarchy** — Primary > Secondary > Tertiary > Micro (greebles)\n4. **Functional readability** — Every form suggests purpose\n5. **Edge consistency** — Uniform bevel widths per detail tier\n\n## Workflow\n\n```\nReference → Scale Blockout → Primary Volumes → Panel Breaks\n    → Boolean Cuts → Bevel Pass → Weighted Normals\n    → Greebles (instanced) → UV Planning → Materials\n```\n\n## Boolean Workflow\n\n```\n1. Block primary forms (no booleans yet)\n2. Create cutter objects on separate collection COL_Booleans\n3. Apply scale on all operands\n4. Boolean Difference/Union — keep LIVE\n5. Fix intersection artifacts with manual cleanup if needed\n6. Bevel AFTER boolean in modifier stack\n7. Apply booleans only at export prep\n```\n\n**Boolean rules:**\n- Cutter objects named `SM_Cutter_[Feature]`\n- Prefer exact solver for mechanical work\n- Avoid booleans on curved surfaces without adequate topology\n- Duplicate mesh before first boolean as backup\n\n## Bevel Workflow\n\n| Detail Tier | Bevel Width | Segments |\n|-------------|-------------|----------|\n| Primary edges | 0.005–0.02m | 2–3 |\n| Panel lines | 0.001–0.003m | 1–2 |\n| Micro detail | 0.0005–0.001m | 1 |\n\n- Use bevel weight or edge marks for selective beveling\n- Weighted Normal modifier after bevel (keep sharp: 30°)\n- Never bevel entire mesh uniformly on complex assets\n\n## Panel Lines\n\nTechniques (prefer non-destructive):\n1. Inset faces + slight extrude inward\n2. Knife cuts on flat panels\n3. Boolean with thin cutter boxes\n4. Normal map detail for distant panels\n\nPlace panel lines at:\n- Structural boundaries\n- Access hatches, maintenance points\n- Material transitions\n- Manufacturing seam locations\n\n## Greebles\n\n- Instance small detail meshes; never model unique unless hero\n- Collection: `COL_Greebles`\n- Keep greebles on separate mesh for easy toggle\n- Budget: greebles should not dominate polycount\n- Use array + random transform for scatter greebles\n\n## Hard Edge Management\n\n```\nSharp edges → Mark Sharp or Bevel Weight = 1.0\nSoft transitions → Bevel Weight = 0.0–0.5\nAuto Smooth angle: 30°–45° for hard surface\nWeighted Normal modifier: Keep Sharp enabled\n```\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nManufacturing Reference · Vehicle / Spaceship Specifics · Weapon Specifics\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "design",
+    "cro"
+  ],
+  "useCases": [
+    "Sci-fi consoles, spaceships, industrial equipment",
+    "Weapons, vehicles, robotics, military props",
+    "Mechanical assemblies with panels, vents, bolts",
+    "Any asset requiring crisp edges, booleans, chamfers"
+  ],
+  "scrapedAt": "2026-12-13T21:15:57.684Z"
+}

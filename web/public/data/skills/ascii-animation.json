@@ -1,0 +1,25 @@
+{
+  "id": "antigravity-ascii-animation",
+  "name": "ascii-animation",
+  "slug": "ascii-animation",
+  "description": "Use for ascii animation requests such as “make an ASCII animation”, “build a terminal/CLI intro or loader”.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ascii-animation",
+  "content": "\n# ASCII Animation\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/iart-ai/web-animation-skills/blob/4aeef54b92e68befcc13c78474921daffb879e81/skills/ascii-animation/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/iart-ai/web-animation-skills/tree/4aeef54b92e68befcc13c78474921daffb879e81/skills/ascii-animation). Review tools in that checkout before use. Confirm installs, data transfers, charges and publication separately. Keep secrets local and preserve originals.\n\nRender motion entirely with text characters. ASCII output is extremely lightweight, distinctive, and works in browsers (`<pre>`/canvas), terminals (ANSI), and over any 3D scene (Three.js `AsciiEffect`).\n\n## When to use\n\n- Build terminal/CLI intros, loaders, banners, or a retro/hacker aesthetic.\n- Convert an image, video frame, or 3D scene into animated ASCII.\n- Add an ASCII post-effect over an existing canvas/WebGL render.\n- Create generative text fields (plasma, sine waves, noise, tunnels).\n\n## Core concept: the brightness ramp\n\nMap luminance (0..1) to a character whose ink density matches. Order characters dark-to-light. Pick the index with `Math.round(lum * (ramp.length - 1))`.\n\nCommon ramps (dark to light):\n- Short (10): ` .:-=+*#%@`\n- Medium (16): ` .'\\`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$`  truncated — see table below.\n- Standard 70-level (Paul Bourke), best for photos:\n  `` $@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'.  `` (reverse for dark-on-light).\n\nCompute relative luminance from sRGB (perceptual):\n```js\nconst lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; // 0..1\n```\n\nInvert when drawing dark text on a light background: `lum = 1 - lum`.\n\n## Character cell aspect correction (the #1 gotcha)\n\nMonospace character cells are taller than wide — roughly **0.5 width:height**. Sampling a square pixel grid produces a vertically stretched image. Correct by sampling **fewer rows than columns**: for a target of `cols` characters wide, use `rows = Math.round(cols * (imgH / imgW) * fontAspect)` where `fontAspect ≈ 0.5`. Equivalently, when drawing to an offscreen canvas, set its height to `cols * aspect * 0.5`.\n\n## Web rendering: `<pre>` vs canvas\n\n- **`<pre>` + textContent**: simplest. One string with `\\n` per row. Fine up to ~120×60 chars at 30fps. Set `white-space: pre; font-family: monospace; line-height: 1;`.\n- **Canvas `fillText`**: needed for per-character color, larger grids, or 60fps. Draw each char at `x * cellW, y * cellH`. Faster than thousands of DOM nodes.\n\nGenerative `<pre>` field (plasma):\n```js\nconst pre = document.querySelector('pre');\nconst COLS = 100, ROWS = 50, ramp = ' .:-=+*#%@';\nfunction frame(t) {\n  let out = '';\n  for (let y = 0; y < ROWS; y++) {\n    for (let x = 0; x < COLS; x++) {\n      const v = Math.sin(x * 0.2 + t * 0.001)\n              + Math.sin(y * 0.3 + t * 0.0013)\n              + Math.sin((x + y) * 0.15 + t * 0.0007);\n      const lum = (v + 3) / 6;                    // normalize -3..3 to 0..1\n      out += ramp[Math.round(lum * (ramp.length - 1))];\n    }\n    out += '\\n';\n  }\n  pre.textContent = out;\n  requestAnimationFrame(frame);\n}\nrequestAnimationFrame(frame);\n```\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nImage / video to ASCII · 3D-to-ASCII with Three.js · Terminal / CLI animation\n",
+  "tags": [
+    "node",
+    "ai",
+    "workflow",
+    "document",
+    "image"
+  ],
+  "useCases": [
+    "Build terminal/CLI intros, loaders, banners, or a retro/hacker aesthetic.",
+    "Convert an image, video frame, or 3D scene into animated ASCII.",
+    "Add an ASCII post-effect over an existing canvas/WebGL render.",
+    "Create generative text fields (plasma, sine waves, noise, tunnels)."
+  ],
+  "scrapedAt": "2026-12-13T21:13:04.283Z"
+}

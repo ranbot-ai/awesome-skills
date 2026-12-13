@@ -1,0 +1,28 @@
+{
+  "id": "antigravity-blender-texture-workflow",
+  "name": "blender-texture-workflow",
+  "slug": "blender-texture-workflow",
+  "description": "Production texture workflow for atlases, baking AO/curvature/normal/roughness maps, decals, and texture memory optimization. Use for game-ready texture pipelines in Blender via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-texture-workflow",
+  "content": "\n# Texture Workflow\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/texture-workflow/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/texture-workflow). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nBake high-poly detail to efficient texture sets. Optimize memory. Engine-ready outputs.\n\n## When to Use\n\n- Baking sculpt detail to normal maps\n- Creating texture atlases for modular kits\n- PBR texture set generation\n- Decal placement and blending\n- Texture memory optimization\n\n## Workflow\n\n```\nHigh/Low Poly Setup → Cage Setup → Bake Maps → Composite\n    → Atlas Pack → Engine Format Export → Validation\n```\n\n## Standard PBR Texture Set\n\n| Map | Format | Notes |\n|-----|--------|-------|\n| Base Color | sRGB PNG | No embedded AO |\n| Normal | Linear PNG | OpenGL convention unless engine specifies |\n| Roughness | Linear PNG | Single channel |\n| Metallic | Linear PNG | Single channel |\n| AO | Linear PNG | Multiply in shader, not base color |\n| Height | Linear PNG | Optional parallax |\n| Emission | sRGB PNG | Mask-based |\n| ORM Packed | Linear PNG | R=AO, G=Roughness, B=Metallic (Unreal) |\n\nNaming: `T_[Asset]_[Map]` per `../references/naming-conventions.md`\n\n## Bake Setup\n\n```\n1. Low-poly mesh with UVs (active)\n2. High-poly mesh (sculpt or detail) — selected\n3. Cage extrusion: 0.01–0.05m (adjust per asset scale)\n4. Ray distance: match cage\n5. Bake margin: 16px minimum\n6. Anti-aliasing: enabled\n```\n\n## Maps to Bake\n\n| Map | Source | Priority |\n|-----|--------|----------|\n| Normal | High→Low | Required |\n| AO | High or low (cavity) | Required |\n| Curvature | High sculpt | Wear masks |\n| Position | High | Optional (blending) |\n| Thickness | Subsurface meshes | Characters |\n\n## Texture Atlas Strategy\n\nModular kits share one atlas:\n```\n1. All modules UV'd to shared 0–1 or UDIM space\n2. Bake each module to atlas regions\n3. Trim sheet areas for repeating detail\n4. Single material references atlas\n5. Document region map for artists\n```\n\n## Decals\n\n- Decal mesh projected on surface\n- Separate UV channel or atlas region\n- Blend via alpha mask\n- Limit decal overdraw in engine\n\n## Memory Optimization\n\n| Technique | Savings |\n|-----------|---------|\n| ORM packing | 3 textures → 1 |\n| Shared atlas | N materials → 1 texture |\n| Lower res on hidden surfaces | 50%+ memory |\n| BC compression in engine | 4:1 or 6:1 |\n| Trim sheets | Reuse detail across assets |\n\n## Resolution Guidelines\n\nSee `../references/polycount-budgets.md` texture section.\n\n## MCP Integration\n\n1. Setup bake objects via MCP\n2. Configure bake settings via MCP if supported\n3. Export baked images via MCP\n4. Assign baked textures to materials via MCP\n5. Query texture count and resolution\n\n## Validation Checklist\n\n- [ ] Normal map correct orientation (test in engine)\n- [ ] No UV seams visible in bake\n- [ ] AO not baked into base color\n- [ ] Consistent texel density in final textures\n- [ ] Texture resolution within budget\n- [ ] Files named per convention\n- [ ] sRGB vs Linear correctly assigned\n\n## Constraints\n\n### MUST DO\n- Bake high-poly detail before discarding sculpt\n- Use cage for clean normal bakes\n- Pack ORM for engine efficiency\n- Test normal map orientation in target engine\n- Document atlas regions for modular kits\n\n### MUST NOT DO\n- Bake without cage on complex shapes\n- Embed AO in base color (PBR standard)\n- Exceed texture budget without LOD justification\n- Use inconsistent normal map conventions\n- Skip margin in bake settings\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Bake troubleshooting | [`references/bake-troubleshooting.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/texture-workflow/references/bake-troubleshooting.md) | Bake artifacts |\n| ORM packing | [`references/orm-packing.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/texture-workflow/references/orm-packing.md) | Unreal/Unity export |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "document",
+    "image",
+    "cro"
+  ],
+  "useCases": [
+    "Baking sculpt detail to normal maps",
+    "Creating texture atlases for modular kits",
+    "PBR texture set generation",
+    "Decal placement and blending",
+    "Texture memory optimization"
+  ],
+  "scrapedAt": "2026-12-13T21:16:17.408Z"
+}

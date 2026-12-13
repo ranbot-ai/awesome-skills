@@ -1,0 +1,23 @@
+{
+  "id": "antigravity-card-game",
+  "name": "card-game",
+  "slug": "card-game",
+  "description": "Designs card games and deckbuilders in any engine: cards as data with one effect interpreter, deck zones, a trigger stack and seeded shuffles.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/card-game",
+  "content": "\n# Card game\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7fc7e454a53186992ba30d209f04ac/skills/genres/card-game/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/38c4a0267b7fc7e454a53186992ba30d209f04ac/skills/genres/card-game). Review tools in that checkout before use. Confirm installs, data transfers, charges and publication separately. Keep secrets local and preserve originals. Match the project’s engine version. Test the smallest playable case before integrating.\n\nOwns the rules engine of a card game: zones, draw, costs, effect resolution, rewards and\nbalance math, including the run structure of a roguelike deckbuilder. Engine skills supply the\ndata assets and UI.\n\n## When to use\n\n- The core objects are cards moving between zones: deckbuilder, roguelike deckbuilder,\n  TCG/CCG, solitaire, poker-hand scorer, card battler.\n- Designing costs, draw, rewards, triggers, enemy intents or a scoring formula, or fixing\n  cards that duplicate, vanish or resolve in the wrong order.\n\n**When not to use:** grid dungeon runs (`roguelike`); board games with matching or pushing\nrules (`puzzle`); an RPG with a small card minigame (start in `rpg`).\n\n## Workflow\n\n1. **Name the reference game and fix the frame.** Write the numbers down before any card:\n   deck size, hand size, draw per turn, resource per turn, what happens to the hand at end of\n   turn, copy limits. Reference frames are in the table below.\n2. **Model zones and cards as data.** Every card instance has a unique id and lives in exactly\n   one zone. Card text maps to a list of ops for one interpreter (Pattern 1).\n3. **Pick the resolution model:** a stack (last in resolves first, for response-heavy TCGs) or\n   a queue (first in first, simpler for PvE deckbuilders). Write the order for simultaneous\n   triggers (active player first, then by timestamp).\n4. **Write a power budget** for one resource and price every card against it (below).\n5. **Build the reward loop** (deckbuilders): after each fight offer 3 cards, pick 1 or skip,\n   with rarity weighted by act; give removal at shops or events.\n6. **Check it.** Write and run these as tests and report the results:\n   - 10,000 random legal turns with a bot: after every action each card id appears in exactly\n     one zone and the total count never changes;\n   - shuffle uniformity: shuffle a 4-card deck 24,000 times; each of the 24 orders should\n     land near 1,000 (a chi-square statistic above about 41.6 at 23 degrees of freedom means\n     bias, p < 0.01);\n   - same seed and same inputs replay to the same final state hash;\n   - a trigger loop (A draws when B is drawn, B when A) stops at the depth cap with a log line;\n   - a greedy bot plays the starter deck for 1,000 turns; print damage and block per turn and\n     size the first enemies from it (about 3-4 turns of starter damage is a common start).\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nReference frames · Power budget and deck math · Pattern 1: zones, draw and play\n",
+  "tags": [
+    "ai",
+    "agent",
+    "workflow",
+    "design",
+    "aws"
+  ],
+  "useCases": [
+    "The core objects are cards moving between zones: deckbuilder, roguelike deckbuilder,",
+    "Designing costs, draw, rewards, triggers, enemy intents or a scoring formula, or fixing"
+  ],
+  "scrapedAt": "2026-12-13T21:17:46.974Z"
+}

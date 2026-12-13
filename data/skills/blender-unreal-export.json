@@ -1,0 +1,25 @@
+{
+  "id": "antigravity-blender-unreal-export",
+  "name": "blender-unreal-export",
+  "slug": "blender-unreal-export",
+  "description": "Unreal Engine-specific Blender export for FBX scale, LODs, UCX collision, sockets, materials, and skeletal mesh workflows via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-unreal-export",
+  "content": "\n# Unreal Export\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/unreal-export/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/unreal-export). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nUE-ready FBX. Correct centimeter scale awareness. UCX collision. LOD and socket naming.\n\n## When to Use\n\n- Static mesh or skeletal mesh to Unreal\n- UCX/UCLX collision export\n- LOD chain import\n- Socket / pivot setup for gameplay\n\n## Pre-Flight\n\n1. `asset-optimization` PASS\n2. `lod-pipeline` for LOD0–N\n3. `collision-proxy` for UCX meshes\n4. Apply scale; pivots at intended UE origin\n\n## Scale Note\n\nUnreal is centimeter-based. Common approaches:\n- Model in meters in Blender, export FBX with unit conversion / 0.01 awareness per project pipeline\n- Or work to project-documented scale and verify with a 100cm reference\n\n**Always measure a known edge after import.**\n\n## FBX Defaults (Static)\n\n```\nSelected Objects\nApply Scalings: FBX All\nForward: -Z Forward\nUp: Y Up\nMesh: ON\nSmoothing: Face\n```\n\n## Naming for UE\n\n| Type | Pattern |\n|------|---------|\n| Static mesh | `SM_Name` |\n| Skeletal | `SK_Name` |\n| Skeleton | `SKEL_Name` |\n| LOD | `SM_Name_LOD0` … |\n| Collision | `UCX_SM_Name_01` |\n| Socket empty | `SOCKET_Name` |\n\n## Collision\n\n- Prefer convex UCX pieces over complex mesh colliders\n- Multiple UCX meshes supported\n- See `collision-proxy`\n\n## Skeletal\n\n- UE mannequin-oriented proportions when required\n- Root bone; no leftover Blender deform leftovers\n- Export morph targets if needed (shape keys)\n\n## Verify in Unreal\n\n- [ ] Scale (door ~200cm, character ~180cm)\n- [ ] Collision wireframe\n- [ ] LODs auto-detected\n- [ ] Materials / texture sampling\n- [ ] Sockets transform\n\n## Constraints\n\n### MUST DO\n- Confirm scale with known-dimension test\n- Prefix collision with `UCX_`\n- Validate LODs and materials after import\n\n### MUST NOT DO\n- Export without collision plan for physics actors\n- Mix unit systems undocumented\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Unreal Checklist | [`references/unreal-checklist.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/unreal-export/references/unreal-checklist.md) | When needed |\n| Ucx Naming | [`references/ucx-naming.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/unreal-export/references/ucx-naming.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "document"
+  ],
+  "useCases": [
+    "Static mesh or skeletal mesh to Unreal",
+    "UCX/UCLX collision export",
+    "LOD chain import",
+    "Socket / pivot setup for gameplay"
+  ],
+  "scrapedAt": "2026-12-13T21:16:18.497Z"
+}

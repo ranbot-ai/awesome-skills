@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-qa-review",
+  "name": "blender-qa-review",
+  "slug": "blender-qa-review",
+  "description": "Production QA gate for Blender assets using viewport screenshots, validation checklists, naming audits, and ship/no-ship verdicts via MCP.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-qa-review",
+  "content": "\n# QA Review\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/qa-review/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/qa-review). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nScreenshot-backed review. Checklist gate. Explicit ship / no-ship.\n\n## When to Use\n\n- Before export or handoff\n- After major modeling/lookdev milestones\n- Reference-match final compare\n- Periodic scene health checks\n\n## Workflow\n\n```\nGather brief budgets → Screenshot key angles → Run checklists\n  → List defects (severity) → Fix or reject → Re-verify → Verdict\n```\n\n## Required Screenshots\n\n1. 3/4 hero angle\n2. Ortho or profile if proportion-critical\n3. Wireframe or poly overview (optional but useful)\n4. Material/light beauty\n5. Vs reference (if reference task)\n\nUse `get_viewport_screenshot` via MCP when connected.\n\n## Checklists (load as needed)\n\n- `../references/validation-checklist.md`\n- `../references/visual-match-checklist.md` (reference tasks)\n- `../references/naming-conventions.md`\n- `../references/polycount-budgets.md`\n\n## Defect Severity\n\n| Level | Meaning |\n|-------|---------|\n| Blocker | Wrong scale, broken normals, fails budget badly |\n| Major | Silhouette/readability issues, bad pivots |\n| Minor | Naming, minor shading, small gaps |\n| Note | Optional polish |\n\n## Verdict Template\n\n```markdown\n## QA Verdict: [Asset]\n\n**Result:** SHIP / SHIP WITH NOTES / NO-SHIP\n**Budgets:** [tris/textures] vs target\n**Screenshots:** [listed]\n**Blockers:** ...\n**Majors:** ...\n**Minors:** ...\n**Next actions:** ...\n```\n\n## Constraints\n\n### MUST DO\n- Give explicit verdict\n- Attach or capture screenshots for visual claims\n- Re-check after fixes before flipping to SHIP\n\n### MUST NOT DO\n- Rubber-stamp without screenshots on visual tasks\n- Ignore budget overruns without approval\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Qa Verdict Template | [`references/qa-verdict-template.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/qa-review/references/qa-verdict-template.md) | When needed |\n| Screenshot Angles | [`references/screenshot-angles.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/qa-review/references/screenshot-angles.md) | When needed |\n",
+  "tags": [
+    "markdown",
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "template"
+  ],
+  "useCases": [
+    "Before export or handoff",
+    "After major modeling/lookdev milestones",
+    "Reference-match final compare",
+    "Periodic scene health checks"
+  ],
+  "scrapedAt": "2026-12-13T21:16:11.173Z"
+}

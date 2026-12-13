@@ -1,0 +1,24 @@
+{
+  "id": "antigravity-blender-unity-export",
+  "name": "blender-unity-export",
+  "slug": "blender-unity-export",
+  "description": "Unity-specific Blender export for scale, axis, materials, humanoid/generic rigs, LODs, and collision import via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-unity-export",
+  "content": "\n# Unity Export\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/unity-export/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/unity-export). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nUnity-ready transforms, materials, LODs, and collision. Prefer GLB/GLTF for modern; FBX for legacy/animation.\n\n## When to Use\n\n- Shipping assets to Unity\n- Humanoid character export\n- Prefab-oriented mesh splits and LODs\n\n## Pre-Flight\n\n1. `asset-optimization` PASS\n2. `lod-pipeline` if LODs required\n3. `collision-proxy` if physics required\n4. Apply transforms; correct pivots\n\n## Recommended Formats\n\n| Case | Format |\n|------|--------|\n| Static mesh modern | GLB |\n| Animated / humanoid | FBX |\n| Simple props | GLB or FBX |\n\n## Transform Defaults\n\n```\nUnit: Meters (Unity 1 unit = 1m)\nForward: -Z (Blender) → verify in Unity\nScale Factor: 1.0 (fix if model tiny/huge)\n```\n\n## Materials\n\n- Prefer single material slots matching Unity workflow\n- Metallic-Roughness for GLTF\n- Embed or provide textures beside FBX\n- Name materials `MAT_` consistently\n\n## Characters\n\n- T-pose or A-pose per project\n- Root bone at origin; hips correctly placed\n- Humanoid: clear bone naming; test Avatar mapping\n- Export animations as separate clips when needed\n\n## LODs & Collision\n\n- LOD Group naming: `SM_Name_LOD0..N` or Unity LOD Group meshes\n- Collision: convex meshes or Unity primitive colliders from proxies\n- See `collision-proxy` for UCX-style naming if using FBX conventions\n\n## Verify in Unity\n\n- [ ] Scale vs reference cube\n- [ ] Pivot / prefab placement\n- [ ] Normals / tangents\n- [ ] Materials assigned\n- [ ] LOD transitions\n- [ ] Animator clips (if any)\n\n## Constraints\n\n### MUST DO\n- Validate before export\n- Document scale factor used\n- Test import once before declaring done\n\n### MUST NOT DO\n- Assume FBX settings without project convention\n- Leave unused high-poly LODs in prefab\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Unity Checklist | [`references/unity-checklist.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/unity-export/references/unity-checklist.md) | When needed |\n| Unity Materials | [`references/unity-materials.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/unity-export/references/unity-materials.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "document"
+  ],
+  "useCases": [
+    "Shipping assets to Unity",
+    "Humanoid character export",
+    "Prefab-oriented mesh splits and LODs"
+  ],
+  "scrapedAt": "2026-12-13T21:16:17.958Z"
+}

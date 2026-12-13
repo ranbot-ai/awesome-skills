@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-horror-style",
+  "name": "blender-horror-style",
+  "slug": "blender-horror-style",
+  "description": "Psychological horror art direction for Blender assets inspired by Silent Hill, Resident Evil, Chilla's Art, Fear to Fathom, and Iron Lung. Use for sparse industrial environments, analog aesthetics, and tension-driven lighting.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-horror-style",
+  "content": "\n# Horror Style Specialist\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/horror-style/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/horror-style). Review tools in that checkout before use. Confirm installs, data transfers, charges and publication separately. Keep secrets local and preserve originals. Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nPsychological tension over jump scares. Environmental storytelling. Sparse detail. Industrial decay.\n\n## When to Use\n\n- Horror game environments and props\n- Psychological tension scenes\n- Analog/liminal aesthetic assets\n- Industrial decay settings\n- Limited visibility compositions\n\n## Design Philosophy\n\nInspired by: Fear to Fathom, Chilla's Art, Puppet Combo, Silent Hill, Resident Evil, Iron Lung\n\n**Core tenets:**\n1. **Less is more** — Absence creates tension\n2. **Familiar made wrong** — Recognizable spaces with subtle wrongness\n3. **Light as enemy** — Darkness hides; light reveals uncomfortably\n4. **Industrial analog** — CRT screens, fluorescent hum, concrete, rust\n5. **Environmental narrative** — Story told through objects, not exposition\n\n## Visual Language\n\n| Element | Horror Treatment |\n|---------|------------------|\n| Architecture | Brutalist, institutional, repetitive |\n| Materials | Stained concrete, peeling paint, rust, yellowed plastic |\n| Lighting | Single source, flickering, cold fluorescent |\n| Detail density | Sparse foreground, empty midground, obscured background |\n| Color | Desaturated, sickly greens, cold blues, blood accent sparingly |\n| Scale | Slightly wrong proportions (low ceilings, narrow corridors) |\n\n## Modeling Guidelines\n\n- **Corridors:** Narrow (1.2–1.5m) for claustrophobia\n- **Ceilings:** Low (2.2–2.4m institutional)\n- **Doors:** Slightly oversized or undersized — uncanny\n- **Detail:** Concentrate on hero interactive objects; walls mostly bare\n- **Damage:** Water stains > bullet holes; neglect > destruction\n- **Technology:** 80s–90s analog — CRT monitors, tape recorders, rotary phones\n\n## Sparse Detail Rule\n\n```\nForeground: 1–2 narrative objects (key, note, blood stain)\nMidground: Architectural structure only\nBackground: Fog/darkness obscures incomplete geometry\n```\n\nDo not over-model backgrounds visible only in darkness.\n\n## Lighting (Horror)\n\nCoordinate with lighting skill:\n- High contrast ratio (8:1 minimum key:fill)\n- Visible light source meshes (bare bulb, fluorescent tube)\n- Volumetric fog mandatory for depth\n- Color temperature clash: warm interior vs cold exterior\n- Flicker animation on 1–2 lights only\n\n## Audio-Visual Sync Points\n\nDesign geometry supporting:\n- Long empty hallways (footstep echo)\n- Door slow-open clearance\n- Corner blind spots\n- Mirror/reflection placements\n\n## Material Palette\n\n| Material | Parameters |\n|----------|------------|\n| Stained concrete | Roughness 0.9, desaturated gray-green |\n| Peeling paint | Vertex color mask, exposed concrete under |\n| Rust metal | Roughness 0.85, dark orange-brown |\n| Yellowed plastic | Subsurface slight, warm yellow |\n| CRT screen | Emission: green/phosphor, low intensity |\n| Blood (sparingly) | Dark dried red, roughness 0.7 |\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nReference Mood Board Targets · Polycount Approach · MCP Integration\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "design"
+  ],
+  "useCases": [
+    "Horror game environments and props",
+    "Psychological tension scenes",
+    "Analog/liminal aesthetic assets",
+    "Industrial decay settings",
+    "Limited visibility compositions"
+  ],
+  "scrapedAt": "2026-12-13T21:15:59.466Z"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "antigravity-bevy-ecs",
+  "name": "bevy-ecs",
+  "slug": "bevy-ecs",
+  "description": "Builds and debugs Bevy 0.20 games in Rust: components, Query and Commands systems, schedules, States, observers and headless tests.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bevy-ecs",
+  "content": "\n# Bevy ECS\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7fc7e454a53186992ba30d209f04ac/skills/other-engines/bevy-ecs/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/38c4a0267b7fc7e454a53186992ba30d209f04ac/skills/other-engines/bevy-ecs). Match the project’s engine version. Test the smallest playable case before integrating.\n\nStructure and debug a Bevy game around its ECS. New code targets **Bevy 0.20** (`bevy =\n\"0.20\"`, which resolves to the latest 0.20.x patch). Bevy breaks APIs in every minor\nrelease, so the version the project pins decides which syntax is right.\n\n## When to use\n\n- Wiring an `App`, defining components and resources, writing systems, ordering them,\n  gating them on state or timers, or passing data with messages and observers.\n- Fixing query-conflict panics, entities that seem missing, order bugs, or code copied from\n  an older Bevy release.\n\n**When not to use:** rendering pipelines, custom shaders, UI layout and audio are outside\nthis skill; AI and generation algorithms go to `game-ai` / `procedural-gen`.\n\n## Workflow\n\n1. **Read the pinned version first.** `Cargo.toml` gives the requirement and `Cargo.lock`\n   the resolved `bevy` version. Keep it; a minor-release migration is a separate task that\n   follows that release's migration guide. Never mix snippets from two minors. Bevy 0.20\n   needs Rust 1.97.1 or newer (`rustc --version`; update with `rustup update stable`).\n2. **Model the data.** Per-entity data is a `#[derive(Component)]`; one-of-a-kind data\n   (score, settings) is a `#[derive(Resource)]`. Spawn entities as tuples of components;\n   required components fill in the rest (`commands.spawn(Camera2d)` adds `Transform`,\n   `Camera` and friends).\n3. **Write systems as plain functions** whose parameters declare access: `Query<D, F>`,\n   `Res`/`ResMut`, `Commands`, `MessageReader`/`MessageWriter`, `Single`. Systems with\n   non-conflicting access run in parallel, in no guaranteed order.\n4. **Order only what must be ordered** (`.chain()`, `.before`/`.after`, `SystemSet`s) and\n   gate with `run_if`. Group features into `Plugin`s. Scale motion by `time.delta_secs()`\n   or put it in `FixedUpdate`.\n5. **Verify.** Run `cargo check`, then `cargo test` with a headless `App` test (pattern\n   below) for each rule you changed, then `cargo run` and read the first panic: Bevy\n   reports conflicting system parameters when a schedule first runs, with an error code\n   and a link. Report which of these you ran; a clean `cargo check` proves only that it\n   compiles. When the change is visual, ask the user to run the game and report what they\n   see.\n\n## Patterns\n\n### Spawning and filtering\n\n```rust\n#[derive(Component)]\nstruct Player;\n#[derive(Component)]\nstruct Velocity(Vec2);\n\nfn setup(mut commands: Commands) {\n    commands.spawn(Camera2d);\n    commands.spawn((Player, Velocity(Vec2::new(150.0, 0.0)), Transform::default()));\n}\n\nfn move_players(time: Res<Time>, mut q: Query<(&Velocity, &mut Transform)>) {\n    for (v, mut t) in &mut q {\n        t.translation += v.0.extend(0.0) * time.delta_secs();\n    }\n}\n\n// Two &mut Transform queries in one system must be provably disjoint.\nfn separate(\n    mut players: Query<&mut Transform, With<Player>>,\n    mut others: Query<&mut Transform, Without<Player>>,\n) { /* ... */ }\n```\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nGotchas · References · Related skills\n",
+  "tags": [
+    "api",
+    "ai",
+    "agent",
+    "workflow"
+  ],
+  "useCases": [
+    "Wiring an `App`, defining components and resources, writing systems, ordering them,",
+    "Fixing query-conflict panics, entities that seem missing, order bugs, or code copied from"
+  ],
+  "scrapedAt": "2026-12-13T21:15:28.373Z"
+}

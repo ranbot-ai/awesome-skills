@@ -1,0 +1,26 @@
+{
+  "id": "antigravity-blender-animation",
+  "name": "blender-animation",
+  "slug": "blender-animation",
+  "description": "Game-ready animation in Blender including walk/run/idle cycles, combat, mechanical animation, camera animation, constraints, Graph Editor, and NLA workflows via MCP.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-animation",
+  "content": "\n# Animation\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/animation/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/animation). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nGame-ready motion with clean keyframes. Readable silhouettes in motion. Engine-compatible export.\n\n## When to Use\n\n- Character locomotion (walk, run, idle)\n- Combat animations\n- Mechanical/prop animation\n- Camera animation\n- Object animation with constraints\n\n## Workflow\n\n```\nReference → Blocking → Breakdown → Splining → Polish\n    → Cycle Validation → NLA Strip → Export\n```\n\n## Locomotion Cycles\n\n| Cycle | Key Poses | Frames (30fps) |\n|-------|-----------|----------------|\n| Walk | Contact, Down, Pass, Up × 2 | 24–32 |\n| Run | Contact, Drive, Flight, Recovery | 16–24 |\n| Idle | Breathe, weight shift, blink | 60–120 loop |\n\nNaming: `AN_[Char]_[Action]_[Variant]`\n\n## Animation Principles (Applied)\n\n1. **Timing** — Weight through spacing\n2. **Arcs** — Natural limb paths\n3. **Overlap** — Secondary motion offset\n4. **Anticipation** — Wind-up before action\n5. **Exaggeration** — Style-dependent (see style skills)\n\n## Mechanical Animation\n\n- Use constraints over bone deformation\n- Hinge: Limit Rotation constraint\n- Pistons: Stretch-to or Copy Location\n- Gears: Driver for synchronized rotation\n- Doors: Empty pivot + rotation keyframes\n\n## Graph Editor Workflow\n\n```\n1. Block stepped keys (Constant interpolation)\n2. Splining: Bezier with auto handles\n3. Ease: Weighted handles for acceleration\n4. Cycle: Copy first/last frame; verify loop seam\n5. Clean: Remove redundant keys\n```\n\n## NLA for Game Export\n\n```\n1. Action created and named per convention\n2. Push down to NLA strip\n3. Strip set to Repeat for cycles\n4. Single strip active for export\n5. Scale: 1.0; no NLA time remapping unless intentional\n```\n\n## Camera Animation\n\n- Smooth Bezier interpolation always\n- Avoid sudden direction changes\n- Match focal length to subject scale\n- Camera shake: noise modifier on location (subtle)\n\n## MCP Integration\n\n1. Insert keyframes via MCP if supported\n2. Query action names and frame ranges\n3. Validate bone/object animation data exists pre-export\n4. Set frame range via MCP\n5. Export animation with rig via export-pipeline\n\n## Game-Ready Requirements\n\n- [ ] Root motion decision documented (in-place vs root motion)\n- [ ] Loop seam invisible (walk/idle/run)\n- [ ] No bone scale keyframes (engine issues)\n- [ ] Animation length matches engine state machine\n- [ ] Facial animation on separate action layer if needed\n- [ ] Frame rate: 30fps default (confirm project spec)\n\n## Constraints\n\n### MUST DO\n- Reference video for locomotion\n- Block in stepped mode before splining\n- Name actions `AN_` prefix\n- Test cycle loop before export\n- Match animation style to art direction\n\n### MUST NOT DO\n- Linear interpolation on organic motion\n- Scale keyframes on rig bones\n- Over-animate idle (subtle is better)\n- Export without action assigned to NLA\n- Skip root motion documentation\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|-----------|\n| Walk cycle breakdown | [`references/walk-cycle.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/animation/references/walk-cycle.md) | Locomotion |\n| Combat timing | [`references/combat-animation.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/animation/references/combat-animation.md) | Action games |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "document"
+  ],
+  "useCases": [
+    "Character locomotion (walk, run, idle)",
+    "Combat animations",
+    "Mechanical/prop animation",
+    "Camera animation",
+    "Object animation with constraints"
+  ],
+  "scrapedAt": "2026-12-13T21:15:35.644Z"
+}

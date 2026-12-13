@@ -1,0 +1,24 @@
+{
+  "id": "antigravity-blender-archviz",
+  "name": "blender-archviz",
+  "slug": "blender-archviz",
+  "description": "Architectural visualization in Blender for interiors/exteriors with real-world scale, camera composition, PBR materials, and still/animation delivery via MCP.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-archviz",
+  "content": "\n# Archviz\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/archviz/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/archviz). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nReal-world scale architecture. Clean cameras. Believable materials. Delivery stills.\n\n## When to Use\n\n- Interior/exterior architectural presentations\n- Real-estate style stills and simple walkthroughs\n- Material/lighting lookdev for spaces\n\n## Workflow\n\n```\nCAD/scale check → Greybox → Final modeling → Materials\n  → Cameras → Lighting (HDRI + practicals) → Render → Comp\n```\n\n## Scale & Modeling\n\n- Millimeter–meter accuracy where specs exist\n- Straight verticals; controlled bevels on visible edges\n- Separate glass, frames, furniture collections\n\n## Cameras\n\n- Verticals corrected (shift) for exteriors when needed\n- 24–35mm interiors common; avoid extreme wide unless intentional\n- Use `camera-cinematography`\n\n## Lighting\n\n- HDRI for exteriors / window light\n- Practical lamps as mesh lights\n- Soft GI; avoid game-style single harsh key unless styled\n\n## Delivery\n\n- High-res stills; optional depth/mist for comp\n- `compositing` for exposure polish\n- Keep layered EXR for revisions\n\n## Constraints\n\n### MUST DO\n- Verify real-world scale early\n- Lock cameras before heavy grade\n- Keep glass/IOR plausible\n\n### MUST NOT DO\n- Game lowpoly shortcuts on hero archviz plates\n- Over-saturate materials\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Archviz Camera | [`references/archviz-camera.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/archviz/references/archviz-camera.md) | When needed |\n| Archviz Lighting | [`references/archviz-lighting.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/archviz/references/archviz-lighting.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow",
+    "presentation"
+  ],
+  "useCases": [
+    "Interior/exterior architectural presentations",
+    "Real-estate style stills and simple walkthroughs",
+    "Material/lighting lookdev for spaces"
+  ],
+  "scrapedAt": "2026-12-13T21:15:37.138Z"
+}

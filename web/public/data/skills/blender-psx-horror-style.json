@@ -1,0 +1,24 @@
+{
+  "id": "antigravity-blender-psx-horror-style",
+  "name": "blender-psx-horror-style",
+  "slug": "blender-psx-horror-style",
+  "description": "PS1/PSX-era horror art direction combining low-poly affine textures, limited color depth, fog, and psychological horror staging for Blender assets.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-psx-horror-style",
+  "content": "\n# PSX Horror Style\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/psx-horror-style/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/psx-horror-style). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nCrunchy low-poly horror. Affine textures. Fog. Limited palette. Tension over fidelity.\n\n## When to Use\n\n- PS1-era horror game looks\n- Puppet Combo / retro survival horror vibes\n- When `horror-style` needs explicit PSX constraints\n\n## Core Tenets\n\n1. **Low poly, high dread** — Few tris, strong shapes\n2. **Texture crunch** — Low-res, nearest filtering feel\n3. **Vertex / affine warping cues** — Subtle wobble optional\n4. **Fog + darkness** — Hide draw distance sins\n5. **Analog grit** — VHS/CRT via compositing sparingly\n\n## Vs Related Styles\n\n| Skill | Role |\n|-------|------|\n| `horror-style` | Broad psychological horror direction |\n| `lowpoly-style` | General PS1/PS2 / Lethal Company |\n| `psx-horror-style` | Horror + PSX crunch specifically |\n\n## Modeling\n\n- 100–800 tris for many props\n- Characters chunky; faces minimal\n- Interiors modular, repetitive, oppressive\n\n## Materials / Textures\n\n- 64–256px textures common\n- Limited palette; indexed feel\n- Flat shading or very low smooth\n- Emissive screens as narrative props\n\n## Lighting & Camera\n\n- Single practical lights; deep shadows\n- Low camera, narrow spaces\n- Fog/mist mandatory for depth\n- Optional handheld noise (`camera-cinematography`)\n\n## Compositing Extras\n\n- Slight blur / chromatic aberration\n- Posterize / crush colors carefully\n- Film grain / VHS overlay subtle\n\n## Constraints\n\n### MUST DO\n- Keep poly and texture budgets intentionally low\n- Prioritize fog, sound-design-friendly spaces\n- Stage sparse narrative props\n\n### MUST NOT DO\n- Modern PBR microdetail as primary look\n- Bright clean global illumination\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Psx Horror Budgets | [`references/psx-horror-budgets.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/psx-horror-style/references/psx-horror-budgets.md) | When needed |\n| Psx Horror Palette | [`references/psx-horror-palette.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/psx-horror-style/references/psx-horror-palette.md) | When needed |\n\n## Examples\n\nBuild a low-poly kiosk with a small texture atlas. Preview from the game camera and check UV seams at each corner.\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "design",
+    "cro"
+  ],
+  "useCases": [
+    "PS1-era horror game looks",
+    "Puppet Combo / retro survival horror vibes",
+    "When `horror-style` needs explicit PSX constraints"
+  ],
+  "scrapedAt": "2026-12-13T21:16:10.709Z"
+}

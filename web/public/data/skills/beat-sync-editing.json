@@ -1,0 +1,25 @@
+{
+  "id": "antigravity-beat-sync-editing",
+  "name": "beat-sync-editing",
+  "slug": "beat-sync-editing",
+  "description": "Use for beat sync editing requests such as “cut to the beat”, “fix the pacing”.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/beat-sync-editing",
+  "content": "\n# Beat-Sync Editing (Cuts & Rhythm)\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/iart-ai/motion-design-skills/blob/1af52293e16d104cf95e2f56f8b13b73a1e5d476/skills/beat-sync-editing/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/iart-ai/motion-design-skills/tree/1af52293e16d104cf95e2f56f8b13b73a1e5d476/skills/beat-sync-editing).\n\nThe timeline craft: how clips and beats assemble into a piece that *feels* right. Editing is temporal design — when a cut lands matters as much as what is on screen. This skill turns musical and narrative structure into concrete cut points, transitions, and retimes, expressible in an NLE or as frame numbers in code.\n\n## When to use\n\n- Assembling a sequence or cutting footage to a music track.\n- Pacing drags or feels choppy; transitions feel arbitrary.\n- Building speed ramps, match cuts, or tension/release structure.\n- Converting an edit plan into a frame-accurate timeline (Remotion, AE, NLE).\n\n## Decision tree\n\n```\nWhat's the editing problem?\n├─ Cuts feel off the music\n│   └─ get BPM + offset → frames_per_beat = (60/BPM)*fps\n│      → cut on PHRASES (2/4/8 beats), biggest visual on the drop\n├─ A cut feels jarring / visible\n│   └─ cut on action (mid-motion), match direction + velocity\n│      → still rough? motivate a transition (match / J / L), else hard cut\n├─ Pacing drags or feels flat\n│   └─ shape an arc: Establish → Develop → Climax → Resolve\n│      → shorten avg shot length toward climax, hold after it\n├─ A hit needs impact\n│   └─ speed ramp INTO it (slow-mo), snap back; land slowest frame on the beat\n└─ Need to hand it to code\n    └─ express every cut as a frame number, clip as from/duration,\n       transition as overlap, retime as eased time-remap (Remotion/AE)\n```\n\n**Cross-reference — apply the shared frameworks.**\n\n- **Motion Personality** (`motion-art-direction`) sets cut rhythm: the chosen energy maps straight to phrase length and transition family. Pick one and commit (see the table below).\n- **Three Pillars** + beat-sync (`animation-principles`): settle *emotional intent* first (hype vs. calm) — it decides whether you cut every bar or hold for four. `animation-principles` defines the BPM→beat relationship; this skill turns it into frame-accurate cut points and the transition/retime craft on top.\n\n### Motion Personality → cut rhythm\n\n| Personality | Phrase (cut every) | Transition family | Retime | Reads as |\n|---|---|---|---|---|\n| **Playful** | 4 beats, syncopated accents | match cuts, quick whips | light ramps, bouncy | fun, kinetic |\n| **Premium** | 8–16 beats, long holds | hard cut + occasional dissolve | slow, smooth ramps | elegant, unhurried |\n| **Corporate** | 8 beats, steady | hard cut, clean | minimal | clean, trustworthy |\n| **Energetic** | 1–2 beats at climax | hard cut, whips, hard snaps | aggressive ramps on beats | bold, hype |\n\n## Core workflow\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nQuick reference · Worked examples · Common mistakes\n",
+  "tags": [
+    "ai",
+    "workflow",
+    "design",
+    "rag",
+    "cro"
+  ],
+  "useCases": [
+    "Assembling a sequence or cutting footage to a music track.",
+    "Pacing drags or feels choppy; transitions feel arbitrary.",
+    "Building speed ramps, match cuts, or tension/release structure.",
+    "Converting an edit plan into a frame-accurate timeline (Remotion, AE, NLE)."
+  ],
+  "scrapedAt": "2026-12-13T21:15:18.884Z"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "antigravity-client-revisions",
+  "name": "client-revisions",
+  "slug": "client-revisions",
+  "description": "Use for client revisions requests such as “stop scope creep”, “limit revision rounds”.",
+  "category": "Document Processing",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/client-revisions",
+  "content": "\n# Client Revisions\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/iart-ai/freelance-motion-skills/blob/fbee875e94fd2c8cbc499b7d259a1d228220516a/skills/client-revisions/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/iart-ai/freelance-motion-skills/tree/fbee875e94fd2c8cbc499b7d259a1d228220516a/skills/client-revisions).\n\nControl revision rounds and scope creep on motion projects: define what a revision is, cap rounds in the SOW, collect feedback the right way, translate vague notes into actionable changes, and decline out-of-scope work politely as a change order.\n\n## When to use\n\nUse when feedback is mounting, when a client keeps adding \"small tweaks,\" when the SOW needs revision language, when a vague note (\"make it pop\") needs decoding before touching the file, or when a request has clearly crossed into new work and needs a change-order reply.\n\n## Decision tree — classify every note before touching the file\n\nThe whole skill is one judgment applied per note: *is this a revision, a new request, or just vague?* Run each note through this before opening the project.\n\n```\nA note arrives.\n├─ Is it vague (\"make it pop\", \"feels off\")?\n│   └─ YES → translate to a decidable choice + ask for a timestamp.\n│            Do NOT act yet. Re-classify once it's concrete.\n└─ Is it concrete?\n    ├─ Does it change something ALREADY approved in brief/board?\n    │   (timing, palette colour, approved-copy edit, a fix)\n    │   └─ YES → REVISION. Counts against the round cap. Do it.\n    └─ Is it anything NOT in the approved brief/board?\n        (new scene, +runtime, new concept, new ratio, new asset,\n         reversing an approved decision, \"let's also try…\")\n        └─ YES → NEW REQUEST. Send the change-order email. Quote it.\n                 Do NOT silently absorb it.\n\nIs feedback scattered across people/messages?\n└─ YES → STOP. Send the consolidated-feedback request first; one\n         document, all stakeholders, conflicts resolved by the client.\n```\n\nDecision rule: when unsure whether a note is a revision or new request, ask \"was this decided and approved already?\" If yes → revision. If it adds, replaces, or reverses → new request.\n\n## The core distinction: revision vs new request\n\nThis single line prevents most disputes — put it in the SOW and the feedback request:\n\n- **A revision** = a change to something that was already in the approved brief/board (adjusting timing, colour from the palette, swapping an approved word, fixing a glitch).\n- **A new request** = anything not in the approved brief/board (a new scene, added second of runtime, a different concept, a new aspect ratio, a logo not previously supplied, \"let's also try…\").\n\nRevisions are included up to the cap. New requests are change orders, quoted and scheduled separately. State this before round 1, not after the dispute.\n\n## Continue the workflow\n\nContinue with the [local guide](references/guide.md) before carrying out the remaining steps.\n\nSOW revision-cap language · Workflow when feedback arrives · Consolidated-feedback request template\n",
+  "tags": [
+    "ai",
+    "workflow",
+    "template",
+    "document",
+    "cro"
+  ],
+  "useCases": [],
+  "scrapedAt": "2026-12-13T21:18:33.375Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "antigravity-blender-physics-sim",
+  "name": "blender-physics-sim",
+  "slug": "blender-physics-sim",
+  "description": "Rigid body, soft body, and destruction setups in Blender including constraints, cell fracture debris, and baked caches via MCP.",
+  "category": "Security & Systems",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-physics-sim",
+  "content": "\n# Physics Sim\n\n## Limitations\n\nAdapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/physics-sim/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/physics-sim). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.\n\nStable rigid/soft body setups. Motivated destruction. Baked caches.\n\n## When to Use\n\n- Rigid body interactions and collapses\n- Soft body jiggle / rubber / simple soft props\n- Destruction and debris (cell fracture / pre-cut shards)\n- Pre-vis physics before VFX polish\n\n## Workflow\n\n```\nSimplify collision meshes → Assign rigid/soft bodies\n  → Constraints → Passive settings → Bake → Art-direct → Export cache\n```\n\n## Rigid Body Quick Rules\n\n| Role | Settings notes |\n|------|----------------|\n| Active | Moving debris / props |\n| Passive | Floors, walls, heavy anchors |\n| Convex hull | Fast, approximate |\n| Mesh | Accurate, heavier |\n\n- Apply scale before sim\n- Use margin appropriate to scale\n- Collection: `COL_Physics_[Shot]`\n\n## Constraints\n\n- Hinge / fixed / motor for mechanical links\n- Breakable constraints for destruction beats\n- Name: `RBCON_[Object]_[Type]`\n\n## Destruction Approach\n\n```\n1. Pre-cut shards (cell fracture or manual)\n2. Island meshes as active rigid bodies\n3. Passive shell until trigger frame\n4. Animate trigger (force / keyframed activation)\n5. Bake → cleanup interpenetrations\n```\n\n## Soft Body\n\n- Prefer for simple soft props; use `cloth-sim` for garments\n- Goal weights to retain shape\n- Soft + collision object required\n\n## Bake / Export\n\n- Bake to cache before render\n- Alembic/USD for cinematic debris\n- For games: bake key poses or flipbook; rarely live Blender physics\n\n## Constraints\n\n### MUST DO\n- Apply scale; use simplified colliders\n- Bake before final delivery\n- Trigger destruction intentionally (frame)\n\n### MUST NOT DO\n- High-res sculpt meshes as active colliders\n- Unbounded shard counts\n- Leave sims unbaked for final renders\n\n## Reference Guide\n\n| Topic | Reference | Load When |\n|-------|-----------|----------|\n| Rigid Body Presets | [`references/rigid-body-presets.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/physics-sim/references/rigid-body-presets.md) | When needed |\n| Destruction Pipeline | [`references/destruction-pipeline.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/physics-sim/references/destruction-pipeline.md) | When needed |\n| Sim Bake Checklist | [`references/sim-bake-checklist.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/physics-sim/references/sim-bake-checklist.md) | When needed |\n",
+  "tags": [
+    "mcp",
+    "claude",
+    "ai",
+    "workflow"
+  ],
+  "useCases": [
+    "Rigid body interactions and collapses",
+    "Soft body jiggle / rubber / simple soft props",
+    "Destruction and debris (cell fracture / pre-cut shards)",
+    "Pre-vis physics before VFX polish"
+  ],
+  "scrapedAt": "2026-12-13T21:16:08.844Z"
+}
