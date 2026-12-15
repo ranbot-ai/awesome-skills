@@ -1,0 +1,18 @@
+{
+  "id": "antigravity-affectui",
+  "name": "affectui",
+  "slug": "affectui",
+  "description": "Choose AffectUI registry components for a React agent interface and map runtime events to accessible view states.",
+  "category": "Creative & Media",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/affectui",
+  "content": "\n# AffectUI component selection\n\n## When to Use\n\nChoose AffectUI registry components for a React agent interface and map runtime events to accessible view states.\n\n## Prerequisites\n\nReview the existing React shell, registry aliases, theme tokens and a redacted event sample. Identify the stable run and tool-call IDs before choosing a trace view.\n\n## How It Works\n\n1. Compare the item page with the local component inventory. List new dependencies, shared primitives and collision paths. Prefer reusing an existing composer when only the run detail is missing.\n2. Group streamed updates by run ID and deduplicate by event ID. Keep approval pending until the server confirms the decision. Put progress in a status region and retain keyboard focus on retry.\n\n## Examples\n\n> Show a failed subagent under a successful parent after reconnect.\n\n### Verification\n\nReplay the same failure twice. Expect one failed child row, an unchanged parent badge and a keyboard-reachable retry action.\n\n## Limitations\n\nA rendered approval card grants no permission. Registry entries may overwrite customized primitives. Do not install them during selection.\n\n## Safety and side effects\n\nUse supplied examples or an authorized local project in read-only mode. Return a proposed change and its checks. Keep private inputs local and label any checks you could not perform.\n\n## Sources and related skills\n\n[Project reference at a fixed revision](https://github.com/flohoeller/affectui/tree/2ade127c5eaf36fa367a3e9353037c1b9f2a736c/skills/affectui)\n",
+  "tags": [
+    "react",
+    "ai",
+    "agent"
+  ],
+  "useCases": [],
+  "scrapedAt": "2026-12-15T01:09:02.023Z"
+}
