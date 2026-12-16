@@ -24,16 +24,14 @@ Use for AAS maintainer sweeps, PR repairs and merge batches, runtime/catalog rel
 6. Verify source cycles on exact protected main CI/CodeQL. Source merges use ephemeral snapshots. Tracked distributions, mirrors and generated credits refresh in the release PR, subject to the contract's narrow owner-only lockfile replica and Codex marketplace exceptions. Adopt installed skill changes from the merged canonical source.
 7. End every cycle with [cleanup](references/maintenance-cycle.md#required-end-of-cycle-cleanup) after source verification or, for releases, final public verification. Run `npm run maintenance:cleanup` before and after removing obsolete worktrees and local and origin branches. Protect main, open PRs, unrelated work and active users. Verify recovery and report exceptions.
 
+For every verified source cycle, run `npm run maintenance:cleanup -- --verify-origin STATE_DIR` before and after cleanup. Include bot PRs and closed replacements even without a local branch. Remove obsolete origin heads individually with exact leases. Report every retained head and reason. Never declare a clean inventory while cycle heads remain.
+
 Use `maintenance:doctor` before triage. Follow the [cycle guide](references/maintenance-cycle.md) for private signed receipts, guarded branch alignment and bounded read retries. Re-fetch PR state and protection on resume. Never steal an active state lock or reuse stale CI evidence. The coordinator uses the existing protected merge gate when a fork workflow awaits approval.
 
 ## Mandatory release cycle barrier
 
+Every stable release and prerelease requires **zero pending Core reviews**. In a disposable checkout of the candidate, run `npm run chain:generate` then `npm run core:review`. Follow the [Core review procedure](references/maintenance-cycle.md#resolve-core-reviews-before-release) for each pending fingerprint. Never approve in bulk. The release workflow blocks unresolved reviews.
+
 Before authorized `release:prepare`, verify the full recorded cycle on exact current main. Each PR must be merged through protection or closed with a substantive owner rationale posted before closure and bound to its exact head. Blocked or reopened PRs prevent release. Record a release-only cycle explicitly with `--prs none`. Follow the [barrier proof requirements](references/maintenance-contract.md#mandatory-release-cycle-barrier) and the contract's isolated `release:rehearse` and candidate promotion procedures.
 
-Use the changelog release template and merge the prepared release PR through protection. Publish from its immutable merged commit after exact CI/CodeQL and a successful complete candidate. GitHub Release and Pages are the public release target. npm publication is permanently disabled. Run `release:publish` and the [resumable release finalizer](references/release-finalization.md) for Pages, both legacy passes and hosted verification. Default `github-site` verification reports npm and registry-backed local hosts as `not-requested`.
-
-Complete the full-release-alignment gate against the immutable commit and its actual public bytes, even if main advances. Report authorized MCP configuration changes and actual session reload separately. Use the contract's independent pinned revision and SRI workflow for compatible catalog-only updates.
-
-Before publication, follow the contract's complete local rehearsal and private candidate promotion path. Preparation packs the committed sealed tree, tests that candidate and pushes only after success. The tag pipeline must validate the exact commit and produce the immutable artifact consumed by Pages. Rehearsal has no publication authority.
-
-## E
+Use the changelog release template and merge the prepared release PR through protection. Publish from its immutable merged commit after exact CI/CodeQL and a successful complete candidate. GitHub Release and Pages are the public release target. npm publication is permanently disabled. Run `release:publish` and the [resumable release finalizer](references/release-finalization.md) for Pages, both legacy passes and hosted verification. Default `github-site` v
