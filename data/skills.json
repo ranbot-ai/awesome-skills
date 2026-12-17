@@ -14447,6 +14447,29 @@
       "scrapedAt": "2026-12-13T21:16:04.723Z"
     },
     {
+      "id": "antigravity-blender-medical-animation",
+      "name": "blender-medical-animation",
+      "slug": "blender-medical-animation",
+      "description": "Create educational 3D anatomy animations in Blender with Python, including exploded views, tracked labels, anatomical mesh checks and verified FFmpeg exports.",
+      "category": "AI & Agents",
+      "source": "antigravity",
+      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-medical-animation",
+      "content": "\n# Blender Medical Animation\n\n## When to Use\n\nUse this skill when a viewer needs to locate a structure in context, see what surrounds it and follow it into a close-up. For general keyframing use `blender-animation`. For camera technique alone use `blender-camera-cinematography`.\n\n## Prerequisites\n\nIdentify the target, audience, delivery format and one fact the viewer should remember. Honor the requested scope. For a storyboard, stop at the shot plan. For a video, build the scene, inspect previews and finish the export.\n\nCheck Blender with its bundled Python, FFmpeg with libx264, ffprobe and available disk space. Work in a fresh project directory with separate preview and final frame folders. Record tool versions and render settings.\n\n## Workflow\n\n### 1. Verify the anatomy before moving anything\n\n- Prefer an approved anatomical atlas or supplied model. For [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy/tree/4a317a3b751835be3f4dcbc5550d3b7cd2cb8e97), inspect the template archive and its notices. Locate the Blender library inside the package and append only required collections with automatic script execution disabled. Avoid installing the template just to read geometry.\n- Record each asset's creator, URL, revision, file, license link, required credits, upstream sources such as BodyParts3D, and modifications. Check redistribution and share-alike terms separately for the scene and video. Withhold affected deliverables if rights are unclear.\n- In Blender Python, enumerate mesh objects, collection paths, parents and world bounds. Map each anatomical term and side to verified objects. Compare front, side and posterior views with an independent atlas. Save a labeled reference still and the original world matrices.\n- Check that the target and occluders move independently. If a single fused skull has no verified bone boundaries, switch to a whole-skull reveal with disclosure or obtain segmented geometry. Never infer sutures from loose mesh islands. Omit unverified nerves or labels and report the gap.\n\n### 2. Choreograph a continuous reveal\n\nWrite a local build script using `bpy`. Save an editable scene and keep the original model untouched. Run reviewed code in a clean Blender process, for example `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P build.py`.\n\n1. Group each moving anatomical unit under an empty while preserving world transforms. Keep a fixed reference for orientation. For an exploded view, key each group's offset from rest along the normalized vector from the assembly center to the group's world bounds center. Choose a manual outward direction for coincident centers. Adjust travel individually to clear neighbors and the camera path. Mark the separation as illustrative.\n2. Animate a single camera rig around a focus empty. Move focus from the assembly to the target, ease the camera distance and keep its up direction stable. Inspect the motion curves for pauses or overshoot at beat boundaries. Maintain true relative scale until isolation.\n3. Pick a visible surface landmark on the target and parent an anchor to it. On each evaluated frame project its world position with `bpy_extras.object_utils.world_to_camera_view`. For a top-left overlay use `(x * width, (1 - y) * height)`. Reject nonpositive depth and off-screen coordinates. Ray cast toward the landmark to check that the first visible surface belongs to the target. Hide the callout during occlusion.\n4. Composite the leader and text in screen space. Reserve a margin for captions, clamp the text box inside it and keep the endpoint on the landmark. Check the full path at phone size. Verify every caption against a named anatomical reference.\n\n### 3. Preview, render and verify\n\nRender reduced-resolution stills at the start, every transition, maximum overlap and the end. Play a low-cost preview through the full move. Correct clipping, intersections, label drift, reversed sides and unreadable text. Recheck affected frames before committing to the full render.\n\nUse Cycles with a verified GPU when available. Test one full-size frame and estimate time and storage. Report a CPU fallback and respect the user's compute budget. Set resolution to 100%, square pixels, PNG and a fresh output prefix such as `//frames/` relative to the saved scene. Render frames 1 through N inclusive, where N is duration times frame rate rounded to a whole frame. Check for missing, corrupt or stale frames before encoding.\n\nFor the example below, run from the project directory with files `0001.png` through `0510.png`. Adapt the rate, count and filename padding together for other briefs.\n\n```sh\nffmpeg -v error -n -framerate 30 -start_number 1 -i frames/%04d.png -frames:v 510 -c:v libx264 -pix_fmt yuv420p -movflags +faststart anatomy.mp4\nffprobe -v error -select_streams v:0 -count_frames -show_entries stream=codec_name,width,height,avg_frame_rate,nb_read_frames,duration -of default=nw=1 anatomy.mp4\nffmpeg -v error -i anatomy.mp4 -f null -\n```\n\nRequire",
+      "tags": [
+        "python",
+        "ai",
+        "workflow",
+        "template",
+        "design",
+        "image",
+        "rag",
+        "cro"
+      ],
+      "useCases": [],
+      "scrapedAt": "2026-12-17T12:47:54.637Z"
+    },
+    {
       "id": "antigravity-blender-meshy-3d",
       "name": "blender-meshy-3d",
       "slug": "blender-meshy-3d",
@@ -25098,37 +25121,6 @@
       "scrapedAt": "2026-06-17T11:09:33.166Z"
     },
     {
-      "id": "antigravity-crypto-bd-agent",
-      "name": "crypto-bd-agent",
-      "slug": "crypto-bd-agent",
-      "description": "Reference patterns (upstream reports, not independently verified here) for building AI agents that autonomously discover, evaluate, and acquire token listings for cryptocurrency exchanges.",
-      "category": "Security & Systems",
-      "source": "antigravity",
-      "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
-      "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/crypto-bd-agent",
-      "content": "\n# Crypto BD Agent — Autonomous Business Development for Exchanges\n\n> Reference patterns (upstream reports, not independently verified here) for building AI agents that autonomously discover,\n> evaluate, and acquire token listings for cryptocurrency exchanges.\n\n## Overview\n\nThis skill teaches AI agents systematic crypto business development: discover\npromising tokens across chains, score them with a 100-point weighted system,\ninvestigate risk signals through wallet analysis, and manage outreach pipelines with\nhuman-in-the-loop oversight.\n\nBuilt from production experience running Buzz BD Agent by SolCex Exchange —\nan autonomous agent on decentralized infrastructure with 13 intelligence\nsources, x402 micropayments, and dual-chain ERC-8004 registration.\n\nReference implementation: https://github.com/buzzbysolcex/buzz-bd-agent\n\n## When to Use This Skill\n\n- Building an AI agent for crypto/DeFi business development\n- Creating token evaluation and scoring systems\n- Implementing multi-chain scanning pipelines\n- Setting up autonomous payment workflows (x402)\n- Designing wallet forensics for deployer analysis\n- Managing BD pipelines with human-in-the-loop\n- Registering agents on-chain via ERC-8004\n- Implementing cost-efficient LLM cascades\n\n## Do Not Use When\n\n- Building trading bots (this is BD, not trading)\n- Creating DeFi protocols or smart contracts\n- Non-crypto business development\n\n---\n\n## Architecture\n```text\nIntelligence Sources (Free + Paid via x402)\n        |\n        v\n  Scoring Engine (100-point weighted)\n        |\n        v\n  Wallet Forensics (deployer verification)\n        |\n        v\n  Pipeline Manager (10-stage tracked)\n        |\n        v\n  Outreach Drafts → Human Approval → Send\n```\n\n### LLM Cascade Pattern\n\nRoute tasks to the cheapest model that handles them correctly:\n```text\nFast/cheap model (routine: tweets, forum posts, pipeline updates)\n    ↓ fallback on quality issues\nFree API models (scanning, initial scoring, system tasks)\n    ↓ fallback\nMid-tier model (outreach drafts, deeper analysis)\n    ↓ fallback\nPremium model (strategy, wallet forensics, final outreach)\n```\n\nRun a quality gate (10+ test cases) before promoting any new model.\n\n---\n\n## 1. Intelligence Gathering\n\n### Free-First Principle\nAlways exhaust free data before paying. Target: $0/day for 90% of intelligence.\n\n### Recommended Source Categories\n\n| Category | What to Track | Example Sources |\n|----------|--------------|-----------------|\n| DEX Data | Prices, liquidity, pairs, chain coverage | DexScreener, GeckoTerminal |\n| AI Momentum | Trending tokens, catalysts | AIXBT or similar trackers |\n| Smart Money | VC follows, KOL accumulation | leak.me, Nansen free, Arkham |\n| Contract Safety | Rug scores, LP lock, authorities | RugCheck |\n| Wallet Forensics | Deployer analysis, fund flow | Helius (Solana), Allium (multi-chain) |\n| Web Scraping | Project verification, team info | Firecrawl or similar |\n| On-Chain Identity | Agent registration, trust signals | ATV Web3 Identity, ERC-8004 |\n| Community | Forum signals, ecosystem intel | Protocol forums |\n\n### Paid Sources (via x402 micropayments)\n- Whale alert services (~$0.10/call, 1-2x daily)\n- Breaking news aggregators (~$0.10/call, 2x daily)\n- Budget: ~$0.30/day = ~$9/month\n\n### Rules\n1. Cross-reference: every prospect needs 2+ independent source confirmations\n2. Multi-source cross-match gets +5 score bonus\n3. Track ROI per paid source — did this call produce a qualified prospect?\n4. Store insights in experience memory for continuous calibration\n\n---\n\n## 2. Token Scoring (100 Points)\n\n### Base Criteria\n\n| Factor | Weight | Scoring |\n|--------|--------|---------|\n| Liquidity | 25% | >$500K excellent, $200-500K good, $100K minimum |\n| Market Cap | 20% | >$10M excellent, $1-10M good, $500K-1M acceptable |\n| 24h Volume | 20% | >$1M excellent, $500K-1M good, $100-500K acceptable |\n| Social Metrics | 15% | Multi-platform active, 2+ platforms, 1 platform |\n| Token Age | 10% | Established >6mo, moderate 1-6mo, new <1mo |\n| Team Transparency | 10% | Doxxed + active, partial, anonymous |\n\n### Catalyst Adjustments\n\nPositive: Hackathon win +10, mainnet launch +10, major partnership +10,\nCEX listing +8, audit +8, multi-source match +5, whale signal +5,\nwallet verified +3-5, cross-chain deployer +3, net positive wallet +2.\n\nNegative: Rugpull association -15, exploit history -15, mixer association requires contextual review, not proof of wrongdoing,\ncontract vulnerability -10, serial creator -5, already on major CEXs -5,\nteam controversy -10, deployer dump >50% in 7 days -10 to -15.\n\n### Score Actions\n\n| Range | Action |\n|-------|--------|\n| 85-100 HOT | Immediate outreach + wallet forensics |\n| 70-84 Qualified | Priority queue + wallet forensics |\n| 50-69 Watch | Monitor 48 hours |\n| 0-49 Skip | Log only, no action |\n\n---\n\n## 3. Wallet Forensics\n\nRun on every token scoring 70+. This differentiates serious BD agents from\nsimple scanners.\n\n### 5-Step Deployer Analysis\n\n1. **Funded-By** — Where did deploy",
-      "tags": [
-        "api",
-        "ai",
-        "agent",
-        "llm",
-        "workflow",
-        "design",
-        "security",
-        "vulnerability",
-        "rag",
-        "cro"
-      ],
-      "useCases": [
-        "Building an AI agent for crypto/DeFi business development",
-        "Creating token evaluation and scoring systems",
-        "Implementing multi-chain scanning pipelines",
-        "Setting up autonomous payment workflows (x402)",
-        "Designing wallet forensics for deployer analysis"
-      ],
-      "scrapedAt": "2026-02-26T07:10:36.987Z"
-    },
-    {
       "id": "antigravity-agent-squad-dep",
       "name": "dep",
       "slug": "agent-squad-dep",
@@ -26776,7 +26768,7 @@
       "name": "AI & Agents",
       "description": "AI agent development, memory systems, and autonomous workflows.",
       "icon": "bot",
-      "count": 364
+      "count": 365
     },
     {
       "id": "creative-media",
@@ -26797,7 +26789,7 @@
       "name": "Security & Systems",
       "description": "Security analysis, system administration, and forensics.",
       "icon": "shield",
-      "count": 57
+      "count": 56
     },
     {
       "id": "business-marketing",
@@ -26841,42 +26833,42 @@
       "url": "https://github.com/obra/superpowers",
       "skillCount": 15,
       "newSkillCount": 0,
-      "stars": 339066
+      "stars": 339474
     },
     {
       "name": "Anthropic",
       "url": "https://github.com/anthropics/skills",
       "skillCount": 18,
       "newSkillCount": 1,
-      "stars": 208657
+      "stars": 208923
     },
     {
       "name": "ComposioHQ",
       "url": "https://github.com/ComposioHQ/awesome-claude-skills",
       "skillCount": 19,
       "newSkillCount": 8,
-      "stars": 81750
+      "stars": 81794
     },
     {
       "name": "OpenHands",
       "url": "https://github.com/OpenHands/OpenHands",
       "skillCount": 0,
       "newSkillCount": 0,
-      "stars": 95677
+      "stars": 95756
     },
     {
       "name": "Awesome LLM",
       "url": "https://github.com/Prat011/awesome-llm-skills",
       "skillCount": 26,
       "newSkillCount": 0,
-      "stars": 1925
+      "stars": 1927
     },
     {
       "name": "Antigravity",
       "url": "https://github.com/sickn33/antigravity-awesome-skills",
       "skillCount": 1003,
-      "newSkillCount": 7,
-      "stars": 51599
+      "newSkillCount": 4,
+      "stars": 51649
     },
     {
       "name": "Xquik",
@@ -26886,10 +26878,10 @@
       "stars": 238
     }
   ],
-  "lastUpdated": "2026-12-16T17:07:48.367Z",
+  "lastUpdated": "2026-12-17T12:51:49.925Z",
   "stats": {
     "totalSkills": 1082,
-    "newSkills": 16,
-    "scrapedAt": "2026-12-16T17:07:48.367Z"
+    "newSkills": 13,
+    "scrapedAt": "2026-12-17T12:51:49.925Z"
   }
 }
