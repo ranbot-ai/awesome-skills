@@ -1,0 +1,25 @@
+{
+  "id": "antigravity-blenderapi-cycles-render",
+  "name": "blenderapi-cycles-render",
+  "slug": "blenderapi-cycles-render",
+  "description": "Render a Blender .blend scene with Cycles on a remote GPU through the BlenderAPI MCP server, with a quote and hard spend cap approved before any charge.",
+  "category": "Development & Code Tools",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blenderapi-cycles-render",
+  "content": "\n# BlenderAPI Cycles Render\n\n## Overview\n\nRenders a `.blend` file on cloud NVIDIA GPUs through the BlenderAPI remote MCP server (`https://blenderapi.com/mcp`). The output is a PNG for one frame or a ZIP for a range, with a SHA-256 digest to check it against. Use `blender-rendering` for choosing render settings inside a local Blender; this skill covers sending a finished scene to remote GPUs under a spend cap the user approved.\n\n## When to Use\n\n- The user asks to render a `.blend` file, a frame range or a turntable and has no suitable local GPU or Blender install.\n- The user wants a price before committing to a render.\n- Use `blender-rendering` or `blender-lighting` instead for changing the scene itself.\n\n## Prerequisites\n\n- An MCP client already connected to `https://blenderapi.com/mcp` with `Authorization: Bearer <key>`. The skill does not create keys.\n- Prepaid credit on the account ($5 minimum). Preflight and quotes are free; a render charges the account.\n- Network access: the scene file is uploaded to BlenderAPI storage, and the rendered output is downloaded from a signed URL.\n\n## How It Works\n\n### 1. Establish the inputs\n\nAsk for the `.blend` path if it is missing. Call `blenderapi_describe` for supported Blender versions and the deposit status. If there is no deposit, stop and tell the user; `blenderapi_checkout` returns a payment URL only for the user to open. Read `blender_version`, `engine`, resolution, samples and the frame range from the scene; do not guess them.\n\n### 2. Upload and preflight\n\nHash the exact bytes you will upload, then call `blenderapi_upload_url` with the filename and hex digest and `PUT` the file to the returned URL:\n\n```bash\nshasum -a 256 scene.blend   # macOS\nsha256sum scene.blend       # Linux\n```\n\nBuild the spec (`input_manifest_hash` is `sha256:<hex>`; `mode` is `fast` or `batch`, which is 40% cheaper with a 24 h turnaround) and call `blenderapi_preflight`. Fix every reported problem before continuing.\n\n### 3. Quote, confirm, render\n\nCall `blenderapi_estimate`, show the user the quote and the cap in dollars, and wait for an explicit yes. Then call `blenderapi_render` with `confirm: true`, the `quote_id`, `budget_cap` (`{\"currency\": \"USD\", \"cents\": N}`), the same spec and a new `idempotency_key`, so a retry cannot charge twice. Quotes expire after 15 minutes; estimate again rather than reusing an old one.\n\n### 4. Verify the result\n\nPoll `blenderapi_render_status` until the run settles, call `blenderapi_render_result`, download the file and compare its digest with `output_sha256`:\n\n```bash\nshasum -a 256 output.png   # macOS\nsha256sum output.png       # Linux\n```\n\nReport the run ID, the settled charge and the output path. If the digests differ or the run failed, report that and do not present the file as verified.\n\n## Examples\n\nIllustrative, not a measured run:\n\n```text\nUser request: Render frames 1 to 24 of turntable.blend at 1920x1080 in batch mode.\nInputs: turntable.blend (textures packed), Blender 4.5.9, Cycles, 128 samples.\nExpected result: a quote and cap shown for approval, then output.zip with 24 PNGs whose SHA-256 matches output_sha256.\n```\n\n## Limitations\n\n- 1 to 60 frames per render, up to 3840x2160 and 4096 samples.\n- Uploads over 50 MiB need the multipart upload API.\n- Python scripts and drivers do not run on the render workers; bake drivers and simulations first.\n- Textures linked from local paths render missing. Pack them (`File > External Data > Pack Resources`) before hashing.\n\n## Safety and side effects\n\nUploads the user's scene to BlenderAPI storage and charges the account for each confirmed render, up to the approved cap; failed runs settle at $0. Never call `blenderapi_render` without the user's approval of the quoted cap. Keep the API key out of prompts, outputs and tracked files.\n\n## Sources and related skills\n\n- BlenderAPI MCP setup and tool list: https://blenderapi.com/mcp\n- Related: `blender-rendering`, `blender-lighting`, `blender-export-pipeline`\n",
+  "tags": [
+    "python",
+    "api",
+    "mcp",
+    "claude",
+    "ai",
+    "rag"
+  ],
+  "useCases": [
+    "The user asks to render a `.blend` file, a frame range or a turntable and has no suitable local GPU or Blender install.",
+    "The user wants a price before committing to a render.",
+    "Use `blender-rendering` or `blender-lighting` instead for changing the scene itself."
+  ],
+  "scrapedAt": "2026-12-20T11:58:32.295Z"
+}
