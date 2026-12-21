@@ -3,7 +3,7 @@ name: convex
 description: Convex reactive backend expert: schema design, TypeScript functions, real-time subscriptions, auth, file storage, scheduling, and deployment. 
 category: Document Processing
 source: antigravity
-tags: [typescript, react, api, ai, workflow, design, document, rag, cro]
+tags: [typescript, react, api, ai, agent, workflow, design, document, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/convex
 ---
 

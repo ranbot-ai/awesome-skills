@@ -3,7 +3,7 @@ name: android-jetpack-compose-expert
 description: Expert guidance for building modern Android UIs with Jetpack Compose, covering state management, navigation, performance, and Material Design 3. 
 category: Development & Code Tools
 source: antigravity
-tags: [ai, design, rag]
+tags: [ai, agent, design, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/android-jetpack-compose-expert
 ---
 

@@ -3,7 +3,7 @@ name: ai-analyzer
 description: AI驱动的综合健康分析系统，整合多维度健康数据、识别异常模式、整理风险因素、提供一般性健康信息。支持智能问答和AI健康报告生成。 
 category: Document Processing
 source: antigravity
-tags: [javascript, ai, document, tailwind, cro]
+tags: [javascript, claude, ai, document, tailwind, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ai-analyzer
 ---
 

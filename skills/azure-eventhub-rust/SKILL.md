@@ -3,7 +3,7 @@ name: azure-eventhub-rust
 description: Azure Event Hubs SDK for Rust. Use for sending and receiving events, streaming data ingestion. 
 category: Development & Code Tools
 source: antigravity
-tags: [api, ai, azure, rag]
+tags: [api, ai, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-eventhub-rust
 ---
 

@@ -3,7 +3,7 @@ name: content-gap-finder
 description: Content Gap Finder. Use when working with existing content inventory and audience goal. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/content-gap-finder
 ---
 

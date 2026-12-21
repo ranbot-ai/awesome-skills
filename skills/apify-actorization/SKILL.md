@@ -3,7 +3,7 @@ name: apify-actorization
 description: Actorization converts existing software into reusable serverless applications compatible with the Apify platform. Actors are programs packaged as Docker images that accept well-defined JSON input, per
 category: Document Processing
 source: antigravity
-tags: [python, javascript, typescript, api, mcp, ai, document, image, docker, rag]
+tags: [python, javascript, typescript, api, mcp, ai, agent, document, image, docker]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/apify-actorization
 ---
 

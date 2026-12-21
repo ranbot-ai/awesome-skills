@@ -3,7 +3,7 @@ name: clean-code
 description: This skill embodies the principles of "Clean Code" by Robert C. Martin (Uncle Bob). Use it to transform "code that works" into "code that is clean." 
 category: Development & Code Tools
 source: antigravity
-tags: [python, ai, design, security, aws, rag]
+tags: [python, ai, agent, design, security, aws, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/clean-code
 ---
 

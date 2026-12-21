@@ -3,7 +3,7 @@ name: box-automation
 description: Automate Box operations including file upload/download, content search, folder management, collaboration, metadata queries, and sign requests through Composio's Box toolkit. 
 category: Document Processing
 source: antigravity
-tags: [api, mcp, ai, automation, workflow, template, document, presentation, cro]
+tags: [api, mcp, claude, ai, automation, workflow, template, document, presentation, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/box-automation
 ---
 

@@ -3,7 +3,7 @@ name: ai-content-outline-generator
 description: AI Content Outline Generator. Use when working with topic or reader question. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ai-content-outline-generator
 ---
 

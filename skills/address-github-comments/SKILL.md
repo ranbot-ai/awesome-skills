@@ -3,7 +3,7 @@ name: address-github-comments
 description: Use when you need to address review or issue comments on an open GitHub Pull Request using the gh CLI. 
 category: AI & Agents
 source: antigravity
-tags: [api, ai, workflow]
+tags: [api, ai, agent, workflow]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/address-github-comments
 ---
 

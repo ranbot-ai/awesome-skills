@@ -3,7 +3,7 @@ name: computer-vision-expert
 description: Computer vision pipeline design and evaluation. Specialized in YOLO26, Segment Anything 3 (SAM 3), Vision Language Models, and real-time spatial analysis. 
 category: AI & Agents
 source: antigravity
-tags: [ai, design, document, image, rag]
+tags: [ai, agent, design, document, image, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/computer-vision-expert
 ---
 

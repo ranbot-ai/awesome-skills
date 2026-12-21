@@ -3,7 +3,7 @@ name: bug-hunter
 description: Systematically finds and fixes bugs using proven debugging techniques. Traces from symptoms to root cause, implements fixes, and prevents regression. 
 category: Document Processing
 source: antigravity
-tags: [javascript, node, markdown, api, ai, template, document, rag]
+tags: [javascript, node, markdown, api, ai, agent, template, document, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bug-hunter
 ---
 

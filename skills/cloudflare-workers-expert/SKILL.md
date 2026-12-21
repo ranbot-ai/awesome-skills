@@ -3,7 +3,7 @@ name: cloudflare-workers-expert
 description: Expert in Cloudflare Workers and the Edge Computing ecosystem. Covers Wrangler, KV, D1, Durable Objects, and R2 storage. 
 category: Development & Code Tools
 source: antigravity
-tags: [javascript, typescript, node, api, ai, design, security, aws, rag]
+tags: [javascript, typescript, node, api, ai, agent, design, security, aws, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cloudflare-workers-expert
 ---
 

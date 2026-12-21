@@ -3,7 +3,7 @@ name: credit-cycle-analysis
 description: Debtor and creditor credit-cycle analysis: weighted collection or payment days, ageing buckets, credit limit utilisation and gap against benchmark. Use for working-capital review. 
 category: Document Processing
 source: antigravity
-tags: [api, ai, automation, workflow, template, design, document, spreadsheet, security, rag]
+tags: [api, ai, agent, automation, workflow, template, design, document, spreadsheet, security]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/credit-cycle-analysis
 ---
 

@@ -3,7 +3,7 @@ name: cal-com-automation
 description: Automate Cal.com tasks via Rube MCP (Composio): manage bookings, check availability, configure webhooks, and handle teams. Always search tools first for current schemas. 
 category: AI & Agents
 source: antigravity
-tags: [api, mcp, ai, automation, workflow]
+tags: [api, mcp, claude, ai, automation, workflow]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cal-com-automation
 ---
 

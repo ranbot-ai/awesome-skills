@@ -3,7 +3,7 @@ name: azure-storage-queue-ts
 description: Azure Queue Storage JavaScript/TypeScript SDK (@azure/storage-queue) for message queue operations. Use for sending, receiving, peeking, and deleting messages in queues. 
 category: AI & Agents
 source: antigravity
-tags: [javascript, typescript, ai, azure, rag]
+tags: [javascript, typescript, ai, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-storage-queue-ts
 ---
 

@@ -3,7 +3,7 @@ name: adhx
 description: Fetch any X/Twitter post as clean LLM-friendly JSON. Converts x.com, twitter.com, or adhx.com links into structured data with full article content, author info, and engagement metrics. No scraping or 
 category: AI & Agents
 source: antigravity
-tags: [markdown, api, claude, ai, llm, workflow, image]
+tags: [markdown, api, claude, ai, agent, llm, workflow, image]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/adhx
 ---
 

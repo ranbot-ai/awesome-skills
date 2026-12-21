@@ -3,7 +3,7 @@ name: azure-ai-contentsafety-java
 description: Build content moderation applications using the Azure AI Content Safety SDK for Java. 
 category: Document Processing
 source: antigravity
-tags: [api, ai, document, image, azure]
+tags: [api, ai, document, image, azure, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-ai-contentsafety-java
 ---
 

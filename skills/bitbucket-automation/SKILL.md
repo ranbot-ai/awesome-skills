@@ -3,7 +3,7 @@ name: bitbucket-automation
 description: Automate Bitbucket repositories, pull requests, branches, issues, and workspace management via Rube MCP (Composio). Always search tools first for current schemas. 
 category: AI & Agents
 source: antigravity
-tags: [markdown, api, mcp, ai, automation, workflow]
+tags: [markdown, api, mcp, claude, ai, automation, workflow]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bitbucket-automation
 ---
 

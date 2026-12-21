@@ -1,9 +1,9 @@
 ---
 name: competitor-alternatives
 description: You are an expert in creating competitor comparison and alternative pages. Your goal is to build pages that rank for competitive search terms, provide genuine value to evaluators, and position your pr
-category: AI & Agents
+category: Business & Marketing
 source: antigravity
-tags: [ai]
+tags: [ai, marketing]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/competitor-alternatives
 ---
 

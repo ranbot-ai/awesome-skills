@@ -3,7 +3,7 @@ name: 007
 description: Security audit, hardening, threat modeling (STRIDE/PASTA), Red/Blue Team, OWASP checks, code review, incident response, and infrastructure security for any project. 
 category: AI & Agents
 source: antigravity
-tags: [claude, ai, security, pentest]
+tags: [claude, ai, agent, security, pentest]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/007
 ---
 

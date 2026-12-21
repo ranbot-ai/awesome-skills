@@ -3,7 +3,7 @@ name: aws-cost-optimizer
 description: Comprehensive AWS cost analysis and optimization recommendations using AWS CLI and Cost Explorer 
 category: Document Processing
 source: antigravity
-tags: [api, ai, workflow, document, aws, rag]
+tags: [api, ai, agent, workflow, document, aws, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/aws-cost-optimizer
 ---
 

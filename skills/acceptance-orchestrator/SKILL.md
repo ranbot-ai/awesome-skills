@@ -3,7 +3,7 @@ name: acceptance-orchestrator
 description: Use when a coding task should be driven end-to-end from issue intake through implementation, review, deployment, and acceptance verification with minimal human re-intervention. 
 category: AI & Agents
 source: antigravity
-tags: [api, ai, workflow, security, cro]
+tags: [api, ai, agent, workflow, security, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/acceptance-orchestrator
 ---
 

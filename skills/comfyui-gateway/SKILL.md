@@ -3,7 +3,7 @@ name: comfyui-gateway
 description: REST API gateway for ComfyUI servers. Workflow management, job queuing, webhooks, caching, auth, rate limiting, and image delivery (URL + base64). 
 category: Document Processing
 source: antigravity
-tags: [typescript, node, api, claude, ai, llm, workflow, template, design, document]
+tags: [typescript, node, api, claude, ai, agent, llm, workflow, template, design]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/comfyui-gateway
 ---
 

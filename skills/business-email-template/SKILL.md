@@ -3,7 +3,7 @@ name: business-email-template
 description: Business email template register: trigger, sender and recipient type, subject pattern, body structure, personalisation tokens and send checks. Use for repeatable outbound email. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, automation, workflow, template, design, document, image, security, rag]
+tags: [markdown, ai, agent, automation, workflow, template, design, document, image, security]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/business-email-template
 ---
 

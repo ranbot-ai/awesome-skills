@@ -3,7 +3,7 @@ name: api-patterns
 description: API design principles and decision-making. REST vs GraphQL vs tRPC selection, response formats, versioning, pagination. 
 category: Document Processing
 source: antigravity
-tags: [python, typescript, api, ai, design, document, security]
+tags: [python, typescript, api, ai, agent, design, document, security]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/api-patterns
 ---
 

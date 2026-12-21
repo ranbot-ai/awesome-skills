@@ -3,7 +3,7 @@ name: angular
 description: Modern Angular (v20+) expert with deep knowledge of Signals, Standalone Components, Zoneless applications, SSR/Hydration, and reactive patterns. 
 category: AI & Agents
 source: antigravity
-tags: [typescript, react, ai, template, image, rag, cro]
+tags: [typescript, react, ai, agent, template, image, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/angular
 ---
 

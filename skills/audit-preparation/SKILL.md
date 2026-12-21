@@ -3,7 +3,7 @@ name: audit-preparation
 description: Audit preparation register: required document, period covered, request and receipt dates, preparer and reviewer, auditor queries and adjustments. Use for assembling an audit file. 
 category: Document Processing
 source: antigravity
-tags: [xlsx, markdown, ai, automation, workflow, template, document, spreadsheet, security, rag]
+tags: [xlsx, markdown, ai, agent, automation, workflow, template, document, spreadsheet, security]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/audit-preparation
 ---
 

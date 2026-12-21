@@ -3,7 +3,7 @@ name: advanced-evaluation
 description: Design LLM-as-judge rubrics, direct scores and pairwise comparisons. Use for judge models, evals, position bias and calibration against human labels. 
 category: Document Processing
 source: antigravity
-tags: [ai, llm, gpt, design, document, rag, cro]
+tags: [ai, agent, llm, gpt, design, document, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/advanced-evaluation
 ---
 

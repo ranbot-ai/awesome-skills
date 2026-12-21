@@ -3,7 +3,7 @@ name: burp-suite-testing
 description: Execute comprehensive web application security testing using Burp Suite's integrated toolset, including HTTP traffic interception and modification, request analysis and replay, automated vulnerability
 category: Security & Systems
 source: antigravity
-tags: [javascript, ai, workflow, document, security, vulnerability, aws]
+tags: [javascript, claude, ai, workflow, document, security, vulnerability, aws]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/burp-suite-testing
 ---
 

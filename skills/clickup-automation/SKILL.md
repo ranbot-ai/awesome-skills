@@ -3,7 +3,7 @@ name: clickup-automation
 description: Automate ClickUp project management including tasks, spaces, folders, lists, comments, and team operations via Rube MCP (Composio). Always search tools first for current schemas. 
 category: AI & Agents
 source: antigravity
-tags: [api, mcp, ai, automation, workflow]
+tags: [api, mcp, claude, ai, automation, workflow]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/clickup-automation
 ---
 

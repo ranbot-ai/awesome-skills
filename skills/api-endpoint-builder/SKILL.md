@@ -3,7 +3,7 @@ name: api-endpoint-builder
 description: Builds reviewable REST API endpoint scaffolds with validation, error handling, authentication, and documentation. Follows best practices for security and scalability. 
 category: Document Processing
 source: antigravity
-tags: [javascript, node, api, ai, template, design, document, security, rag]
+tags: [javascript, node, api, ai, agent, template, design, document, security, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/api-endpoint-builder
 ---
 

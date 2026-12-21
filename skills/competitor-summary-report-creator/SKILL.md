@@ -3,7 +3,7 @@ name: competitor-summary-report-creator
 description: Competitor Summary Report Creator. Use when working with competitor names or URLs and evidence to summarize. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/competitor-summary-report-creator
 ---
 

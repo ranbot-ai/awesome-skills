@@ -3,7 +3,7 @@ name: 10-andruia-skill-smith
 description: Usar para crear o mejorar una skill de Andru.ia: define entradas y resultados, redacta SKILL.md con ejemplos y límites, valida la estructura y prepara una PR. 
 category: Document Processing
 source: antigravity
-tags: [ai, template, document, security, cro]
+tags: [ai, agent, template, document, security, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/10-andruia-skill-smith
 ---
 

@@ -3,7 +3,7 @@ name: audit-skills
 description: Expert security auditor for AI Skills and Bundles. Performs non-intrusive static analysis to identify malicious patterns, data leaks, system stability risks, and obfuscated payloads across Windows, ma
 category: AI & Agents
 source: antigravity
-tags: [markdown, api, claude, ai, gpt, design, security, cro]
+tags: [markdown, api, claude, ai, agent, gpt, design, security, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/audit-skills
 ---
 

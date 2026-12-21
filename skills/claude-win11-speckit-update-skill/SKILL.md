@@ -3,7 +3,7 @@ name: claude-win11-speckit-update-skill
 description: Review updates to GitHub SpecKit on Windows 11 with PowerShell, preserving local templates and customizations 
 category: AI & Agents
 source: antigravity
-tags: [claude, ai, template]
+tags: [claude, ai, agent, template]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/claude-win11-speckit-update-skill
 ---
 

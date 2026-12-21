@@ -3,7 +3,7 @@ name: backlink-tracking-template-generator
 description: Backlink Tracking Template Generator. Use when working with tracking goal; existing rows optional. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, template, design, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, template, design, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/backlink-tracking-template-generator
 ---
 

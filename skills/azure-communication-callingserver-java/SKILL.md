@@ -3,7 +3,7 @@ name: azure-communication-callingserver-java
 description: ⚠️ DEPRECATED: This SDK has been renamed to Call Automation. For new projects, use azure-communication-callautomation instead. This skill is for maintaining legacy code only. 
 category: AI & Agents
 source: antigravity
-tags: [api, ai, automation, azure, rag]
+tags: [api, ai, automation, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-communication-callingserver-java
 ---
 

@@ -3,7 +3,7 @@ name: bash-scripting
 description: Bash scripting workflow for creating production-ready shell scripts with defensive patterns, error handling, and testing. 
 category: Document Processing
 source: antigravity
-tags: [ai, automation, workflow, template, design, document]
+tags: [ai, agent, automation, workflow, template, design, document]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bash-scripting
 ---
 

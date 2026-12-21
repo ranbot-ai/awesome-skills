@@ -3,7 +3,7 @@ name: ai-keyword-explainer
 description: AI Keyword Explainer. Use when working with keyword or phrase. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ai-keyword-explainer
 ---
 

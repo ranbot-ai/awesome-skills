@@ -3,7 +3,7 @@ name: basecamp-automation
 description: Automate Basecamp project management, to-dos, messages, people, and to-do list organization via Rube MCP (Composio). Always search tools first for current schemas. 
 category: Creative & Media
 source: antigravity
-tags: [markdown, api, mcp, ai, automation, workflow, cro]
+tags: [markdown, api, mcp, claude, ai, automation, workflow, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/basecamp-automation
 ---
 

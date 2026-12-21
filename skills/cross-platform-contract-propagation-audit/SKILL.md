@@ -3,7 +3,7 @@ name: cross-platform-contract-propagation-audit
 description: Use when auditing whether a field, enum, flag, or API contract propagates consistently across storage, services, clients, analytics, and tests. 
 category: Business & Marketing
 source: antigravity
-tags: [node, api, claude, ai, workflow, design, presentation, security, rag, cro]
+tags: [node, api, claude, ai, agent, workflow, design, presentation, security, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cross-platform-contract-propagation-audit
 ---
 

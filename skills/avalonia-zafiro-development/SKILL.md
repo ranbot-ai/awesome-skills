@@ -3,7 +3,7 @@ name: avalonia-zafiro-development
 description: Mandatory skills, conventions, and behavioral rules for Avalonia UI development using the Zafiro toolkit. 
 category: Development & Code Tools
 source: antigravity
-tags: [react, api, ai, rag, cro]
+tags: [react, api, ai, agent, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/avalonia-zafiro-development
 ---
 

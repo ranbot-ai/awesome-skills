@@ -3,7 +3,7 @@ name: apify-ecommerce
 description: Extract product data, prices, reviews, and seller information from any e-commerce platform using Apify's E-commerce Scraping Tool. 
 category: Development & Code Tools
 source: antigravity
-tags: [node, api, claude, ai, workflow, image, rag, cro]
+tags: [node, api, claude, ai, agent, workflow, image, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/apify-ecommerce
 ---
 

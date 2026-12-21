@@ -3,7 +3,7 @@ name: ai-schema-markup-generator
 description: Schema Markup Generator. Use when working with entity type or page facts and canonical page URL. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ai-schema-markup-generator
 ---
 

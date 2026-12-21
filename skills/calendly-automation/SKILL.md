@@ -3,7 +3,7 @@ name: calendly-automation
 description: Automate Calendly scheduling, event management, invitee tracking, availability checks, and organization administration via Rube MCP (Composio). Always search tools first for current schemas. 
 category: AI & Agents
 source: antigravity
-tags: [api, mcp, ai, automation, workflow]
+tags: [api, mcp, claude, ai, automation, workflow]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/calendly-automation
 ---
 

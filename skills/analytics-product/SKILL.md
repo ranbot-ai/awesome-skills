@@ -3,7 +3,7 @@ name: analytics-product
 description: Analytics de produto — PostHog, Mixpanel, eventos, funnels, cohorts, retencao, north star metric, OKRs e dashboards de produto. 
 category: Document Processing
 source: antigravity
-tags: [python, api, claude, ai, template, document]
+tags: [python, api, claude, ai, agent, template, document]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/analytics-product
 ---
 

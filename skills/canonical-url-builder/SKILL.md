@@ -3,7 +3,7 @@ name: canonical-url-builder
 description: Canonical URL Builder. Use when working with preferred page URL and duplicate URL variants. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/canonical-url-builder
 ---
 

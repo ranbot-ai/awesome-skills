@@ -3,7 +3,7 @@ name: api-security-best-practices
 description: Implement secure API design patterns including authentication, authorization, input validation, rate limiting, and protection against common API vulnerabilities 
 category: Security & Systems
 source: antigravity
-tags: [javascript, node, api, ai, design, document, security, prisma, rag, cro]
+tags: [javascript, node, api, ai, agent, design, document, security, prisma, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/api-security-best-practices
 ---
 

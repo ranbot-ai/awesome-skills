@@ -3,7 +3,7 @@ name: backlink-idea-generator
 description: Backlink Idea Generator. Use when working with site topic and target audience. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/backlink-idea-generator
 ---
 

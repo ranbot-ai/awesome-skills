@@ -3,7 +3,7 @@ name: asana-automation
 description: Automate Asana tasks via Rube MCP (Composio): tasks, projects, sections, teams, workspaces. Always search tools first for current schemas. 
 category: AI & Agents
 source: antigravity
-tags: [api, mcp, ai, automation, workflow]
+tags: [api, mcp, claude, ai, automation, workflow]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/asana-automation
 ---
 

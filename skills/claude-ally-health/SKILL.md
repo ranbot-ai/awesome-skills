@@ -3,7 +3,7 @@ name: claude-ally-health
 description: A health assistant skill for medical information analysis, symptom tracking, and wellness guidance. 
 category: Document Processing
 source: antigravity
-tags: [claude, ai, workflow, document]
+tags: [claude, ai, agent, workflow, document]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/claude-ally-health
 ---
 

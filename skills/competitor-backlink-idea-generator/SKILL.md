@@ -3,7 +3,7 @@ name: competitor-backlink-idea-generator
 description: Competitor Backlink Idea Generator. Use when working with your niche and competitor backlink examples or export. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/competitor-backlink-idea-generator
 ---
 

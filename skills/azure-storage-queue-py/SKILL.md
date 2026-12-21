@@ -3,7 +3,7 @@ name: azure-storage-queue-py
 description: Azure Queue Storage SDK for Python. Use for reliable message queuing, task distribution, and asynchronous processing. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, azure, rag]
+tags: [python, ai, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-storage-queue-py
 ---
 

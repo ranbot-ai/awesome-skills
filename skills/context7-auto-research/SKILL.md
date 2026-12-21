@@ -3,7 +3,7 @@ name: context7-auto-research
 description: Resolve a library in Context7 and retrieve documentation for the version used by the project. 
 category: Document Processing
 source: antigravity
-tags: [api, ai, workflow, document]
+tags: [api, ai, agent, workflow, document]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/context7-auto-research
 ---
 

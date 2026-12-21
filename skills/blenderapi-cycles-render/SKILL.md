@@ -3,7 +3,7 @@ name: blenderapi-cycles-render
 description: Render a Blender .blend scene with Cycles on a remote GPU through the BlenderAPI MCP server, with a quote and hard spend cap approved before any charge. 
 category: Development & Code Tools
 source: antigravity
-tags: [python, api, mcp, claude, ai, rag]
+tags: [python, api, mcp, claude, ai, agent, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blenderapi-cycles-render
 ---
 

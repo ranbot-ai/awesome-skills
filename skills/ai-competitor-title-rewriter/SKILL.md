@@ -3,7 +3,7 @@ name: ai-competitor-title-rewriter
 description: AI Competitor Title Rewriter. Use when working with competitor title and your page topic. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ai-competitor-title-rewriter
 ---
 

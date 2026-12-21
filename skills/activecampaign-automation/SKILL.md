@@ -3,7 +3,7 @@ name: activecampaign-automation
 description: Automate ActiveCampaign tasks via Rube MCP (Composio): manage contacts, tags, list subscriptions, automation enrollment, and tasks. Always search tools first for current schemas. 
 category: Business & Marketing
 source: antigravity
-tags: [api, mcp, ai, llm, automation, workflow, marketing]
+tags: [api, mcp, claude, ai, llm, automation, workflow, marketing]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/activecampaign-automation
 ---
 

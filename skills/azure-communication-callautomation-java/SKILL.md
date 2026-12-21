@@ -3,7 +3,7 @@ name: azure-communication-callautomation-java
 description: Build server-side call automation workflows including IVR systems, call routing, recording, and AI-powered interactions. 
 category: AI & Agents
 source: antigravity
-tags: [api, ai, llm, automation, workflow, azure, rag]
+tags: [api, ai, llm, automation, workflow, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-communication-callautomation-java
 ---
 

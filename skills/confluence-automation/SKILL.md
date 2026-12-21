@@ -3,7 +3,7 @@ name: confluence-automation
 description: Automate Confluence page creation, content search, space management, labels, and hierarchy navigation via Rube MCP (Composio). Always search tools first for current schemas. 
 category: Document Processing
 source: antigravity
-tags: [markdown, api, mcp, ai, automation, workflow, document, presentation, rag, cro]
+tags: [markdown, api, mcp, claude, ai, automation, workflow, document, presentation, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/confluence-automation
 ---
 

@@ -3,7 +3,7 @@ name: advogado-especialista
 description: Apoio a pesquisa juridica brasileira, organizacao de fatos e minutas, com verificacao em fontes oficiais e revisao profissional para casos concretos. 
 category: Document Processing
 source: antigravity
-tags: [claude, ai, document]
+tags: [claude, ai, agent, document]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/advogado-especialista
 ---
 

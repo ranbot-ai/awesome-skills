@@ -3,7 +3,7 @@ name: canva-automation
 description: Automate Canva tasks via Rube MCP (Composio): designs, exports, folders, brand templates, autofill. Always search tools first for current schemas. 
 category: Document Processing
 source: antigravity
-tags: [pdf, pptx, api, mcp, ai, automation, workflow, template, design, document]
+tags: [pdf, pptx, api, mcp, claude, ai, automation, workflow, template, design]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/canva-automation
 ---
 

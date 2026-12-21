@@ -3,7 +3,7 @@ name: astro
 description: Build content-focused websites with Astro — zero JS by default, islands architecture, multi-framework components, and Markdown/MDX support. 
 category: Document Processing
 source: antigravity
-tags: [javascript, typescript, react, nextjs, markdown, api, claude, ai, template, design]
+tags: [javascript, typescript, react, nextjs, markdown, api, claude, ai, agent, template]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/astro
 ---
 

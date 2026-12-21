@@ -3,7 +3,7 @@ name: content-creator
 description: Draft and review audience-specific content using supplied brand examples, local text diagnostics, and adaptable channel templates. 
 category: Document Processing
 source: antigravity
-tags: [python, markdown, ai, workflow, template, design, document, image, rag, seo]
+tags: [python, markdown, claude, ai, workflow, template, design, document, image, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/content-creator
 ---
 

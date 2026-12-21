@@ -3,7 +3,7 @@ name: business-website-setup
 description: Website page register: URL, title, meta description, search intent, NAP block, schema type, canonical, indexability and Core Web Vitals target. Use for site builds and SEO reviews. 
 category: Document Processing
 source: antigravity
-tags: [javascript, markdown, api, ai, workflow, template, design, document, presentation, image]
+tags: [javascript, markdown, api, ai, agent, workflow, template, design, document, presentation]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/business-website-setup
 ---
 

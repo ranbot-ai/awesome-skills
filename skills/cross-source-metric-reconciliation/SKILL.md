@@ -3,7 +3,7 @@ name: cross-source-metric-reconciliation
 description: Use when two systems report different values for the same business metric and you must decide which number to trust, explain the gap, and present one figure with its source and as-of time. 
 category: Document Processing
 source: antigravity
-tags: [api, mcp, ai, llm, design, document, spreadsheet, stripe, rag, cro]
+tags: [api, mcp, ai, agent, llm, design, document, spreadsheet, stripe, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cross-source-metric-reconciliation
 ---
 

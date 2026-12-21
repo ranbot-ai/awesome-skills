@@ -3,7 +3,7 @@ name: aws-cost-cleanup
 description: Automated cleanup of unused AWS resources to reduce costs 
 category: Document Processing
 source: antigravity
-tags: [python, ai, automation, workflow, document, aws, rag, cro]
+tags: [python, ai, agent, automation, workflow, document, aws, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/aws-cost-cleanup
 ---
 

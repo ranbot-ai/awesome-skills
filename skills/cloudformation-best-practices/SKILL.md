@@ -3,7 +3,7 @@ name: cloudformation-best-practices
 description: CloudFormation template optimization, nested stacks, drift detection, and production-ready patterns. Use when writing or reviewing CF templates. 
 category: AI & Agents
 source: antigravity
-tags: [ai, template, design, security, aws, cro]
+tags: [ai, agent, template, design, security, aws, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cloudformation-best-practices
 ---
 

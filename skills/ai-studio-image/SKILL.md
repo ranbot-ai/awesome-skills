@@ -3,7 +3,7 @@ name: ai-studio-image
 description: Geracao de imagens humanizadas via Google AI Studio (Gemini). Fotos realistas estilo influencer ou educacional com iluminacao natural e imperfeicoes sutis. 
 category: Document Processing
 source: antigravity
-tags: [python, api, claude, ai, workflow, template, document, image, cro]
+tags: [python, api, claude, ai, agent, workflow, template, document, image, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ai-studio-image
 ---
 

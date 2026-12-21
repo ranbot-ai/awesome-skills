@@ -3,7 +3,7 @@ name: antigravity-design-expert
 description: Core UI/UX engineering skill for building highly interactive, spatial, weightless, and glassmorphism-based web interfaces using GSAP and 3D CSS. 
 category: Creative & Media
 source: antigravity
-tags: [react, ai, design, presentation, tailwind, cro]
+tags: [react, ai, agent, design, presentation, tailwind, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/antigravity-design-expert
 ---
 

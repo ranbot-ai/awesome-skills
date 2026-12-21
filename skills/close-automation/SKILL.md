@@ -3,7 +3,7 @@ name: close-automation
 description: Automate Close CRM tasks via Rube MCP (Composio): create leads, manage calls/SMS, handle tasks, and track notes. Always search tools first for current schemas. 
 category: AI & Agents
 source: antigravity
-tags: [api, mcp, ai, automation, workflow]
+tags: [api, mcp, claude, ai, automation, workflow]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/close-automation
 ---
 

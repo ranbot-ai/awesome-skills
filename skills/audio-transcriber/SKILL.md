@@ -3,7 +3,7 @@ name: audio-transcriber
 description: Transform audio recordings into professional Markdown documentation with intelligent summaries using LLM integration 
 category: Document Processing
 source: antigravity
-tags: [python, markdown, claude, ai, llm, document]
+tags: [python, markdown, claude, ai, agent, llm, document]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/audio-transcriber
 ---
 

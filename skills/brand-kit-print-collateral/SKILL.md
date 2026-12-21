@@ -3,17 +3,15 @@ name: brand-kit-print-collateral
 description: Print collateral spec: item, finished/trim size and artwork size including bleed, bleed, colour mode, stock and GSM, finish, safe margin, print method, quantity and unit cost. Use for cards and letter
 category: Document Processing
 source: antigravity
-tags: [pdf, markdown, ai, workflow, template, design, document, spreadsheet, presentation, image]
+tags: [pdf, markdown, ai, agent, workflow, template, design, document, spreadsheet, presentation]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/brand-kit-print-collateral
 ---
 
 
 # Brand Kit & Print Collateral
-
 **What it is:** the printed identity set - letterhead, visiting card, employee ID card, folder, invoice, quotation and the email signature block - specified to the point where any printer can produce it.
 
 ## Overview
-
 Works out the smallest useful collateral set for the business in front of it, then builds it
 only when asked. The default output is a short recommendation, not a set of layout files.
 The collateral register - CSV, SQL DDL, JSON Schema, Notion mapping - is produced on
@@ -43,7 +41,6 @@ Do not use it before an approved mark exists. Collateral built with no approved 
 rewrite later; route to `logo-image-design` first and note the dependency.
 
 ## How It Works
-
 Follow the shared execution contract. The module-specific rules below define only domain fields, decisions, calculations, and safety constraints.
 
 ### Step 1 - Identify intent
@@ -107,4 +104,4 @@ Build an already requested artifact without asking again. For advice-only reques
 letterhead, a 55x90mm visiting card, an employee card sized to the supplier's confirmed template in the same family, and a
 single-page email signature. Each specified with trim, bleed, colour mode, stock and
 finish stated once, plus a PDF proof and a print-ready export with crop marks. Build the
-envelope and folder only wh
+envelope and folder only when 

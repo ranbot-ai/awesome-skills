@@ -3,7 +3,7 @@ name: amazon-alexa
 description: Integracao completa com Amazon Alexa para criar skills de voz inteligentes, transformar Alexa em assistente com Claude como cerebro (projeto Auri) e integrar com AWS ecosystem (Lambda, DynamoDB, Polly
 category: AI & Agents
 source: antigravity
-tags: [claude, ai, aws]
+tags: [claude, ai, agent, aws]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/amazon-alexa
 ---
 

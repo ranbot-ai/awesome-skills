@@ -3,7 +3,7 @@ name: broken-authentication
 description: Identify and exploit authentication and session management vulnerabilities in web applications. Broken authentication consistently ranks in the OWASP Top 10 and can lead to account takeover, identity 
 category: Security & Systems
 source: antigravity
-tags: [python, api, ai, agent, llm, workflow, document, security, vulnerability, cro]
+tags: [python, api, claude, ai, agent, llm, workflow, document, security, vulnerability]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/broken-authentication
 ---
 

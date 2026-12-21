@@ -3,7 +3,7 @@ name: cred-omega
 description: CISO operacional enterprise para gestao total de credenciais e segredos. 
 category: Document Processing
 source: antigravity
-tags: [api, claude, ai, document, security, rag]
+tags: [api, claude, ai, agent, document, security, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cred-omega
 ---
 

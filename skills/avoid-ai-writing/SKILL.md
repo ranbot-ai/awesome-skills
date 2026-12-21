@@ -3,7 +3,7 @@ name: avoid-ai-writing
 description: Audit and rewrite prose for repetitive, vague, or formulaic wording while preserving meaning, evidence, and the writer's voice. 
 category: Document Processing
 source: antigravity
-tags: [api, ai, workflow, template, document, rag, marketing]
+tags: [api, ai, agent, workflow, template, document, rag, marketing]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/avoid-ai-writing
 ---
 

@@ -3,7 +3,7 @@ name: alpha-vantage
 description: Access 20+ years of global financial data: equities, options, forex, crypto, commodities, economic indicators, and 50+ technical indicators. 
 category: Document Processing
 source: antigravity
-tags: [python, api, ai, document]
+tags: [python, api, ai, agent, document]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/alpha-vantage
 ---
 

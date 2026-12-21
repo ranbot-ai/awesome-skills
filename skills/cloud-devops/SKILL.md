@@ -3,7 +3,7 @@ name: cloud-devops
 description: Cloud infrastructure and DevOps workflow covering AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, monitoring, and cloud-native development. 
 category: Security & Systems
 source: antigravity
-tags: [ai, automation, workflow, template, design, document, image, security, pentest, docker]
+tags: [ai, agent, automation, workflow, template, design, document, image, security, pentest]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cloud-devops
 ---
 

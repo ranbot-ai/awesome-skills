@@ -3,7 +3,7 @@ name: awt-e2e-testing
 description: Specify and verify a browser scenario for a configured AI Watch Tester or Playwright runner. 
 category: Development & Code Tools
 source: antigravity
-tags: [ai, workflow]
+tags: [ai, agent, workflow]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/awt-e2e-testing
 ---
 

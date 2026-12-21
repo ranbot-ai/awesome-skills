@@ -3,7 +3,7 @@ name: apify-ultimate-scraper
 description: Use when asked to scrape public posts, reviews or listings via Apify. Select an Actor, check its schema and costs, then run an approved extraction and export CSV or JSON. 
 category: Document Processing
 source: antigravity
-tags: [node, api, ai, workflow, document, spreadsheet, rag, cro]
+tags: [node, api, ai, agent, workflow, document, spreadsheet, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/apify-ultimate-scraper
 ---
 

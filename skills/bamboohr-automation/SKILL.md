@@ -3,7 +3,7 @@ name: bamboohr-automation
 description: Automate BambooHR tasks via Rube MCP (Composio): employees, time-off, benefits, dependents, employee updates. Always search tools first for current schemas. 
 category: AI & Agents
 source: antigravity
-tags: [api, mcp, ai, automation, workflow, security, rag]
+tags: [api, mcp, claude, ai, automation, workflow, security, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bamboohr-automation
 ---
 

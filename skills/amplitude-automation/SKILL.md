@@ -3,7 +3,7 @@ name: amplitude-automation
 description: Automate Amplitude tasks via Rube MCP (Composio): events, user activity, cohorts, user identification. Always search tools first for current schemas. 
 category: AI & Agents
 source: antigravity
-tags: [api, mcp, ai, automation, workflow, cro]
+tags: [api, mcp, claude, ai, automation, workflow, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/amplitude-automation
 ---
 

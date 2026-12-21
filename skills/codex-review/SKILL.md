@@ -3,7 +3,7 @@ name: codex-review
 description: Review a concrete code change for reproducible defects and prepare an evidence-based changelog entry. 
 category: Development & Code Tools
 source: antigravity
-tags: [ai, workflow]
+tags: [ai, agent, workflow]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/codex-review
 ---
 

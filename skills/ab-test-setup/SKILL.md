@@ -3,7 +3,7 @@ name: ab-test-setup
 description: Use when designing an A/B or split test: define the hypothesis, control and variants, estimate sample size, verify tracking, and predeclare metrics and stopping rules. 
 category: Document Processing
 source: antigravity
-tags: [python, ai, design, document, cro]
+tags: [python, ai, design, document, cro, marketing]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ab-test-setup
 ---
 

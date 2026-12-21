@@ -3,7 +3,7 @@ name: android-dev
 description: Production-grade Android app development guide covering native (Kotlin/Java), cross-platform (Flutter, RN, KMM), and hybrid architectures. 
 category: Document Processing
 source: antigravity
-tags: [api, ai, design, document, security, cro]
+tags: [api, ai, agent, design, document, security, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/android-dev
 ---
 

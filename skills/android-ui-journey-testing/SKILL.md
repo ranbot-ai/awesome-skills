@@ -3,7 +3,7 @@ name: android-ui-journey-testing
 description: XML-specified Android UI journey testing, interactive step execution, assertion verification, and JSON outcome reporting. 
 category: Document Processing
 source: antigravity
-tags: [node, claude, ai, automation, workflow, template, design, document, image, cro]
+tags: [node, claude, ai, agent, automation, workflow, template, design, document, image]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/android-ui-journey-testing
 ---
 

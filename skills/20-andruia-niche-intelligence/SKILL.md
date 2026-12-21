@@ -3,7 +3,7 @@ name: 20-andruia-niche-intelligence
 description: Usar tras definir el sector de un proyecto: prepara un dossier en español con contexto, normas aplicables, patrones UX y riesgos, distinguiendo fuentes verificadas de hipótesis. 
 category: Creative & Media
 source: antigravity
-tags: [ai]
+tags: [ai, agent]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/20-andruia-niche-intelligence
 ---
 

@@ -3,7 +3,7 @@ name: airtable-automation
 description: Automate Airtable tasks via Rube MCP (Composio): records, bases, tables, fields, views. Always search tools first for current schemas. 
 category: Business & Marketing
 source: antigravity
-tags: [api, mcp, ai, automation, workflow, cro]
+tags: [api, mcp, claude, ai, automation, workflow, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/airtable-automation
 ---
 

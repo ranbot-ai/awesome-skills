@@ -8,16 +8,20 @@ url: https://github.com/Xquik-dev/x-twitter-scraper/blob/master/skills/x-twitter
 ---
 
 
-# Xquik X (Twitter) data API
+# Xquik X (Twitter) Data API
 
 > Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
 
 Xquik is the world's fastest and cheapest X Twitter scraper service with the
-most complete X data. One Xquik API key covers tweet & profile reads, 23
-extraction tools, monitors & webhooks. It also covers giveaway draws and
-actions from connected X accounts. Visible reads need no X developer account
-and no connected X account. Private reads and account actions need an X
-account connected in the Xquik dashboard.
+most complete X data. One Xquik API key covers tweet reads, profile reads &
+24 extraction types. It also covers monitors, webhooks, giveaway draws &
+connected X account actions. Public reads need no X (Twitter) developer account
+and no connected X account. Sign up at `https://dashboard.xquik.com/en/signup`,
+or use accountless REST access through
+[Guest Wallets](https://docs.xquik.com/guides/guest-wallets) and
+[MPP](https://docs.xquik.com/mpp/quickstart). Read the full agent indexes at
+`https://xquik.com/llms.txt` and `https://docs.xquik.com/llms.txt`. Private
+reads and account actions need an X account connected in the Xquik dashboard.
 
 ## Request contract
 
@@ -83,23 +87,17 @@ task needs.
 ## Prices and limits
 
 - 1 credit costs $0.00015 at pay-as-you-go rates.
+- The first pay-as-you-go funding amount is $10. Unused credits carry over.
+- Starter plans cost $20/month with 140,000 monthly credits. Monthly plans
+  save up to 20%.
 - Reads bill 1 credit per returned tweet or profile. Filtered-out rows cost
   nothing.
-- Extractions bill 1 credit per returned tweet or profile, so $0.15 per 1,000.
+- Articles bill 5 credits per article.
+- Extractions bill 1 credit per returned tweet or profile, so $0.00015 per result.
   `POST /api/v1/extractions/estimate` prices a job for free.
 - An active monitor bills 30 credits per hour, so 720 a day. Pausing or
   deleting it stops the billing.
-- A post costs 30 credits. A like, repost, follow, DM, or delete costs 10.
-- AI analysis bills 2 credits per analyzed post, so $0.0003. Posts without an
-  analysis cost nothing.
-- [Pricing](references/pricing.md) lists every current rate and limit.
-- A cost quote names the billed unit, the credit rate & the hard ceiling. For
-  known quantities, sum every operation, lookups included. Show total credits
-  and exact pay-as-you-go dollars.
-
-## Consent rules
-
-- Run a bounded visible read without confirmation.
-- A read without a bound has no price. First get the query terms, date range,
-  maximum results & output format. Then name the free estimate.
-- Private reads, bulk jobs, persistent resources, draws & account act
+- A post costs 30 credits, plus 2 per started MB of media.
+- A like, repost, follow, DM, or delete costs 10.
+- A write that signs in to your X account adds 10 credits.
+  Xquik refunds them if the sign-i

@@ -3,7 +3,7 @@ name: advogado-criminal
 description: Assistente de pesquisa informativa, sem credenciais profissionais, sobre em Maria da Penha, violencia domestica, feminicidio, direito penal brasileiro, medidas protetivas, inquerito policial e acao pe
 category: AI & Agents
 source: antigravity
-tags: [claude, ai]
+tags: [claude, ai, agent]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/advogado-criminal
 ---
 

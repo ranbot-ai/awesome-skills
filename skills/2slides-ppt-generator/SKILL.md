@@ -3,7 +3,7 @@ name: 2slides-ppt-generator
 description: AI-powered presentation generation via the 2slides API — create slides from text, match a reference image style, summarize documents into decks, add AI voice narration, and export pages/audio. Use w
 category: Document Processing
 source: antigravity
-tags: [python, pdf, api, claude, ai, design, document, presentation, image, security]
+tags: [python, pdf, api, claude, ai, agent, design, document, presentation, image]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/2slides-ppt-generator
 ---
 

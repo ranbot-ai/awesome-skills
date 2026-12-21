@@ -3,7 +3,7 @@ name: apify-actor-development
 description: Create, modify and validate Apify Actors with scoped inputs, storage schemas, runtime logic and deployment review. 
 category: Document Processing
 source: antigravity
-tags: [python, javascript, typescript, node, api, mcp, ai, llm, automation, workflow]
+tags: [python, javascript, typescript, node, api, mcp, ai, agent, llm, automation]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/apify-actor-development
 ---
 

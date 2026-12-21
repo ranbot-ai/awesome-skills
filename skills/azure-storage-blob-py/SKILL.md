@@ -3,7 +3,7 @@ name: azure-storage-blob-py
 description: Azure Blob Storage SDK for Python. Use for uploading, downloading, listing blobs, managing containers, and blob lifecycle. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, workflow, azure, rag]
+tags: [python, ai, workflow, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-storage-blob-py
 ---
 

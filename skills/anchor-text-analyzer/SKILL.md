@@ -3,7 +3,7 @@ name: anchor-text-analyzer
 description: Anchor Text Analyzer. Use when working with links with anchor text and destinations. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, image, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, image, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/anchor-text-analyzer
 ---
 

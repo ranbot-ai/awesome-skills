@@ -3,7 +3,7 @@ name: aegisops-ai
 description: Autonomous DevSecOps & FinOps Guardrails. Guide to reviewing Linux kernel patches, Terraform cost changes and Kubernetes policy with a separately reviewed upstream tool and configured model. 
 category: AI & Agents
 source: antigravity
-tags: [python, api, ai, document, security, kubernetes, rag, cro]
+tags: [python, api, ai, agent, document, security, kubernetes, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/aegisops-ai
 ---
 

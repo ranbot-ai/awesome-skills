@@ -3,7 +3,7 @@ name: active-directory-attacks
 description: Assess Active Directory attack paths using scoped configuration review and controlled synthetic lab validation; identify prerequisites, evidence and mitigations. 
 category: Security & Systems
 source: antigravity
-tags: [ai, llm, workflow, template, document, security, vulnerability, cro]
+tags: [ai, agent, llm, workflow, template, document, security, vulnerability, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/active-directory-attacks
 ---
 

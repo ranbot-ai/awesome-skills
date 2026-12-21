@@ -3,7 +3,7 @@ name: bun-development
 description: Fast, modern JavaScript/TypeScript development with the Bun runtime, inspired by [oven-sh/bun](https://github.com/oven-sh/bun). 
 category: Development & Code Tools
 source: antigravity
-tags: [javascript, typescript, node, ai]
+tags: [javascript, typescript, node, ai, agent]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bun-development
 ---
 

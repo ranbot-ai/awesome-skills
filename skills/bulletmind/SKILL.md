@@ -3,7 +3,7 @@ name: bulletmind
 description: Convert input into clean, structured, hierarchical bullet points for summarization, note-taking, and structured thinking. 
 category: Creative & Media
 source: antigravity
-tags: [claude, ai, workflow, template, rag]
+tags: [claude, ai, agent, workflow, template, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bulletmind
 ---
 

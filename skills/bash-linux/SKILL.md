@@ -3,7 +3,7 @@ name: bash-linux
 description: Bash/Linux terminal patterns. Critical commands, piping, error handling, scripting. Use when working on macOS or Linux systems. 
 category: Creative & Media
 source: antigravity
-tags: [node, api, ai, template]
+tags: [node, api, ai, agent, template]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bash-linux
 ---
 

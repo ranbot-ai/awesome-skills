@@ -3,7 +3,7 @@ name: code-review-checklist
 description: Comprehensive checklist for conducting thorough code reviews covering functionality, security, performance, and maintainability 
 category: Document Processing
 source: antigravity
-tags: [javascript, markdown, api, ai, template, document, security, stripe, rag, cro]
+tags: [javascript, markdown, api, ai, agent, template, document, security, stripe, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/code-review-checklist
 ---
 

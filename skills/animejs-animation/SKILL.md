@@ -3,7 +3,7 @@ name: animejs-animation
 description: Advanced JavaScript animation library skill for creating complex, high-performance web animations. 
 category: Document Processing
 source: antigravity
-tags: [javascript, api, ai, workflow, design, document, image, rag, cro]
+tags: [javascript, api, ai, agent, workflow, design, document, image, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/animejs-animation
 ---
 

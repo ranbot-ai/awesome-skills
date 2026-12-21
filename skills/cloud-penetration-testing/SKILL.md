@@ -3,7 +3,7 @@ name: cloud-penetration-testing
 description: Conduct comprehensive security assessments of cloud infrastructure across Microsoft Azure, Amazon Web Services (AWS), and Google Cloud Platform (GCP). 
 category: Security & Systems
 source: antigravity
-tags: [api, ai, automation, workflow, document, security, aws, gcp, azure, rag]
+tags: [api, ai, agent, automation, workflow, document, security, aws, gcp, azure]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cloud-penetration-testing
 ---
 

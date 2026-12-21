@@ -3,7 +3,7 @@ name: convertkit-automation
 description: Automate ConvertKit (Kit) tasks via Rube MCP (Composio): manage subscribers, tags, broadcasts, and broadcast stats. Always search tools first for current schemas. 
 category: Business & Marketing
 source: antigravity
-tags: [api, mcp, ai, automation, workflow, marketing]
+tags: [api, mcp, claude, ai, automation, workflow, marketing]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/convertkit-automation
 ---
 

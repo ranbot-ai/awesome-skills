@@ -3,7 +3,7 @@ name: bounce-rate-estimator
 description: Bounce Rate Estimator. Use when working with sessions and bounced sessions, or sessions and engaged sessions with metric definition. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, design, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, design, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bounce-rate-estimator
 ---
 

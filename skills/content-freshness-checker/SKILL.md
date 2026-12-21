@@ -3,7 +3,7 @@ name: content-freshness-checker
 description: Content Freshness Checker. Use when working with content and known publication or update date if available. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/content-freshness-checker
 ---
 

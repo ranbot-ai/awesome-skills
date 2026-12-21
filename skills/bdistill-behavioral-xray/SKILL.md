@@ -3,7 +3,7 @@ name: bdistill-behavioral-xray
 description: X-ray any AI model's behavioral patterns — refusal boundaries, hallucination tendencies, reasoning style, formatting defaults. No API key needed. 
 category: Document Processing
 source: antigravity
-tags: [api, mcp, claude, ai, workflow, design, document, cro]
+tags: [api, mcp, claude, ai, agent, workflow, design, document, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bdistill-behavioral-xray
 ---
 

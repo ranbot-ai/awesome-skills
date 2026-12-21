@@ -3,7 +3,7 @@ name: container-security-hardening
 description: Harden Docker/container images and runtime deployments with secure base images, non-root users, CVE scanning, SBOM/signing, seccomp/AppArmor, and Kubernetes pod security controls. Use for Dockerfile s
 category: Security & Systems
 source: antigravity
-tags: [api, ai, document, image, security, docker, kubernetes]
+tags: [api, ai, agent, document, image, security, docker, kubernetes]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/container-security-hardening
 ---
 

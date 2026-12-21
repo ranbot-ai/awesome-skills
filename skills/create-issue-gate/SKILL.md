@@ -3,7 +3,7 @@ name: create-issue-gate
 description: Use when starting a new implementation task and an issue must be created with strict acceptance criteria gating before execution. 
 category: AI & Agents
 source: antigravity
-tags: [ai, workflow, template]
+tags: [ai, agent, workflow, template]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/create-issue-gate
 ---
 

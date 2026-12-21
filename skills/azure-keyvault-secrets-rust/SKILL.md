@@ -3,7 +3,7 @@ name: azure-keyvault-secrets-rust
 description: Azure Key Vault Secrets SDK for Rust. Use for storing and retrieving secrets, passwords, and API keys. Triggers: "keyvault secrets rust", "SecretClient rust", "get secret rust", "set secret rust". 
 category: Development & Code Tools
 source: antigravity
-tags: [api, ai, security, azure, rag]
+tags: [api, ai, security, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-keyvault-secrets-rust
 ---
 

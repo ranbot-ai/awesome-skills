@@ -3,7 +3,7 @@ name: azure-search-documents-ts
 description: Build search applications with vector, hybrid, and semantic search capabilities. 
 category: Document Processing
 source: antigravity
-tags: [typescript, ai, workflow, document, security, azure, rag]
+tags: [typescript, ai, workflow, document, security, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-search-documents-ts
 ---
 

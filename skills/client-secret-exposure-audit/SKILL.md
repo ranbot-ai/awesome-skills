@@ -3,7 +3,7 @@ name: client-secret-exposure-audit
 description: Audit a deployed web app for secrets exposed to the browser: hardcoded API keys/tokens in JS, secrets in HTML meta/attributes/comments, publicly reachable source/config/deploy files, and header/CORS m
 category: Security & Systems
 source: antigravity
-tags: [javascript, markdown, api, claude, ai, workflow, design, security, vulnerability, stripe]
+tags: [javascript, markdown, api, claude, ai, agent, workflow, design, security, vulnerability]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/client-secret-exposure-audit
 ---
 

@@ -3,7 +3,7 @@ name: claude-monitor
 description: Monitor de performance do Claude Code e sistema local. Diagnostica lentidao, mede CPU/RAM/disco, verifica API latency e gera relatorios de saude do sistema. 
 category: AI & Agents
 source: antigravity
-tags: [python, api, claude, ai]
+tags: [python, api, claude, ai, agent]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/claude-monitor
 ---
 

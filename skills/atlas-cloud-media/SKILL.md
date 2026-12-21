@@ -3,7 +3,7 @@ name: atlas-cloud-media
 description: Generate Atlas Cloud images and videos through its asynchronous media API with schema-first model selection and credential-safe polling. 
 category: AI & Agents
 source: antigravity
-tags: [api, claude, ai, workflow, image, security, aws, cro]
+tags: [api, claude, ai, agent, workflow, image, security, aws, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/atlas-cloud-media
 ---
 

@@ -3,7 +3,7 @@ name: codebase-audit-pre-push
 description: Deep audit before GitHub push: removes junk files, dead code, security holes, and optimization issues. Checks every file line-by-line for production readiness. 
 category: Document Processing
 source: antigravity
-tags: [javascript, typescript, node, api, ai, design, document, image, security, rag]
+tags: [javascript, typescript, node, api, ai, agent, design, document, image, security]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/codebase-audit-pre-push
 ---
 

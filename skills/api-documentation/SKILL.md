@@ -3,7 +3,7 @@ name: api-documentation
 description: API documentation workflow for generating OpenAPI specs, creating developer guides, and maintaining comprehensive API documentation. 
 category: Document Processing
 source: antigravity
-tags: [api, ai, workflow, template, design, document, security]
+tags: [api, ai, agent, workflow, template, design, document, security]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/api-documentation
 ---
 

@@ -3,7 +3,7 @@ name: core-components
 description: Adapt an existing project component library and design tokens to a UI change; inspect real exports, preserve native behavior, and verify accessibility. 
 category: Document Processing
 source: antigravity
-tags: [react, node, api, ai, design, document, image]
+tags: [react, node, api, claude, ai, design, document, image]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/core-components
 ---
 

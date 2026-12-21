@@ -3,7 +3,7 @@ name: api-documentation-generator
 description: Generate comprehensive, developer-friendly API documentation from code, including endpoints, parameters, examples, and best practices 
 category: Document Processing
 source: antigravity
-tags: [python, javascript, typescript, markdown, api, ai, design, document, security, rag]
+tags: [python, javascript, typescript, markdown, api, ai, agent, design, document, security]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/api-documentation-generator
 ---
 

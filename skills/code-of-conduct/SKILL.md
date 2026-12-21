@@ -3,7 +3,7 @@ name: code-of-conduct
 description: Build a human-reviewed conduct register after context-first intake. Use when an SME needs policy acknowledgements, complaint handling, and breach follow-up. 
 category: Document Processing
 source: antigravity
-tags: [pdf, markdown, ai, workflow, template, design, document, spreadsheet, presentation, security]
+tags: [pdf, markdown, ai, agent, workflow, template, design, document, spreadsheet, presentation]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/code-of-conduct
 ---
 

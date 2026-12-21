@@ -3,7 +3,7 @@ name: competitor-gap-analyzer
 description: Competitor Gap Analyzer. Use when working with your offering and at least one competitor profile. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/competitor-gap-analyzer
 ---
 

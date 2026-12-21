@@ -3,7 +3,7 @@ name: codebase-to-wordpress-converter
 description: Expert skill for converting any codebase (React/HTML/Next.js) into a pixel-perfect, SEO-optimized, and dynamic WordPress theme. 
 category: Document Processing
 source: antigravity
-tags: [react, ai, template, design, document, image, security, tailwind, aws, seo]
+tags: [react, ai, agent, template, design, document, image, security, tailwind, aws]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/codebase-to-wordpress-converter
 ---
 

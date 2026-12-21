@@ -3,7 +3,7 @@ name: azure-keyvault-keys-rust
 description: Azure Key Vault Keys SDK for Rust. Use for creating, managing, and using cryptographic keys. Triggers: "keyvault keys rust", "KeyClient rust", "create key rust", "encrypt rust", "sign rust". 
 category: Development & Code Tools
 source: antigravity
-tags: [api, ai, security, azure, rag]
+tags: [api, ai, security, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-keyvault-keys-rust
 ---
 

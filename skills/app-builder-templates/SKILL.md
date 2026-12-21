@@ -3,7 +3,7 @@ name: templates
 description: Project scaffolding templates for new applications. Use when creating new projects from scratch. Contains 13 templates for various tech stacks. 
 category: Creative & Media
 source: antigravity
-tags: [python, react, node, nextjs, api, ai, template, prisma, stripe, cro]
+tags: [python, react, node, nextjs, api, ai, agent, template, prisma, stripe]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/app-builder/templates
 ---
 

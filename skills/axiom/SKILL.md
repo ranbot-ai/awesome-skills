@@ -3,7 +3,7 @@ name: axiom
 description: First-principles assumption auditor. Classifies each hidden assumption (fact / convention / belief / interest-driven), ranks by fragility × impact, and rebuilds conclusions from verified premises. Bi
 category: AI & Agents
 source: antigravity
-tags: [ai, aws, rag, cro]
+tags: [ai, agent, aws, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/axiom
 ---
 

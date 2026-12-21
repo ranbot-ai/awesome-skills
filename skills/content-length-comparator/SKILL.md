@@ -3,7 +3,7 @@ name: content-length-comparator
 description: Content Length Comparator. Use when working with two or more labeled text samples. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/content-length-comparator
 ---
 

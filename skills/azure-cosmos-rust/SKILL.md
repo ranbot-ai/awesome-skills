@@ -3,7 +3,7 @@ name: azure-cosmos-rust
 description: Azure Cosmos DB SDK for Rust (NoSQL API). Use for document CRUD, queries, containers, and globally distributed data. 
 category: Document Processing
 source: antigravity
-tags: [api, ai, workflow, document, azure, rag]
+tags: [api, ai, workflow, document, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-cosmos-rust
 ---
 

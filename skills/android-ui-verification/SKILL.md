@@ -3,7 +3,7 @@ name: android_ui_verification
 description: Automated end-to-end UI testing and verification on an Android Emulator using ADB. 
 category: AI & Agents
 source: antigravity
-tags: [react, ai, workflow, document, cro]
+tags: [react, ai, agent, workflow, document, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/android_ui_verification
 ---
 

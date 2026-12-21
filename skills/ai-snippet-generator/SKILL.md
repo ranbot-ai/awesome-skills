@@ -3,7 +3,7 @@ name: ai-snippet-generator
 description: AI Snippet Generator. Use when working with question and supporting source text. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ai-snippet-generator
 ---
 

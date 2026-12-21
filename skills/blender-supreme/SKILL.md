@@ -3,7 +3,7 @@ name: blender-supreme
 description: Coordinate Blender modeling, rigging, rendering and export with bpy or Blender MCP. Route tasks to local specialists and check evaluated mesh dimensions before delivery. 
 category: Document Processing
 source: antigravity
-tags: [python, api, mcp, ai, workflow, document, image, cro]
+tags: [python, api, mcp, ai, agent, workflow, document, image, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-supreme
 ---
 

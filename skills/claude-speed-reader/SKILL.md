@@ -3,7 +3,7 @@ name: claude-speed-reader
 description: -Speed read Claude's responses at 600+ WPM using RSVP with Spritz-style ORP highlighting 
 category: Document Processing
 source: antigravity
-tags: [claude, ai, template, document, presentation]
+tags: [claude, ai, agent, template, document, presentation]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/claude-speed-reader
 ---
 

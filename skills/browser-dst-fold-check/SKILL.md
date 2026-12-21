@@ -3,7 +3,7 @@ name: browser-dst-fold-check
 description: Check whether a browser agenda distinguishes two bookings in the repeated hour when daylight saving time ends. Use when the same local time appears twice or a slot seems missing. 
 category: Document Processing
 source: antigravity
-tags: [javascript, api, ai, automation, design, document, rag]
+tags: [javascript, api, ai, agent, automation, design, document, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/browser-dst-fold-check
 ---
 

@@ -3,7 +3,7 @@ name: blender-medical-animation
 description: Create educational 3D anatomy animations in Blender with Python, including exploded views, tracked labels, anatomical mesh checks and verified FFmpeg exports. 
 category: AI & Agents
 source: antigravity
-tags: [python, ai, workflow, template, design, image, rag, cro]
+tags: [python, ai, agent, workflow, template, design, image, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blender-medical-animation
 ---
 

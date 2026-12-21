@@ -3,7 +3,7 @@ name: 00-andruia-consultant
 description: Usar al iniciar o mejorar un proyecto de IA: diagnostica código y restricciones, propone skills existentes y redacta tareas y un plan de implementación en español. 
 category: Document Processing
 source: antigravity
-tags: [api, agent, workflow, document, cro]
+tags: [api, ai, agent, workflow, document, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/00-andruia-consultant
 ---
 

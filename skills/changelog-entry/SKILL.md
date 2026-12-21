@@ -3,7 +3,7 @@ name: changelog-entry
 description: Generate a properly formatted CHANGELOG.md entry in Keep a Changelog format from a commit range or PR. Groups changes into Added/Changed/Deprecated/Removed/Fixed/Security categories and outputs a read
 category: Security & Systems
 source: antigravity
-tags: [markdown, api, claude, ai, workflow, document, security, vulnerability, marketing]
+tags: [markdown, api, claude, ai, agent, workflow, document, security, vulnerability, marketing]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/changelog-entry
 ---
 

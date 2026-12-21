@@ -3,7 +3,7 @@ name: coda-automation
 description: Automate Coda tasks via Rube MCP (Composio): manage docs, pages, tables, rows, formulas, permissions, and publishing. Always search tools first for current schemas. 
 category: Document Processing
 source: antigravity
-tags: [markdown, api, mcp, ai, automation, workflow, document]
+tags: [markdown, api, mcp, claude, ai, automation, workflow, document]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/coda-automation
 ---
 

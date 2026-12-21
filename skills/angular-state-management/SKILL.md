@@ -3,7 +3,7 @@ name: angular-state-management
 description: Master modern Angular state management with Signals, NgRx, and RxJS. Use when setting up global state, managing component stores, choosing between state solutions, or migrating from legacy patterns. 
 category: AI & Agents
 source: antigravity
-tags: [react, ai]
+tags: [react, ai, agent]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/angular-state-management
 ---
 

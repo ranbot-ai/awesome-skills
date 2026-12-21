@@ -3,7 +3,7 @@ name: accounting-software-selection
 description: Scores shortlisted accounting packages against 57 evidence-backed fields, emitted as CSV, SQL, JSON Schema or Notion on request. Use for choosing accounting software. 
 category: Document Processing
 source: antigravity
-tags: [xlsx, api, ai, automation, workflow, template, document, spreadsheet, security, rag]
+tags: [xlsx, api, ai, agent, automation, workflow, template, document, spreadsheet, security]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/accounting-software-selection
 ---
 

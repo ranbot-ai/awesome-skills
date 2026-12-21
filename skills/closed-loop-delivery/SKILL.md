@@ -3,7 +3,7 @@ name: closed-loop-delivery
 description: Use when a coding task must be completed against explicit acceptance criteria with minimal user re-intervention across implementation, review feedback, deployment, and runtime verification. 
 category: AI & Agents
 source: antigravity
-tags: [api, ai, workflow, security, cro]
+tags: [api, ai, agent, workflow, security, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/closed-loop-delivery
 ---
 

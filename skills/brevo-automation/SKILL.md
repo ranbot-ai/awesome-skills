@@ -3,7 +3,7 @@ name: brevo-automation
 description: Automate Brevo (formerly Sendinblue) email marketing operations through Composio's Brevo toolkit via Rube MCP. 
 category: Business & Marketing
 source: antigravity
-tags: [api, mcp, ai, automation, workflow, template, marketing]
+tags: [api, mcp, claude, ai, automation, workflow, template, marketing]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/brevo-automation
 ---
 

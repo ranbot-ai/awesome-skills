@@ -1,9 +1,9 @@
 ---
 name: bevy-ecs-expert
 description: Master Bevy's Entity Component System (ECS) in Rust, covering Systems, Queries, Resources, and parallel scheduling. 
-category: AI & Agents
+category: Creative & Media
 source: antigravity
-tags: [api, ai, design, image, rag]
+tags: [api, ai, agent, design, image, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/bevy-ecs-expert
 ---
 

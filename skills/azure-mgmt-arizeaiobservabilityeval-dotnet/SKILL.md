@@ -3,7 +3,7 @@ name: azure-mgmt-arizeaiobservabilityeval-dotnet
 description: Azure Resource Manager SDK for Arize AI Observability and Evaluation (.NET). 
 category: AI & Agents
 source: antigravity
-tags: [api, ai, llm, workflow, azure]
+tags: [api, ai, llm, workflow, azure, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-mgmt-arizeaiobservabilityeval-dotnet
 ---
 

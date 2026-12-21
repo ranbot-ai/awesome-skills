@@ -3,7 +3,7 @@ name: ai-meta-tag-writer
 description: AI Meta Tag Writer. Use when working with page copy or factual page summary. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, presentation, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, presentation, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/ai-meta-tag-writer
 ---
 

@@ -3,7 +3,7 @@ name: azure-storage-file-share-ts
 description: Azure File Share JavaScript/TypeScript SDK (@azure/storage-file-share) for SMB file share operations. 
 category: AI & Agents
 source: antigravity
-tags: [javascript, typescript, ai, azure, rag]
+tags: [javascript, typescript, ai, azure, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azure-storage-file-share-ts
 ---
 

@@ -3,7 +3,7 @@ name: code-polish
 description: Rewrites unprofessional code comments into clear ones and performs non-semantic cleanup. Use to professionalize code without altering logic or behavior. 
 category: Document Processing
 source: antigravity
-tags: [python, api, ai, document, security, cro]
+tags: [python, api, ai, agent, document, security, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/code-polish
 ---
 

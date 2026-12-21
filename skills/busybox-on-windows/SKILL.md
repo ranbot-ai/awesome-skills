@@ -3,7 +3,7 @@ name: busybox-on-windows
 description: How to use a Win32 build of BusyBox to run many of the standard UNIX command line tools on Windows. 
 category: Document Processing
 source: antigravity
-tags: [ai, document, cro]
+tags: [ai, agent, document, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/busybox-on-windows
 ---
 

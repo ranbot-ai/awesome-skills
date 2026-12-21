@@ -3,7 +3,7 @@ name: cdk-patterns
 description: Common AWS CDK patterns and constructs for building cloud infrastructure with TypeScript, Python, or Java. Use when designing reusable CDK stacks and L3 constructs. 
 category: AI & Agents
 source: antigravity
-tags: [python, typescript, node, api, ai, template, design, aws]
+tags: [python, typescript, node, api, ai, agent, template, design, aws]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cdk-patterns
 ---
 

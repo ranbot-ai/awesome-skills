@@ -3,7 +3,7 @@ name: avalonia-viewmodels-zafiro
 description: Optimal ViewModel and Wizard creation patterns for Avalonia using Zafiro and ReactiveUI. 
 category: AI & Agents
 source: antigravity
-tags: [react, api, ai, rag]
+tags: [react, api, ai, agent, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/avalonia-viewmodels-zafiro
 ---
 

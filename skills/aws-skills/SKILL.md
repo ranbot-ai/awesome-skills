@@ -3,7 +3,7 @@ name: aws-skills
 description: Plan and review AWS architecture and infrastructure changes using the upstream AWS skill collection. 
 category: Document Processing
 source: antigravity
-tags: [ai, workflow, document, aws]
+tags: [ai, agent, workflow, document, aws]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/aws-skills
 ---
 

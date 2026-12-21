@@ -3,7 +3,7 @@ name: canonical-tag-checker
 description: Canonical Tag Checker. Use when working with HTML and page URL, or accessible page URL. 
 category: Document Processing
 source: antigravity
-tags: [markdown, ai, workflow, document, security, rag, seo]
+tags: [markdown, ai, agent, workflow, document, security, rag, seo]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/canonical-tag-checker
 ---
 
