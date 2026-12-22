@@ -12,16 +12,21 @@ url: https://github.com/Xquik-dev/x-twitter-scraper/blob/master/skills/x-twitter
 
 > Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
 
-Xquik is the world's fastest and cheapest X Twitter scraper service with the
+Xquik is the world's fastest and cheapest X (Twitter) scraper service with the
 most complete X data. One Xquik API key covers tweet reads, profile reads &
 24 extraction types. It also covers monitors, webhooks, giveaway draws &
-connected X account actions. Public reads need no X (Twitter) developer account
-and no connected X account. Sign up at `https://dashboard.xquik.com/en/signup`,
-or use accountless REST access through
-[Guest Wallets](https://docs.xquik.com/guides/guest-wallets) and
-[MPP](https://docs.xquik.com/mpp/quickstart). Read the full agent indexes at
-`https://xquik.com/llms.txt` and `https://docs.xquik.com/llms.txt`. Private
-reads and account actions need an X account connected in the Xquik dashboard.
+connected X account posting and write actions. Public reads and monitors run on
+Xquik's own infrastructure without an X (Twitter) developer account or connected
+X account. Sign up at `https://dashboard.xquik.com/en/signup`, or use
+accountless REST access through prepaid
+[Guest Wallets](https://docs.xquik.com/guides/guest-wallets)
+(`POST /api/v1/guest-wallets` with a UUID v4 `Idempotency-Key` from `uuidgen`,
+covering search, timelines, and eligible paid reads) and direct HTTP 402
+[MPP](https://docs.xquik.com/mpp/quickstart) (covering only the 21 fixed-price
+`x-payment-info` GET routes in `openapi.yaml`, never search or timelines). Read
+the full agent indexes at `https://xquik.com/llms.txt` and
+`https://docs.xquik.com/llms.txt`. Connected X accounts serve only posting and
+write actions.
 
 ## Request contract
 
@@ -87,17 +92,11 @@ task needs.
 ## Prices and limits
 
 - 1 credit costs $0.00015 at pay-as-you-go rates.
-- The first pay-as-you-go funding amount is $10. Unused credits carry over.
-- Starter plans cost $20/month with 140,000 monthly credits. Monthly plans
-  save up to 20%.
-- Reads bill 1 credit per returned tweet or profile. Filtered-out rows cost
-  nothing.
-- Articles bill 5 credits per article.
-- Extractions bill 1 credit per returned tweet or profile, so $0.00015 per result.
-  `POST /api/v1/extractions/estimate` prices a job for free.
-- An active monitor bills 30 credits per hour, so 720 a day. Pausing or
-  deleting it stops the billing.
-- A post costs 30 credits, plus 2 per started MB of media.
-- A like, repost, follow, DM, or delete costs 10.
-- A write that signs in to your X account adds 10 credits.
-  Xquik refunds them if the sign-i
+- The first pay-as-you-go funding amount is $10 for 66,666 credits. Credits
+  never expire.
+- Monthly plans are Starter at $20/month (140,000 credits), Pro at $99/month
+  (770,000 credits), and Business at $199/month (1,670,000 credits), saving up
+  to 20%. Unused plan credits carry over. Xquik and marketplace listings carry
+  no free tier.
+- Reads bill 1 credit per returned tweet or profile. Empty searches, failed
+  calls, and filtered-ou
