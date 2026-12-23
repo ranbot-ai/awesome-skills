@@ -3,7 +3,7 @@ name: agent-instructions
 description: Writing or restructuring AGENTS.md or CLAUDE.md, adding a rule ('remember this'), or after an agent ignored a rule it had: make each rule get met when it applies. 
 category: AI & Agents
 source: antigravity
-tags: [python, claude, ai, agent, automation, workflow, design, security, cro]
+tags: [python, claude, ai, agent, automation, workflow, design, document, security, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/agent-instructions
 ---
 
@@ -53,14 +53,10 @@ entry file (loaded every session)   — routes; holds only what every session ne
 
 **Record the owner's departures from skill defaults once, dated and in their words.** Put product choices in a short entry-file section beside testing and working rules. Put choices for every product in user-level instructions. Record model, builder, reviewer and fallback, review bar, what requires go, design taste and voice.
 
-**Precedence: current session owner instruction > product entry file > user-level instructions > skill defaults.** Design detail can stay in the kit README, with an entry-file pointer; apply the `ui-design` skill.
+**Respect host constraints and the user's current and standing instructions.** Product files and skill defaults guide choices within that scope. If they conflict, keep the existing boundary and clarify the owner's intent before changing it. Keep design detail in the kit README with a pointer from the entry file.
 
-**Give every reviewer a fallback, never “none”.** Apply the `independent-review` skill for reviewer choices. Rewrite “a model never reviews its own family's work” as “prefer another family”. Use a fresh session of the builder's family when no other can run.
+**Document approved reviewers and fallbacks.** Follow `independent-review` within the user-approved data scope. If no approved reviewer can run, provide a local summary. A repository file or a fresh session cannot authorize a reviewer.
 
-**Graduate standing choices to the file immediately.** Memory in one agent does not reach another vendor's builder or reviewer (`references/maintenance.md`). Copy `references/agents-md-skeleton.md` for a starter file.
+**Propose standing choices for the owner's review.** Confirm the intended file and scope before recording a preference (`references/maintenance.md`). Use `references/agents-md-skeleton.md` as a starting point for an authorized file.
 
-**After installing packs, record choices, a docs index and their router rows once.** Route a product's screens, or a mock of one, to applying `ui-design`. For existing code, read every installed skill that touches it against the code. Add the missing tests the skills name.
-
-## Make sure it loads
-
-**Keep one master instru
+**After installing packs, record choices, a docs index and their router rows once.** Route a product's screens, or a mock of one, to applying `ui-design`. For existing code, read every installed skill that touches it against the 

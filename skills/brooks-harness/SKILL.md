@@ -17,7 +17,8 @@ Use for maintenance of the brooks-lint plugin itself. For assessment of an appli
 This skill orchestrates work **on the brooks-lint repo itself**. It runs a sequential
 subagent pipeline: each stage is a dedicated agent defined in `.claude/agents/`. Spawn
 each with the `Agent` tool, `subagent_type` set to the agent name, and **always
-the user-selected available model**. Stages depend on each other in order, so this is a pipeline, not a
+the user-selected available model**, within the provider, model and data scope the
+user approved for delegation. Stages depend on each other in order, so this is a pipeline, not a
 parallel team.
 
 ## Imported prerequisites
@@ -104,5 +105,4 @@ CLAUDE.md harness change-log table.
 
 - **Honor current model and delegation instructions**; no agent/tool roles are bundled here.
 - **consistency-qa must be `general-purpose`** (it runs npm scripts); the
-  trigger-boundary-auditor is read-only.
-- **No slash commands are created** 
+ 

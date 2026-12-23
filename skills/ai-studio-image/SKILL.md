@@ -75,8 +75,10 @@ GEMINI_API_KEY=sua-api-key-aqui
 
 ## 2. Instalar Dependencias
 
+Revise as dependências e autorize o download antes de instalar em um ambiente isolado com Python 3.11+ e Pillow 13+. Não use dados externos em expressões ImageMath.
+
 ```bash
-pip install -r <skill-root>/scripts\requirements.txt
+python -m pip install -r "<skill-root>/scripts/requirements.txt"
 ```
 
 ## 3. Gerar Sua Primeira Imagem
@@ -131,9 +133,4 @@ O motor de humanizacao adiciona camadas de realismo:
 
 **Camada 2 — Iluminacao Natural:**
 - Luz do sol indireta / golden hour / luz de janela
-- Sombras suaves e organicas
-- Sem iluminacao de estudio
-- Reflexos naturais em superficies
-
-**Camada 3 — Imperfeicoes Humanas:**
-- Enquadramento ligeiramente imperfeito (nao centralizado matematicamente)
+- Sombras suaves e organica
