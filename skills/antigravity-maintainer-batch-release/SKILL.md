@@ -28,10 +28,21 @@ For every verified source cycle, run `npm run maintenance:cleanup -- --verify-or
 
 Use `maintenance:doctor` before triage. Follow the [cycle guide](references/maintenance-cycle.md) for private signed receipts, guarded branch alignment and bounded read retries. Re-fetch PR state and protection on resume. Never steal an active state lock or reuse stale CI evidence. The coordinator uses the existing protected merge gate when a fork workflow awaits approval.
 
+## Classify new skills
+
+Review the intake plan for each new or removed skill. Follow the
+[category procedure](references/maintenance-cycle.md#classify-new-skills) on the
+assembled owner branch before preflight. Run `npm run maintenance:categories -- --write`
+and verify the diff with `npm run maintenance:categories -- --check`. Select one
+English outcome and all relevant technologies. Check aliases before adding a
+product, even when only one skill uses it. Resolve ambiguous cases using
+the private `--template` and `--decisions` workflow. Keep shared files out
+of forks. Include outstanding placements in the next owner source batch
+and report them until resolved. Release preparation requires full coverage.
+Regenerate previews separately and review any changed Core fingerprints individually.
+
 ## Mandatory release cycle barrier
 
 Every stable release and prerelease requires **zero pending Core reviews**. In a disposable checkout of the candidate, run `npm run chain:generate` then `npm run core:review`. Follow the [Core review procedure](references/maintenance-cycle.md#resolve-core-reviews-before-release) for each pending fingerprint. Never approve in bulk. The release workflow blocks unresolved reviews.
 
-Before authorized `release:prepare`, verify the full recorded cycle on exact current main. Each PR must be merged through protection or closed with a substantive owner rationale posted before closure and bound to its exact head. Blocked or reopened PRs prevent release. Record a release-only cycle explicitly with `--prs none`. Follow the [barrier proof requirements](references/maintenance-contract.md#mandatory-release-cycle-barrier) and the contract's isolated `release:rehearse` and candidate promotion procedures.
-
-Use the changelog release template and merge the prepared release PR through protection. Audit the draft entry against the range it describes with `npm run check:changelog-coverage -- --version X.Y.Z` before pushing the release PR; named skill counts alone do not prove that non-skill changes are covered. Publish from its immutable merged commit after exact CI/CodeQL and a successful complete candidate. GitHub Release and Pages are the public release target
+Before authorized `release:prepare`, verify the full recorded cycle on exact current main. Each PR must be merged through protection or closed with a substantive owner rationale po
