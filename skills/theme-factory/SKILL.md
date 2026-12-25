@@ -2,9 +2,9 @@
 name: theme-factory
 description: Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact t
 category: Creative & Media
-source: anthropic
-tags: [pdf, ai, presentation]
-url: https://github.com/anthropics/skills/tree/main/skills/theme-factory
+source: composio
+tags: [html, pdf, ai]
+url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/theme-factory
 ---
 
 

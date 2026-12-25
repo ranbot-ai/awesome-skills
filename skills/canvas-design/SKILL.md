@@ -2,9 +2,9 @@
 name: canvas-design
 description: Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create ori
 category: Creative & Media
-source: anthropic
-tags: [pdf, claude, ai, template, design, document, image]
-url: https://github.com/anthropics/skills/tree/main/skills/canvas-design
+source: composio
+tags: [git, pdf, cli, ai, claude]
+url: https://github.com/ComposioHQ/awesome-claude-skills/tree/master/canvas-design
 ---
 
 
