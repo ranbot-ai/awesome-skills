@@ -35,7 +35,9 @@ Use the installed SDK's approval mechanism. Persist the server-generated message
 
 ### 2. Consume the decision once
 
-In one transaction, check that the approval is pending and the request is unclaimed. Record denial as final for that approval ID. For approval, consume the decision and claim the request conditionally on the saved terms still matching. Only the transaction that wins can dispatch.
+Record the owner's choice against the pending approval ID. A repeated choice returns the existing decision. Reject a reversal and keep a denial final. If the app exits after a yes, reopen the same request and check whether it was claimed.
+
+For an unclaimed request, consume the matching yes and claim the job in one transaction. Check the owner, approval ID, original input, target, version and cost terms in the write. A continuation created before the prompt must pass the same check. Only the transaction that wins can dispatch.
 
 - **Local queue in the same database** — enqueue in that transaction. Use an expiring lease, deadline and attempt limit. Require the current lease and attempt number when saving the result.
 - **Remote submission** — commit the claim before sending anything. Disable automatic submission retries and use the request ID as the idempotency key where supported. Persist the provider run ID on the server. A caller must never be able to roll back a claim after sending the request.
@@ -58,8 +60,9 @@ Run the [acceptance checks](references/acceptance.md) with synthetic inputs. Rep
 
 ```text
 Add a stockout simulation to our AI SDK tool. Use SQLite and a fake runner.
-Ask before submitting seed 41, stock 300 and 100000 trials. Drop the reply,
-close the chat, reopen SQLite and repeat the same approval.
+Ask before submitting seed 41, stock 300 and 100000 trials. Save the decision,
+exit before dispatch and reopen the chat. Then drop the submission reply
+and replay the same approval after another restart.
 ```
 
 Expect one submission, the original request ID and `submission_unknown`. With a saved receipt instead, the same owner can retrieve a matching result without a model call. A different owner gets no data.
@@ -71,8 +74,4 @@ Expect one submission, the original request ID and `submission_unknown`. With a 
 
 ## Safety and side effects
 
-Use synthetic data by default. Confirm scope before migrations, installs or deployments. Keep credentials server-side and out of prompts, receipts and logs. A live remote runner receives the input and may bill for failed attempts. Get explicit permission for the recipient, data, attempt limit and cost before sending. Approval to edit the app grants no live job authority.
-
-## Sources and related skills
-
-Adapted from [Primitive Systems' approved-job-receipt](https://github.com/primitivesystemsdev/examples/tree/88a358863c51de473dd27d9909e90fe5edd42bec/skills/approved-job-receipt) under the [MIT lice
+Use synthetic data by default. Confirm scope before migrations, installs or deployments. Keep credentials server-side and out of prompts, receipts and logs. A live remote runner receives the input and may bill for failed attempts. Get explicit permission for the recipient, data, atte
