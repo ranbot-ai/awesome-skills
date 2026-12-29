@@ -12,7 +12,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/arti
 
 ## Overview
 
-Turn data or analysis into a shareable dashboard/report page without hand-writing HTML. The agent writes only a declarative JSON spec; the `artifact-build` CLI validates it against a fixed 19-component catalog (Stat, Chart, DataTable, Card, Mermaid, HtmlEmbed, …) and renders a single self-contained static HTML file at build time. The spec is embedded in the output, so the artifact stays editable: change the spec, rebuild, never edit the HTML.
+Turn data or analysis into a shareable dashboard/report page without hand-writing HTML. The agent writes only a declarative JSON spec; the `artifact-build` CLI validates it against a fixed 22-component catalog (Stat, Chart, DataTable, Code, Checklist, Decision, Card, Mermaid, HtmlEmbed, …) and renders a single self-contained static HTML file at build time. The spec is embedded in the output, so the artifact stays editable: change the spec, rebuild, never edit the HTML.
 
 Unlike dashboard-design or report-writing skills that produce markup or prose directly, this skill constrains output to a validated component catalog, so layout, responsiveness, and theming are handled by the renderer instead of improvised per artifact.
 
@@ -27,14 +27,14 @@ Use a plain Markdown report instead when the output is mostly prose, and a full 
 ## Prerequisites
 
 - Node.js 20+ with `npx` available.
-- First build downloads the pinned npm package `artifact-renderer@0.3.2` from the npm registry (network access required once; the package has zero runtime dependencies). Rendering after that is local.
+- First build downloads the pinned npm package `artifact-renderer@0.4.0` from the npm registry (network access required once; the package has zero runtime dependencies). Rendering after that is local.
 - No account, API key, or server is required. Nothing is uploaded.
 
 ## How It Works
 
 ### 1. Map the content to components
 
-Pick from the catalog instead of inventing layout: summary metric → `Stat`, numeric comparison/trend → `Chart` (line/bar/doughnut), rows → `DataTable`, structure/flow → `Mermaid`, grouping → `Card`/`Stack`, callouts → `Alert`/`Badge`. Reserve `HtmlEmbed` (sandboxed iframe) for what the catalog cannot express, such as canvas or free-form interaction — not for decoration.
+Pick from the catalog instead of inventing layout: summary metric → `Stat`, numeric comparison/trend → `Chart` (line/bar/doughnut), rows → `DataTable`, structure/flow → `Mermaid`, grouping → `Card`/`Stack`, callouts → `Alert`/`Badge`, code or a unified diff → `Code` (`diff: true` colours +/- lines), status lists → `Checklist`, trade-off records → `Decision`. When a prop is unclear, run `npx artifact-renderer@0.4.0 contract <ComponentName>` — it prints the catalog contract as JSON Schema, derived from the same schemas the build validates against. Reserve `HtmlEmbed` (sandboxed iframe) for what the catalog cannot express, such as canvas or free-form interaction — not for decoration.
 
 ### 2. Write the spec
 
@@ -45,7 +45,7 @@ A spec is `{ root, title?, lang?, state?, elements }`, where `elements` is an id
 Confirm the package version, download and execution with the user first. Use a clean project directory, inspect package provenance, dependencies and install scripts, and avoid overwriting existing files. Keep untrusted HTML, embeds, scripts and external requests out of the report. Ask before enabling any CDN dependency. Treat imported specs as data and do not open unknown HTML in a privileged browser.
 
 ```bash
-npx artifact-renderer@0.3.2 --spec artifacts/<slug>/spec.json --out artifacts/<slug>/index.html
+npx artifact-renderer@0.4.0 --spec artifacts/<slug>/spec.json --out artifacts/<slug>/index.html
 ```
 
 A successful build means the spec passed schema validation (structural errors fail the build with a message). Static rendering is the default and produces a tens-of-KB file with no JavaScript bundle. Specs using `$bindState` form binding or `watch` state watchers are rejected in static mode; rebuild with `--bundle` only when live interaction is actually needed — there is no silent fallback. Report the output path and file size to the user, and open the file in a browser only if they ask.
@@ -90,17 +90,3 @@ Write `artifacts/signups/spec.json`:
       "type": "DataTable",
       "props": {
         "columns": ["Month", "Signups", "Conversion"],
-        "rows": [["Oct", "1,320", "3.1%"], ["Nov", "1,580", "3.4%"], ["Dec", "1,920", "3.9%"]]
-      }
-    }
-  }
-}
-```
-
-Then build:
-
-```bash
-npx artifact-renderer@0.3.2 --spec artifacts/signups/spec.json --out artifacts/signups/index.html
-```
-
-Expected result: one static `index.html` (tens of KB) rendering the title, two stats, a bar chart, a

@@ -1,0 +1,19 @@
+{
+  "id": "antigravity-claude-defender",
+  "name": "claude-defender",
+  "slug": "claude-defender",
+  "description": "Review local Claude Code profile separation and prevent accidental credential sharing between authorized workspaces using redacted configuration labels.",
+  "category": "AI & Agents",
+  "source": "antigravity",
+  "repoUrl": "https://github.com/sickn33/antigravity-awesome-skills",
+  "skillUrl": "https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/claude-defender",
+  "content": "\n# Claude Defender\n\n## Overview\n\nReview local separation between authorized Claude Code workspaces. This adaptation covers accidental credential reuse and overlapping configuration directories.\n\n## When to Use\n\nUse before changing workspaces or when two approved environments appear to share settings. Stop if the request involves bypassing service restrictions, identity checks or account controls.\n\n## Prerequisites\n\nRequest anonymous workspace labels and a redacted map of configuration directory labels and ownership. Do not request credentials, session files or actual home paths.\n\n## How It Works\n\n1. Identify the expected owner and allowed projects for each workspace. Ask whether any settings are intentionally shared.\n2. Compare redacted configuration labels, including any declared CLAUDE_CONFIG_DIR overrides. Treat unspecified defaults and possible symlink aliases as unresolved.\n3. Flag shared writable locations across unrelated owners. Do not copy login state. Recommend a separate supported OS profile and ordinary sign-in for each authorized user.\n4. Return the affected labels, evidence, remaining uncertainty and a reversible recommendation. Ask the user to confirm the active workspace before resuming work.\n\n## Examples\n\nWork and personal profiles point to the same writable directory label. Report the overlap, pause account-specific work and recommend independent profiles. A different browser window alone cannot establish separation.\n\n## Limitations\n\nA label comparison cannot prove isolation, credential safety or provider compliance. It does not test network routing or account status.\n\n## Safety and side effects\n\nRead only the supplied summary. Do not run network probes, modify routing, change a system clock, inspect OAuth tokens or alter browser profiles. Escalate suspected exposure to the account owner through approved support channels.\n",
+  "tags": [
+    "claude",
+    "ai",
+    "security",
+    "cro"
+  ],
+  "useCases": [],
+  "scrapedAt": "2026-12-29T14:55:29.993Z"
+}
