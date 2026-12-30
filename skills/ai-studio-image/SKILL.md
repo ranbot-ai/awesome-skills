@@ -55,23 +55,7 @@ pessoa real com seu celular — nao por uma IA.
 O usuario precisa de uma API key do Google AI Studio:
 - Acesse https://aistudio.google.com/apikey
 - Crie ou copie sua API key
-- Configure como variavel de ambiente:
-
-```bash
-
-## Windows
-
-set GEMINI_API_KEY=sua-api-key-aqui
-
-## Linux/Mac
-
-export GEMINI_API_KEY=sua-api-key-aqui
-```
-
-Ou crie um arquivo `.env` em `<skill-root>/`:
-```
-GEMINI_API_KEY=sua-api-key-aqui
-```
+- Configure `GEMINI_API_KEY` no ambiente do processo ou em `<skill-root>/.env` protegido e excluído do Git. Nunca cole a chave no chat ou no histórico do terminal.
 
 ## 2. Instalar Dependencias
 
@@ -81,10 +65,13 @@ Revise as dependências e autorize o download antes de instalar em um ambiente i
 python -m pip install -r "<skill-root>/scripts/requirements.txt"
 ```
 
-## 3. Gerar Sua Primeira Imagem
+## 3. Testar sem cobrança
+
+Substitua `<skill-root>` pela pasta da skill. A listagem e a análise são locais.
 
 ```bash
-python <skill-root>/scripts\generate.py --prompt "mulher jovem tomando cafe em cafeteria" --mode influencer --format square
+python "<skill-root>/scripts/generate.py" --list-models
+python "<skill-root>/scripts/generate.py" --analyze --prompt "produto na mesa" --json
 ```
 
 ## Workflow Principal
@@ -120,7 +107,7 @@ Se nao especificado, deduza pelo contexto (stories → 9:16, feed → 1:1, etc).
 Sempre passe pelo motor de humanizacao:
 
 ```bash
-python <skill-root>/scripts\prompt_engine.py --prompt "prompt do usuario" --mode influencer
+python "<skill-root>/scripts/prompt_engine.py" --prompt "prompt do usuario" --mode influencer
 ```
 
 O motor de humanizacao adiciona camadas de realismo:
@@ -133,4 +120,4 @@ O motor de humanizacao adiciona camadas de realismo:
 
 **Camada 2 — Iluminacao Natural:**
 - Luz do sol indireta / golden hour / luz de janela
-- Sombras suaves e organica
+- Sombras

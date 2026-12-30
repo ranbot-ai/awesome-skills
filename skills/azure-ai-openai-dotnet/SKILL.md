@@ -10,7 +10,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azur
 
 # Azure.AI.OpenAI (.NET)
 
-Client library for Azure OpenAI Service providing access to OpenAI models including GPT-4, GPT-4o, embeddings, DALL-E, and Whisper.
+Client library for Azure OpenAI Service providing access to OpenAI models including GPT-4, GPT-4o, embeddings, GPT Image, and Whisper.
 
 ## Installation
 
@@ -196,4 +196,4 @@ ChatCompletionOptions options = new()
                     "final_answer": { "type": "string" }
                 },
                 "required": ["steps", "final_answer"],
-          
+       

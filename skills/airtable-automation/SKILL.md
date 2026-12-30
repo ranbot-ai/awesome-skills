@@ -41,14 +41,14 @@ Reading data does not authorize record/schema writes and deletion. Resolve exact
 1. `AIRTABLE_LIST_BASES` - Discover available bases [Prerequisite]
 2. `AIRTABLE_GET_BASE_SCHEMA` - Inspect table structure [Prerequisite]
 3. `AIRTABLE_LIST_RECORDS` - List/filter records [Optional]
-4. `AIRTABLE_CREATE_RECORD` / `AIRTABLE_CREATE_RECORDS` - Create records [Optional]
+4. `AIRTABLE_CREATE_RECORDS` - Create one or more records [Optional]
 5. `AIRTABLE_UPDATE_RECORD` / `AIRTABLE_UPDATE_MULTIPLE_RECORDS` - Update records [Optional]
 6. `AIRTABLE_DELETE_RECORD` / `AIRTABLE_DELETE_MULTIPLE_RECORDS` - Delete records [Optional]
 
 **Key parameters**:
 - `baseId`: Base ID (starts with 'app', e.g., 'appXXXXXXXXXXXXXX')
 - `tableIdOrName`: Table ID (starts with 'tbl') or table name
-- `fields`: Object mapping field names to values
+- `records`: For creation, wrap even one row in an array, e.g. `[{"fields":{"Name":"Example"}}]`. Use `fields` directly only when the update schema calls for it.
 - `recordId`: Record ID (starts with 'rec') for updates/deletes
 - `filterByFormula`: Airtable formula for filtering
 - `typecast`: Set true for automatic type conversion
@@ -126,8 +126,4 @@ Reading data does not authorize record/schema writes and deletion. Resolve exact
 **Comparison**:
 - `{Status}='Done'` - Equals
 - `{Priority}>1` - Greater than
-- `{Name}!=''` - Not empty
-
-**Functions**:
-- `AND({A}='x', {B}='y')` - Both conditions
-- `OR({A}='x', {A}='y'
+- `{Name}!=

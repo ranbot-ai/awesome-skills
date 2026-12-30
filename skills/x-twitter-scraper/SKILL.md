@@ -92,11 +92,10 @@ task needs.
 ## Prices and limits
 
 - 1 credit costs $0.00015 at pay-as-you-go rates.
-- The first pay-as-you-go funding amount is $10 for 66,666 credits. Credits
-  never expire.
+- The first pay-as-you-go funding amount is $10. Credits never expire.
 - Monthly plans are Starter at $20/month (140,000 credits), Pro at $99/month
   (770,000 credits), and Business at $199/month (1,670,000 credits), saving up
   to 20%. Unused plan credits carry over. Xquik and marketplace listings carry
   no free tier.
 - Reads bill 1 credit per returned tweet or profile. Empty searches, failed
-  calls, and filtered-ou
+  calls, and filtered-out rows cost nothing.

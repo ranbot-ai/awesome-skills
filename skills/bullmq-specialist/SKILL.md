@@ -77,22 +77,29 @@ reliable async execution in Node.js/TypeScript applications.
 
 ### Basic Queue Setup
 
-Production-ready BullMQ queue with proper configuration
+Separate request-bound producers from long-running workers.
 
 **When to use**: Starting any new queue implementation
 
-import { Queue, Worker, QueueEvents } from 'bullmq';
+import { Queue, Worker } from 'bullmq';
 import IORedis from 'ioredis';
 
-// Shared connection for all queues
-const connection = new IORedis(process.env.REDIS_URL, {
-  maxRetriesPerRequest: null,  // Required for BullMQ
-  enableReadyCheck: false,
+const redisUrl = process.env.REDIS_URL;
+if (!redisUrl) throw new Error('REDIS_URL is required');
+
+// Fail HTTP submissions promptly when Redis is unavailable.
+const producerConnection = new IORedis(redisUrl, {
+  maxRetriesPerRequest: 1,
+  enableOfflineQueue: false,
+});
+// Allow blocking workers to wait through an outage.
+const workerConnection = new IORedis(redisUrl, {
+  maxRetriesPerRequest: null,
 });
 
 // Create queue with sensible defaults
 const emailQueue = new Queue('emails', {
-  connection,
+  connection: producerConnection,
   defaultJobOptions: {
     attempts: 3,
     backoff: {
@@ -104,11 +111,14 @@ const emailQueue = new Queue('emails', {
   },
 });
 
+// Wait for Redis before accepting HTTP traffic.
+await emailQueue.waitUntilReady();
+
 // Worker with concurrency limit
 const worker = new Worker('emails', async (job) => {
   await sendEmail(job.data);
 }, {
-  connection,
+  connection: workerConnection,
   concurrency: 5,
   limiter: {
     max: 100,
@@ -156,7 +166,7 @@ Complex multi-step job processing with parent-child relationships
 
 import { FlowProducer } from 'bullmq';
 
-const flowProducer = new FlowProducer({ connection });
+const flowProducer = new FlowProducer({ connection: producerConnection });
 
 // Parent waits for all children to complete
 await flowProducer.add({
@@ -186,24 +196,4 @@ await flowProducer.add({
 
 Properly close workers without losing jobs
 
-**When to use**: Deploying or restarting workers
-
-const shutdown = async () => {
-  console.log('Shutting down gracefully...');
-
-  // Stop accepting new jobs
-  await worker.pause();
-
-  // Wait for current jobs to finish (with timeout)
-  await worker.close();
-
-  // Close queue connection
-  await queue.close();
-
-  process.exit(0);
-};
-
-process.on('SIGTERM', shutdown);
-process.on('SIGINT', shutdown);
-
-#
+**When to use**: Deploying or restarti

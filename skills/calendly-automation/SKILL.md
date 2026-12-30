@@ -17,7 +17,7 @@ Automate Calendly operations including event listing, invitee management, schedu
 - Rube MCP must be connected (RUBE_SEARCH_TOOLS available)
 - Active Calendly connection via `RUBE_MANAGE_CONNECTIONS` with toolkit `calendly`
 - Always call `RUBE_SEARCH_TOOLS` first to get current tool schemas
-- Many operations require the user's Calendly URI, obtained via `CALENDLY_GET_CURRENT_USER`
+- Resolve the authenticated user with `CALENDLY_GET_USER` using `uuid="me"`. Pass the returned full user URI to list operations.
 
 ## Setup
 
@@ -37,8 +37,8 @@ Resolve the actual user/organization and timezone before writes. Listing does no
 **When to use**: User wants to see their upcoming, past, or filtered Calendly events
 
 **Tool sequence**:
-1. `CALENDLY_GET_CURRENT_USER` - Get authenticated user URI and organization URI [Prerequisite]
-2. `CALENDLY_LIST_EVENTS` - List events scoped by user, organization, or group [Required]
+1. `CALENDLY_GET_USER` - Get authenticated user URI and organization URI [Prerequisite]
+2. `CALENDLY_LIST_SCHEDULED_EVENTS` - List events scoped by user, organization, or group [Required]
 3. `CALENDLY_GET_EVENT` - Get detailed info for a specific event by UUID [Optional]
 
 **Key parameters**:
@@ -53,7 +53,7 @@ Resolve the actual user/organization and timezone before writes. Listing does no
 
 **Pitfalls**:
 - Exactly ONE of `user`, `organization`, or `group` must be provided - omitting or combining scopes fails
-- The `user` parameter requires the full API URI, not `"me"` - use `CALENDLY_GET_CURRENT_USER` first
+- The `user` parameter requires the full API URI, not `"me"` - use `CALENDLY_GET_USER` first
 - `invitee_email` is a filter, not a scope; you still need one of user/organization/group
 - Pagination uses `count` + `page_token`; loop until `page_token` is absent for complete results
 - Admin rights may be needed for organization or group scope queries
@@ -63,7 +63,7 @@ Resolve the actual user/organization and timezone before writes. Listing does no
 **When to use**: User wants to see who is booked for events or get invitee details
 
 **Tool sequence**:
-1. `CALENDLY_LIST_EVENTS` - Find the target event(s) [Prerequisite]
+1. `CALENDLY_LIST_SCHEDULED_EVENTS` - Find the target event(s) [Prerequisite]
 2. `CALENDLY_LIST_EVENT_INVITEES` - List all invitees for a specific event [Required]
 3. `CALENDLY_GET_EVENT_INVITEE` - Get detailed info for a single invitee [Optional]
 
@@ -85,8 +85,8 @@ Resolve the actual user/organization and timezone before writes. Listing does no
 **When to use**: User wants to generate a booking link or check available time slots
 
 **Tool sequence**:
-1. `CALENDLY_GET_CURRENT_USER` - Get user URI [Prerequisite]
-2. `CALENDLY_LIST_USER_S_EVENT_TYPES` - List available event types [Required]
+1. `CALENDLY_GET_USER` - Get user URI [Prerequisite]
+2. `CALENDLY_LIST_EVENT_TYPES` - List available event types [Required]
 3. `CALENDLY_LIST_EVENT_TYPE_AVAILABLE_TIMES` - Check available slots for an event type [Optional]
 4. `CALENDLY_CREATE_SCHEDULING_LINK` - Generate a single-use scheduling link [Required]
 5. `CALENDLY_LIST_USER_AVAILABILITY_SCHEDULES` - View user's availability schedules [Optional]
@@ -97,8 +97,7 @@ Resolve the actual user/organization and timezone before writes. Listing does no
 - `max_event_count`: Must be exactly `1` for single-use links
 - `start_time` / `end_time`: UTC timestamps for availability queries (max 7-day range)
 - `active`: Boolean to filter active/inactive event types
-- `user`: User URI for event type listing
+- `user` or `organization`: Provide exactly one full URI for event type listing.
 
 **Pitfalls**:
-- `CALENDLY_CREATE_SCHEDULING_LINK` can return 403 if token lacks rights or owner URI is invalid
-- `CALENDLY_L
+- `CALENDLY_CREATE_SCHEDULING_LINK` can retur

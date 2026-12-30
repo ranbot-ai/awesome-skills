@@ -1,6 +1,6 @@
 ---
 name: azure-mgmt-weightsandbiases-dotnet
-description: Azure Weights & Biases SDK for .NET. ML experiment tracking and model management via Azure Marketplace. Use for creating W&B instances, managing SSO, marketplace integration, and ML observability. 
+description: Review existing .NET integrations with the retired Azure.ResourceManager.WeightsAndBiases SDK, including Azure Marketplace resources and SSO. Use for legacy maintenance and migration planning. 
 category: Document Processing
 source: antigravity
 tags: [python, api, ai, workflow, document, security, azure, cro]
@@ -10,17 +10,13 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/azur
 
 # Azure.ResourceManager.WeightsAndBiases (.NET)
 
-Azure Resource Manager SDK for deploying and managing Weights & Biases ML experiment tracking instances via Azure Marketplace.
+[NuGet marked this SDK obsolete on September 30, 2026](https://www.nuget.org/packages/Azure.ResourceManager.WeightsAndBiases). It is no longer maintained or monitored. Use this guide to understand existing deployments. For new work, verify the currently supported management path with Azure and W&B before choosing an integration.
 
-## Installation
+## Existing installations
 
-```bash
-dotnet add package Azure.ResourceManager.WeightsAndBiases --prerelease
-dotnet add package Azure.Identity
-```
+Inspect the project file and lockfile for the resolved versions of `Azure.ResourceManager.WeightsAndBiases` and `Azure.Identity`. Do not add a preview dependency to a new project based on this guide.
 
-**Example package baseline**: v1.0.0-beta.1 (preview); verify available version and generated API before adapting
-**API Version**: 2024-09-18-preview
+The examples below target the historical `1.0.0-beta.1` package and `2024-09-18-preview` API. Compare generated types, operations and service availability with the deployed environment before making any change.
 
 ## Environment Variables
 
@@ -125,16 +121,4 @@ Console.WriteLine($"Instance: {instance.Data.Name}");
 Console.WriteLine($"Location: {instance.Data.Location}");
 Console.WriteLine($"State: {instance.Data.Properties.ProvisioningState}");
 
-if (instance.Data.Properties.PartnerProperties != null)
-{
-    Console.WriteLine($"Region: {instance.Data.Properties.PartnerProperties.Region}");
-    Console.WriteLine($"Subdomain: {instance.Data.Properties.PartnerProperties.Subdomain}");
-}
-```
-
-### 3. List All Instances
-
-```csharp
-// List in resource group
-await foreach (WeightsAndBiasesInstanceResource instance in
-    resourceGroup.GetWeightsAndBiasesInstanc
+if (instance.Data.Properties.PartnerProperties != null
