@@ -142,11 +142,9 @@ Minimize friction for first API call.
 ```
 
 **Pre-populate Examples**
-```
-✅ # Secret supplied by the approved environment, not embedded in copied docs
-   curl -H "Authorization: Bearer $API_KEY" https://sandbox-api.example.com/status
-```
 
-**Delay Production Requirements**
+Use synthetic DEMO_SANDBOX_KEY values only for these illustrative hosts. With curl 8.3+, import the environment variable inside curl and keep tracing off.
+
 ```
-✅ Tes
+✅ # Synthetic sandbox example
+   curl --variable %D

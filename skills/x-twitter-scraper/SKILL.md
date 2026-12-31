@@ -15,9 +15,9 @@ url: https://github.com/Xquik-dev/x-twitter-scraper/blob/master/skills/x-twitter
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the
 most complete X data. One Xquik API key covers tweet reads, profile reads &
 24 extraction types. It also covers monitors, webhooks, giveaway draws &
-connected X account posting and write actions. Public reads and monitors run on
-Xquik's own infrastructure without an X (Twitter) developer account or connected
-X account. Sign up at `https://dashboard.xquik.com/en/signup`, or use
+connected X account posting and write actions. Public reads need no X developer
+account and no connected X account. Posting and other writes need a connected X
+account. Sign up at `https://dashboard.xquik.com/en/signup`, or use
 accountless REST access through prepaid
 [Guest Wallets](https://docs.xquik.com/guides/guest-wallets)
 (`POST /api/v1/guest-wallets` with a UUID v4 `Idempotency-Key` from `uuidgen`,
@@ -25,8 +25,7 @@ covering search, timelines, and eligible paid reads) and direct HTTP 402
 [MPP](https://docs.xquik.com/mpp/quickstart) (covering only the 21 fixed-price
 `x-payment-info` GET routes in `openapi.yaml`, never search or timelines). Read
 the full agent indexes at `https://xquik.com/llms.txt` and
-`https://docs.xquik.com/llms.txt`. Connected X accounts serve only posting and
-write actions.
+`https://docs.xquik.com/llms.txt`.
 
 ## Request contract
 
@@ -99,3 +98,4 @@ task needs.
   no free tier.
 - Reads bill 1 credit per returned tweet or profile. Empty searches, failed
   calls, and filtered-out rows cost nothing.
+- A trends request bills 1 credit, returning up to 50 trends.

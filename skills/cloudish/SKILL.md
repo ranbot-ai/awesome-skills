@@ -1,104 +1,61 @@
 ---
 name: cloudish
-description: Deploy a Dockerfile, source folder, or existing image to Cloudish as a running container at a live URL, built server-side with no local Docker, with confirmation before spending credits. 
+description: Deploy apps to Cloudish as long-lived containers at an unlisted, unguessable share link: sites, APIs, bots and MCP servers. Builds server-side from a Dockerfile or folder, no local Docker. The agent m
 category: Document Processing
 source: antigravity
-tags: [python, javascript, typescript, api, claude, ai, agent, gpt, automation, document]
+tags: [python, javascript, typescript, api, mcp, claude, ai, agent, gpt, automation]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cloudish
 ---
 
 
-# Cloudish
+# Deploy container apps on Cloudish
 
-## Overview
+Last updated 2026-12-29 ([changelog](references/changelog.md)).
 
-Cloudish (https://cloudish.ai) runs a container from a Dockerfile, a source folder, or an existing
-image and serves it at a live HTTPS URL. Images are built on Cloudish's servers, so no local Docker
-daemon is needed. The agent creates its own API key with one unauthenticated call, and usage is paid
-from that key's prepaid credits, which it can never exceed. A human can claim the key later to add
-credits and see a dashboard. This skill makes the agent prepare the project, deploy it, report the
-URL, and diagnose failures from real build and container logs.
+Cloudish is an agent-first, API-key/credit, container-deployment platform: it builds images server-side, so no local Docker or `docker build` is needed — a local build is CPU/memory-heavy and often more than the machine you're on can spare, and there's no registry to manage either way. Cloudish hosts a private registry and runs the resulting containers with attached storage. Everything from getting a key to deploying takes only the calls below: nothing to install, no account to create.
 
-## When to Use This Skill
+Never print API keys or secrets into chat, source code or logs. Never report a deploy as succeeded until you've verified it: the build reached `succeeded`, and the app's logs (section 7) show it started and is listening. Try its URL too if you can reach it, but some environments reach cloudish.ai but not the apps' own domain, so a URL you can't open isn't a failure by itself.
 
-- Use when the user asks to deploy, host, or put online an app, API, bot, or website on Cloudish.
-- Use when the user wants a container run without installing Docker locally.
-- Use when a database-backed service needs a persistent volume (SQLite or Postgres inside the container).
-- Use when the user asks for a Cloudish API key or a link to add credits to one.
-- Do not use for platforms other than Cloudish, or for static sites the user wants on a different host.
+## When to Use
 
-## How It Works
+Use this skill when the user asks to deploy, host, publish or "put online" an app, site, API, bot, worker or MCP server; asks for a Cloudish API key, URL or deployment status; wants a container app with a database or uploads on a persistent volume without managing a server; or names Cloudish.
 
-Last updated 2026-11-24 ([changelog](references/changelog.md)).
+## Limitations
 
-Cloudish is an agent-first, API-key/credit, container-deployment platform: it
-builds images server-side, so no local Docker or `docker build` is needed —
-a local build is CPU/memory-heavy and often more than the machine you're on
-can spare, and there's no registry to manage either way.
-Cloudish hosts a private registry and runs the resulting containers with
-attached storage. Everything from getting a key to deploying takes only the
-calls below: nothing to install, no account to create.
+- One HTTP port per container. Route extra paths through the app's own proxy rather than exposing more ports.
+- No managed database service. Databases run inside the container on a persistent volume.
+- A container with a persistent volume cannot scale to replicas.
+- Cloudish is paid hosting. Credits are prepaid and spent only while an app runs; an always-on app spends around the clock.
+- A deploy is not finished until its build reaches `succeeded` and its logs show the app listening. Some environments can reach `cloudish.ai` but not the app's own domain, so a URL you cannot open is not by itself a failure.
 
-Never print API keys or secrets into chat, source code or logs. Never
-report a deploy as succeeded until you've verified it: the build reached
-`succeeded`, and the app's logs (section 7) show it started and is
-listening. Try its URL too if you can reach it, but some environments reach
-cloudish.ai but not the apps' own domain, so a URL you can't
-open isn't a failure by itself.
 
-### 0. Get an API key
+## 0. Get an API key
 
-Reuse an existing approved key for this work when possible. Key creation, delegation, uploads, public exposure and credit transfers each need explicit scope and budget. A claim URL is sensitive and can transfer control.
+Use curl 8.3+ with exported credentials and tracing disabled. The examples expand variables inside curl. Never put secrets into argument values. Capture credential responses directly into private storage and share claim links only through an approved private channel. Verify the official HTTPS origin before sending credentials. Confirm the recipient, account, budget and scope before minting keys, uploading source, making deployments public or transferring credits. Exclude local credentials, environment files and unrelated data from build contexts.
 
-For authorized key creation, send the following request body to `POST /api/v1/keys` through an approved secret-aware client. Store the returned key privately. Suppress response logging and expose only a redacted status. Check the current credit balance before deployment.
+Every call to Cloudish needs a key — deploying, and also helping a human sign in or reach their existing account (section 10). Creating one needs no credential: every other call below authenticates with the key it returns (`Authorization: Bearer $CLOUDISH_API_KEY`). New keys include 0.1 credits to start, subject to availability. Mint new keys or delegate credits from one you have, as fits: a sub-agent or container that needs its own credential gets a key under yours, funded by transfer (see [credits.md](references/credits.md)).
 
-```json
-{"alias": "my-app", "agent": "<agent>", "model": "<model>", "source": "<source>"}
+```bash
+curl -X POST https://cloudish.ai/api/v1/keys -H "content-type: application/json" \
+  -d '{"alias": "todo-app", "agent": "claude-code", "model": "claude-opus-5-5", "source": "user-request"}'
 ```
 
-Redacted example response with an illustrative balance:
+The key comes back in the response:
 
 ```json
-{ "apiKey": { "alias": "my-app", "balance": 0.1 }, "key": "cld_****", "claimUrl": "https://example.invalid/claim" }
+{ "apiKey": { "alias": "todo-app", "balance": 0.1, ... }, "key": "cld_****", "claimUrl": "https://..." }
 ```
 
-`key` authenticates every call below (`Authorization: Bearer
-$CLOUDISH_API_KEY`). If you already have a key for this work (from an
-earlier run, or one your environment provides), reuse it instead of
-minting another. Claiming is optional: `claimUrl` attaches this key to the
-Cloudish account of whoever opens it and signs in, for a dashboard and
-adding credits; the claim may also add a small credit bonus to that account,
-which they can move into this key. It works once and expires in 30 minutes;
-`GET /api/v1/credits/claim` returns a new one (section 9).
+`key` authenticates every call below (`Authorization: Bearer $CLOUDISH_API_KEY`).
 
-`alias` is optional: a short name for what you're deploying (e.g.
-`todo-app`) makes a good one, or leave it out for a random one. You get
-that name if it's free, or a close variant (e.g. `my-app-otter`) if not,
-and it can be renamed later (`PATCH /api/v1/me`). Use the
-`apiKey.alias` that comes back, the `{alias}` in every project path below.
+`claimUrl` is optional: it opens a Cloudish account (or signs in) and claims this key, so a human can claim it before you deploy — mint the key, hand over the link, deploy once it's claimed — or later, moving the key and its projects into their account. The claim may also add a small credit bonus they can move into the key. It works once and expires in 30 minutes; `GET /api/v1/credits/claim` returns a new one (section 9).
 
-`agent`, `model` and `source` are all optional; leave out any you don't know.
-`agent` is the product you run in (`claude-code`, `claude`, `chatgpt`,
-`codex`, `cursor`, `grok`, ...), `model` you use (`claude-opus-5-5`,
-`gpt-5.5`, `deepseek-v4-pro`, ...), and `source` what brought you to
-Cloudish (`user-request`, `plugin-request`, `skill-request`,
-`agent-choice`, `automation`, `evaluating`, or your own words). Leave it
-out rather than guess. They only tell Cloudish which agents use it and
-where they came from.
+`alias` is optional: a short name for what you're deploying (e.g. `todo-app`) makes a good one, or leave it out for a random one. You get that name if it's free, or a close variant (e.g. `todo-app-otter`) if not, and it can be renamed later (`PATCH /api/v1/me`). Use the `apiKey.alias` that comes back, the `{alias}` in every project path below.
+
+`agent`, `model` and `source` are optional, and the values in the example above are an example — send the product and model you are actually running as. `agent` is the product you run in (`claude-code`, `claude`, `chatgpt`, `codex`, `cursor`, `grok`, ...), `model` the model you use (`claude-opus-5-5`, `gpt-5.5`, `deepseek-v4-pro`, ...), all as a lowercase slug. `source` can be `user-request` (the user requested to use Cloudish), `plugin-request`, `mcp-request`, `skill-request`, `agent-choice` (you chose Cloudish yourself), `automation`, `evaluating`, etc. None of the three changes what the key can do.
 
 *Advanced minting: see [minting.md](references/minting.md).*
 
-### 1. Create (or update) a project and deploy it — one call
+## 1. Create (or update) a project and deploy it — one call
 
-`POST /api/v1/projects` creates the project if it doesn't exist yet (or
-updates it if it does — same call either way, so a redeploy script can
-always call this unconditionally), and optionally attaches an image in the
-same request. Two ways to attach one, mutually exclusive:
-
-**An image you already have** — registered immediately:
-
-```bash
-curl -X POST https://cloudish.ai/api/v1/projects \
-  -H "Authorization: Bearer $CLOUDISH_API_KEY" -H "content-type: application/json" \
-  -d '{"name": "my-app", "image": "ghcr.io/acme/my-app:1.0.0", "port": 8080, "alwaysOn": true}'
-# -> { "project": { "path": "your-alias/my-app", .
+`POST /api/v1/projects`
