@@ -46,8 +46,7 @@ need no push. Reply with evidence and resolve immediately.
 
 ## Harvest the round
 
-Findings arrive on two different surfaces, and a round that reads only one silently misses half of
-them. This is the single most common way a babysit loop goes wrong:
+Check all three places. A round with no inline comments may still be incomplete.
 
 - Inline review threads. This is where debate-review and Codex post their findings (Codex attaches
   P1/P2-badged inline comments to an otherwise boilerplate review body; an empty-looking body proves
@@ -56,6 +55,10 @@ them. This is the single most common way a babysit loop goes wrong:
 - Top-level review bodies. This is where Greptile summarizes, Codex sometimes posts a numbered list,
   and debate-review posts its round summary. These have no thread to resolve; answer them with one PR
   comment per round. On GitHub they are review objects; on GitLab they are plain notes.
+
+- Edited issue comments. On GitHub, verify the expected Codex app identity
+  before reading its summary. Compare each reported commit SHA with the live
+  head, including the security review if present. Recheck after a push.
 
 The harvester is **not bundled**. Do not execute the missing `scripts/threads.sh`
 or import an upstream script blindly. Use authenticated forge read APIs and fetch all
@@ -81,6 +84,4 @@ over it. That has happened. GitHub tooling fails by returning less data, not by 
 pagination rule.
 
 Never describe an object you did not fetch. If a query for a specific id returns empty, that is a
-stop signal. Say "I can't see it" and fetch it another way (`gh api .../reviews/<id>`), never narrate
-its presumed content. Related trap: every inline thread reply arrives wrapped in a zero-byte
-`
+stop signal. Say "I can't see it" and fetch it another wa

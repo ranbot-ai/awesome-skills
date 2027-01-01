@@ -3,7 +3,7 @@ name: cli-for-agents
 description: Select and invoke structured (--json), non-interactive, output-bounded CLI tools across eight software engineering workflows instead of scraping TTY text. 
 category: AI & Agents
 source: antigravity
-tags: [pdf, api, mcp, ai, agent, workflow, document, cro]
+tags: [pdf, api, mcp, ai, agent, workflow, document, presentation, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/cli-for-agents
 ---
 

@@ -3,7 +3,7 @@ name: approved-job-receipt
 description: Use when a TypeScript app runs a long report as a human-approved Vercel AI SDK tool. Prevent duplicate job submission and let the owner recover the result after chat closes or a reply is lost. 
 category: AI & Agents
 source: antigravity
-tags: [typescript, ai, agent, llm, design]
+tags: [typescript, ai, agent, llm, design, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/approved-job-receipt
 ---
 
@@ -26,6 +26,8 @@ Inspect the installed AI SDK version, authentication, durable store and existing
 Keep an existing queue. If none exists, start with a jobs table and a separate process when the app can host one. The application can commit the decision and job together. Multiple servers need a shared store.
 
 ## How It Works
+
+**If the person already clicked**, recover first. Use an authenticated, uncached read of the original chat and action, even if the UI still shows `approval-responded`. Compare the saved message ID and input with the server's original proposal. Stop on missing or mismatched evidence. Do not reinitialize storage, call `sendMessage()` or replay the decision POST.
 
 ### 1. Bind a human decision to one request
 
@@ -65,13 +67,4 @@ and saves separately. Lose both replies, reopen the original store and
 show the owner the result without another model turn.
 ```
 
-[Run the local replay](references/acceptance.md#two-callers-one-approved-report) with synthetic data. Expect one queue save. A different chat that reuses the same tool call ID must get no result.
-
-```text
-Add a stockout simulation to our AI SDK tool. Use SQLite and a fake runner.
-Ask before submitting seed 41, stock 300 and 100000 trials. Save the decision,
-exit before dispatch and reopen the chat. Then drop the submission reply
-and replay the same approval after another restart.
-```
-
-Expect one submission, the original request ID and `submissio
+[Run the local replay](references/acceptance.md#two-callers-one-approved-report) with synthetic data. Expect one queue save. A different chat that reuses the same tool call ID must get no

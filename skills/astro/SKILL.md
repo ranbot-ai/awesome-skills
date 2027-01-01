@@ -36,7 +36,7 @@ npm run dev
 Add integrations as needed:
 
 ```bash
-npx astro add tailwind        # Tailwind CSS
+npx astro add tailwind        # Tailwind 4 via Vite on Astro 5.2+
 npx astro add react           # React component support
 npx astro add mdx             # MDX support
 npx astro add sitemap         # Auto sitemap.xml
@@ -97,35 +97,39 @@ Dynamic route with `getStaticPaths`:
 
 ```astro
 ---
-// src/pages/blog/[slug].astro
+// src/pages/blog/[...slug].astro
+import { getCollection, render } from 'astro:content';
+
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map(post => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 ---
 
 <h1>{post.data.title}</h1>
 <Content />
 ```
 
-The collection examples in Steps 3–4 and RSS use the legacy pre-Astro-5 content API (`src/content/config.ts`, `post.slug`, `post.render()`). Do not combine them with a new project unchanged: select the API for the installed major, migrate to content loaders and `render()` as required, and import `getCollection` in the dynamic page. Tailwind integration setup also depends on its major. See the [Astro 5 migration guide](https://docs.astro.build/en/guides/upgrade-to/v5/).
+[Astro 6 removed automatic legacy collection support](https://docs.astro.build/en/guides/upgrade-to/v6/). These [content collection](https://docs.astro.build/en/guides/content-collections/) examples use the Content Layer and a rest parameter for nested IDs. When migrating, compare generated URLs with existing permalinks before publishing.
 
 ### Step 4: Content Collections
 
 Content collections give you type-safe access to Markdown and MDX files:
 
 ```typescript
-// src/content/config.ts
-import { z, defineCollection } from 'astro:content';
+// src/content.config.ts
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const blog = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
@@ -150,7 +154,7 @@ const posts = (await getCollection('blog'))
 <ul>
   {posts.map(post => (
     <li>
-      <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+      <a href={`/blog/${post.id}/`}>{post.data.title}</a>
       <time>{post.data.date.toLocaleDateString()}</time>
     </li>
   ))}
@@ -179,11 +183,4 @@ import VideoPlayer from '../components/VideoPlayer.svelte';
 <!-- Hydrate only when browser is idle -->
 <Analytics client:idle />
 
-<!-- Hydrate only on a specific media query -->
-<MobileMenu client:media="(max-width: 768px)" />
-```
-
-### Step 6: Layouts
-
-```astro
----
+<!-- Hydrate only on a specific media query -

@@ -41,7 +41,7 @@ Those decisions are here.
   - `clerk-setup`, `clerk-nextjs-patterns`, `clerk-custom-ui`, `clerk-orgs`, `clerk-billing`, `clerk-webhooks`, `clerk-testing`;
   - `clerk-backend-api` (browse and call the Backend API);
   - `clerk-cli`.
-- **Install and vendor the skills instead of relying on API memory.** Run `npx skills add clerk/skills` with the open `skills` CLI. Vendor them into the product's skills folder so they load whenever Clerk is touched, and prefer them over training-era memory of the API.
+- Use already reviewed Clerk references for the frameworks in this project. Any new installation needs approval of the source, revision and files. Inspect the package before enabling it.
 - **Pin the skills and update them deliberately.** A `skills-lock.json` records each skill's source, its path and a content hash. `npx skills update` refreshes them on purpose.
 - **Refuse vendor suggestions that contradict this skill.** These include:
   - `createRouteMatcher` path lists;
@@ -54,6 +54,8 @@ Those decisions are here.
 
 ## The choices
 
+For a member-facing MCP server, check the consent screen and actual scopes against the approved client. Test that declining consent grants no access. Keep development and production social sign-in clients separate.
+
 1. **Verify, never decode, always behind one session seam.** Use `SessionVerifier`. Tests substitute a mock verifier when `CLERK_SECRET_KEY` is absent; keyless mode is for development only. → `references/sessions-and-front-door.md § Sessions`
 2. **Store Clerk ids only.** Read names and emails from Clerk at render time. Only the `workspaces` table holds a Clerk org or user id, and, where the product records authorship, one member table beside it holds the user id too (`saas-authorization`).
 3. **Authorization lives with the data, not in a path list.** Clerk v7 deprecates `createRouteMatcher`, and `proxy.ts` only attaches the session. Every protected page and every action checks for itself; a check in a layout alone is not a check.
@@ -63,5 +65,4 @@ Those decisions are here.
    - The member home sends a signed-out visitor to `/sign-in` with a `redirect_url` back to itself.
    - The root `<ClerkProvider>` takes `nonce`, never `dynamic`: the root layout reads it from the request's `content-security-policy` header, the `'nonce-…'` in `script-src` (`references/sessions-and-front-door.md`).
 6. **The front door reads no session.** `/` and every public page never call `auth()`, the seam or `<Show>`, and a signed-in visitor is never redirected away. The header's one button is labelled from the `__client_uat` cookie. → `references/sessions-and-front-door.md § The front door and the member home`
-7. **In the organization shape, *Membership required* goes on at setup, before the first migration.** The authenticated harness then creates each test account's organization. In the individual shape, organizations stay off. → `references/organizations-and-billing.md § Organizations`
-8. **Organization management is Clerk's own modal.** Never build a separate page. What it lacks goes in as a
+7. **In the organization shape, *Membership required* goes on at setup, before the first migration.** The authenticated harness then creates each test account's organization. In the individual shape, organizations stay off. → `references/organizations-and-bil

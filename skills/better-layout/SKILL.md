@@ -20,9 +20,11 @@ Reviews are read-only unless implementation is requested. Preserve unrelated wor
 
 This skill sets grouping, alignment, spacing and responsive structure. It then stress-tests that structure by resizing it, translating it and mirroring it for RTL.
 
-Write every fix in the project's styling system. The numbers below apply only where the project has no spacing scale or density system; otherwise use its tokens. A finding needs a failure you can show, such as a clip, an overlap, a broken mirror or a misread group. A value that differs from these starting points is not one.
+Hit areas and focus behavior belong to `better-accessibility`. Radius and shadows belong to `better-ui`, and animation to `better-motion`. Line length, text spacing and truncation mechanics belong to `better-typography`. The words themselves belong to `better-writing`.
 
-Hit areas and focus behavior belong to `better-accessibility`. Radius, shadows and animation belong to `better-ui`. Line length, text spacing and truncation mechanics belong to `better-typography`. The words themselves belong to `better-writing`.
+## Show the failure, not the difference
+
+Write every fix in the project's styling system. The numbers below apply only where the project has no spacing scale or density system; otherwise use its tokens. A finding needs a failure you can show, such as a clip, an overlap, a broken mirror or a misread group. A value that differs from these starting points is not one.
 
 ## Group with space, not lines
 
@@ -30,7 +32,7 @@ Space groups first, background shapes second, separator lines last and only wher
 
 ## Keep controls distinct from content
 
-Give every interactive element a background shape, a border, an underline or a consistent placement zone such as a toolbar. A control styled like the static text beside it does not read as a control. See [grouping-and-alignment.md](grouping-and-alignment.md#keep-controls-distinct-from-content).
+Give every interactive element a background shape, a border, an underline or a consistent placement zone, such as a toolbar or the last column of a table. One of these is enough. A control styled like the static text beside it does not read as a control. When a dedicated column makes repeated actions easy to spot, leave them borderless. Keep the secondary action quieter than the primary one. See [grouping-and-alignment.md](grouping-and-alignment.md#keep-controls-distinct-from-content).
 
 ## Align to shared edges
 
@@ -46,7 +48,7 @@ The most important content sits near the top and the leading edge. Within a row,
 
 ## One primary action per view
 
-Give each view one primary action. Put secondary actions behind a menu once there are more than 3. Prefer a short view that links deeper over one long view that shows everything at the top level. `better-colors` owns how color marks the primary action.
+Give each view one primary action. Once a view has more than 3 secondary actions, put them behind a menu. Prefer a short view that links deeper over one long view that shows everything at the top level. `better-colors` owns how color marks the primary action.
 
 ## Hint at hidden content
 
@@ -60,4 +62,4 @@ Without an established density system, start with `12px` between adjacent border
 
 ## Inset buttons from the edges
 
-In content layouts, keep full-width buttons inside the layout margins, starting near `16px` inline on mobile. Edge-to-edge actions work when they follow established platform chrome, account for safe areas and stay distinguishable from system UI. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#inset-buttons-
+In content layouts, keep full-width buttons inside t

@@ -20,9 +20,11 @@ Reviews are read-only unless implementation is requested. Preserve unrelated wor
 
 This skill builds and audits color systems. It generates ramps, maps their steps to roles and token names, converts notation and measures rendered contrast pairs.
 
-Never report a contrast value you did not measure, and never estimate a color you could compute. Notation, a tinted neutral and a gradient's interpolation space are project choices, not findings. A broken role mapping, a failing pair and an out-of-gamut step are findings. Perceived lightness throughout means OKLCH `L`, from `0` to `1`.
-
 Whether a pair is required to pass belongs to `better-accessibility`. Surfaces, shadows and icon color belong to `better-ui`.
+
+## Measured, not estimated
+
+Never report a contrast value you did not measure, and never estimate a color you could compute. Notation, a tinted neutral and a gradient's interpolation space are project choices, not findings. A broken role mapping, a failing pair and an out-of-gamut step are findings. Perceived lightness throughout means OKLCH `L`, from `0` to `1`.
 
 ## Match the project's color system
 
@@ -73,4 +75,4 @@ The space is a look, not a correctness setting. Default to `in oklab`, and reach
 | Pattern | Fix |
 | --- | --- |
 | A hex, `rgb(` or `oklch(` literal in a component file where a token exists | Reuse or add the role token, in the project's notation |
-| One `oklch(` value in a codeb
+| O

@@ -30,7 +30,7 @@ Read the reference files before proceeding:
 
 ---
 
-## When to activate this skill
+## When to Use
 
 Activate when the user:
 
@@ -73,3 +73,5 @@ All tools are available via the `monte-carlo-mcp` MCP server.
 ---
 
 ## How to approach automated triage
+
+Read `reference

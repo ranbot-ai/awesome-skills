@@ -12,7 +12,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/blen
 
 ## Limitations
 
-Adapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/rendering/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/rendering). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.
+Adapted 2026-12-13 from the [upstream guide](https://github.com/arjun988/blender-skills/blob/7867ac6d76b274f6b7fce65d53d996e4aed3ef2c/.claude/skills/rendering/SKILL.md). Resolve relative file paths in [its source directory](https://github.com/arjun988/blender-skills/tree/7867ac6d76b274f6b7fce65d53d996e4aed3ef2c/.claude/skills/rendering). Work on a copy of the scene. Check the Blender version and available MCP operations before making edits.
 
 Appropriate engine selection. Optimized settings. Production render passes.
 
@@ -116,7 +116,7 @@ When matching a photo/concept (`../references/reference-image-match.md`):
 | Exposure | 0.15–0.45 typical; hull must read, not clip white |
 | Preview playback | EEVEE, motion blur off, `taa_samples` 1–8 |
 | Final still | Render at hero `CAM_*` — compare to reference |
-| Compare tool | `get_viewport_screenshot` or bpy render still |
+| Compare tool | Verified camera preview (see [MCP tool reference](https://github.com/arjun988/blender-skills/blob/7867ac6d76b274f6b7fce65d53d996e4aed3ef2c/.claude/skills/references/mcp-tools.md)) or bpy render still |
 
 Run `../references/visual-match-checklist.md` before delivery.
 
@@ -149,7 +149,7 @@ Run `../references/visual-match-checklist.md` before delivery.
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
-| Pass compositing | [`references/render-passes.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/rendering/references/render-passes.md) | Multi-pass output |
-| NPR/stylized render | [`references/npr-rendering.md`](https://github.com/arjun988/blender-skills/blob/7b6c2b12b00c9774d4e504f785db32ce9761f250/.claude/skills/rendering/references/npr-rendering.md) | Stylized-style projects |
+| Pass compositing | [`references/render-passes.md`](https://github.com/arjun988/blender-skills/blob/7867ac6d76b274f6b7fce65d53d996e4aed3ef2c/.claude/skills/rendering/references/render-passes.md) | Multi-pass output |
+| NPR/stylized render | [`references/npr-rendering.md`](https://github.com/arjun988/blender-skills/blob/7867ac6d76b274f6b7fce65d53d996e4aed3ef2c/.claude/skills/rendering/references/npr-rendering.md) | Stylized-style projects |
 | Reference image match | `../references/reference-image-match.md` | Photo/concept attached |
-| Visual match validation | `../references/visual-match-checklist.md` | Before delivery |
+| Visua

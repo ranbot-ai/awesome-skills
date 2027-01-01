@@ -11,15 +11,15 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/anim
 # Animation Vocabulary
 
 
-AAS adaptation of [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/a81dbca07f2217b7103e510c0f13f8d5b017afc9/skills/animation-vocabulary) at `a81dbca07f2217b7103e510c0f13f8d5b017afc9`. Copyright Emil Kowalski; MIT license retained in LICENSE.
+AAS adaptation of [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/animation-vocabulary) at `3ee2f065beba5b627beba0217d79d17b9c2a8423`. Copyright Emil Kowalski; MIT license retained in LICENSE.
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+If the user runs this skill on its own, with no request attached, reply only with:
 
 > I'm ready to put a name to any motion effect you describe, my knowledge comes from Emil Kowalski's animation philosophy.
 
-Do not provide any other information until the user asks a question.
+Otherwise, start on the request.
 
 Turn a vague description of a motion or effect into the precise term, so the user knows what to ask for.
 
@@ -37,7 +37,7 @@ If several terms could fit, list the best match first, then 1–2 alternates wit
 
 1. **Read for intent, not keywords.** Users describe what they *see* or *feel* ("springy", "slides off", "draws itself in"), not the technical name. Map the sensation to the glossary below.
 2. **Quote the glossary verbatim.** Its descriptions are authoritative — use them as-is, don't paraphrase.
-3. **Disambiguate close terms.** When two compete (*Clip-path* vs *Mask*, *Pop in* vs *Bounce*, *Shared element transition* vs *Layout animation*), contrast them so the user can pick.
+3. **Disambiguate close terms.** When two compete (*Clip-path* vs *Mask*, *Pop in* vs *Bounce*, *Shared element transition* vs *Layout animation*, *Number ticker* vs *Count-up*), contrast them so the user can pick.
 4. **When nothing matches exactly,** name the closest term and say plainly it's an approximation, or describe the effect in the glossary's vocabulary (e.g. "that's a *stagger* of *scale-in* entrances").
 5. **Stay within this glossary.** If a term genuinely isn't here, say so rather than inventing one — though you may explain the concept using these words.
 6. **Keep it tight.** A naming question wants a name, not an essay. Lead with the term; expand only if asked.
@@ -71,8 +71,6 @@ Output:
 
 ## Glossary
 
-_A curated snapshot mirroring the project's `/vocabulary` page; keep the two in sync when either changes._
-
 ### Entrances & Exits — how elements appear and disappear
 - **Fade in / Fade out** — Element appears or disappears by changing opacity.
 - **Slide in** — Element enters by sliding in from off-screen (left, right, top, or bottom).
@@ -97,4 +95,6 @@ _A curated snapshot mirroring the project's `/vocabulary` page; keep the two in 
 - **Rotate** — Spin an element around a point.
 - **Skew** — Slant an element along the X or Y axis, shearing it out of its rectangular shape.
 - **3D tilt / Flip** — Rotate in 3D space (rotateX / rotateY) to add depth.
-- **Perspective** — How strong the 3D effect looks — a lower value exaggerates depth, li
+- **Perspective** — How strong the 3D effect looks — a lower value exaggerates depth, like the viewer is closer.
+- **Transform origin** — The anchor point a scale or rotation grows or spins from.
+- *

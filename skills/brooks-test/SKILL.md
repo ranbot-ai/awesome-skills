@@ -1,9 +1,9 @@
 ---
 name: brooks-test
 description: Review test-suite quality using established testing literature; identify brittleness, mock abuse, unclear fixtures, weak assertions, slow feedback, and maintenance risks. 
-category: Development & Code Tools
+category: Document Processing
 source: antigravity
-tags: [ai, template, security, rag]
+tags: [ai, template, document, security, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/brooks-test
 ---
 
@@ -25,6 +25,8 @@ Use when assessing whether a test suite catches meaningful regressions. Look for
 
 **If the user has not shared test files or pointed to a test directory:** apply Auto
 Scope Detection from `../_shared/common.md` to determine the review scope before proceeding.
+
+Trace the contract through the caller and implementation before trusting an assertion. For a disputed boundary, compare the inputs just below, at and just above it with the documented result. Distinguish a production defect from an incorrect expectation or an unresolved requirement. A passing suite can still miss a boundary. Label proposed cases as unrun unless you have execution evidence.
 
 1. Build the test suite map (guide's "Before You Start" section)
 2. Scan for each test decay risk in the order specified (Steps 1–4 of the guide)

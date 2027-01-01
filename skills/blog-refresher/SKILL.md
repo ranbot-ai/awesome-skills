@@ -42,6 +42,7 @@ Keep messages short and actionable until the final refreshed content.
 BASIC METRICS
 □ Word count
 □ Last updated
+□ For an authorized Search Console property, compare this page’s impressions, CTR, average position and declining queries over matched windows. Use an export or an existing approved connector such as LinkDR (`linkdr_query_my_gsc` with a page filter).
 □ Current ranking for the main keyword (if Search Console or rank data exists)
 □ Page traffic per month (if analytics exists)
 
@@ -156,15 +157,4 @@ Present the plan before writing:
 The post ranks #[X] and has fallen behind on [areas]. This refresh adds [N] sections and updates [N] outdated elements.
 
 ### Key findings
-1. Content depth: competitors average [X] words vs [Y]
-2. Missing topics: [top 3 gaps]
-3. Outdated elements: [main issues]
-4. Opportunity: [unique angle]
-
-### Gap table
-### New outline
-
-Shall I write the refreshed version? Any sections to prioritize?
-```
-
-Do not promise specific ranking
+1. Content depth: competitors averag

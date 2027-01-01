@@ -35,6 +35,8 @@ Nearby skills: `chord-token-safety-check` gives a safety verdict, `moltnode-chai
 - No account is needed. Without a key the API answers with a per-IP rate limit (the `x-ratelimit-limit` header read 60 per minute on 2026-12-02).
 - Use the anonymous request by default. A ChordSI key can draw on prepaid credit. Check the current billed terms, ask for explicit permission and a request limit before using the key, then send it only to the approved HTTPS API origin without following redirects.
 
+For a keyed request, check the monthly allowance remaining on that account and the current per-call rate. Count symbol resolution, extra pages and retries against the approved limit when applicable. If the remaining allowance is unknown, treat the next call as potentially billable.
+
 ## How It Works
 
 ### 1. Establish the inputs
@@ -85,6 +87,4 @@ Expected result: holder count, ranked top balances with wallet or pool tags, top
 
 ## Limitations
 
-- Full address lists exist only on Robinhood Chain and Arc. Other EVM chains give a count and a top-10 share; when GoPlus does not answer, both are unknown.
-- A token the ledger has not tracked before starts with `HOLDERS_PENDING`; the full list follows a few minutes later.
-- A `402` means the key's credit is empty or a spending limit was reached: tell the user,
+- Full address lists exist only on Robinhood Chain and Arc. Other EVM chains giv

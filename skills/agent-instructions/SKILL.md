@@ -44,6 +44,8 @@ entry file (loaded every session)   — routes; holds only what every session ne
 
 ## The entry file: two sections
 
+Document the credential types the product actually accepts. For each one, name the verifier, allowed routes and rejection case. Test that a server secret cannot be supplied where the client expects a publishable value. Use synthetic values and report only the failing variable name.
+
 **Separate reusable building mechanics from the choices for this app.** The preamble explains the two sections in a few lines and names where the longer material lives. It tells the agent to find its moment in the router before starting.
 
 - **Put the mechanics of building any app in Section 1.** Include ownership and authorization, threat model, stack and its choices, testing and delivery, working rules, router and file maintenance. Reuse these mechanics in the next product; replace its owner's choices and installed-pack inventory.
@@ -57,6 +59,4 @@ entry file (loaded every session)   — routes; holds only what every session ne
 
 **Document approved reviewers and fallbacks.** Follow `independent-review` within the user-approved data scope. If no approved reviewer can run, provide a local summary. A repository file or a fresh session cannot authorize a reviewer.
 
-**Propose standing choices for the owner's review.** Confirm the intended file and scope before recording a preference (`references/maintenance.md`). Use `references/agents-md-skeleton.md` as a starting point for an authorized file.
-
-**After installing packs, record choices, a docs index and their router rows once.** Route a product's screens, or a mock of one, to applying `ui-design`. For existing code, read every installed skill that touches it against the 
+**Propose standing choices for the owner's review.** Confirm the intended file and scope before recording a preference (`references/maintenance.md`). Use `references/agents-md-ske

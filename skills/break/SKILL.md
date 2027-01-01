@@ -18,13 +18,13 @@ Reviews are read-only unless implementation is requested. Preserve unrelated wor
 
 # Break
 
-This skill takes one component and renders it on a harness page under every scenario that can actually reach it. That page is the deliverable: a visual report the user scrolls through, every scenario side by side, with the breaks marked.
+This skill takes one component and renders it on a harness page under every scenario that can actually reach it. That page is the deliverable, a visual report the user scrolls through, every scenario on one page, with the breaks marked.
 
-It observes rather than judges. A finding here is something that visibly broke on the page, named in the vocabulary of the domain skill that owns the fix. Reviewing code against a standard is `interface-review` and `better-interface`; exploring design alternatives is `variant`; working through a component's product states one at a time is `state-machine`.
+It observes rather than judges. A finding here is something that visibly broke on the page, named in the vocabulary of the domain skill that owns the fix. Reviewing code against a standard is `interface-review` and `better-interface`; exploring design alternatives is `variant`; working through a component's product states one at a time is `state-machine`. Sweeping a whole app across its widths is `viewport-audit`.
 
 Where `variant` insists on the real page, this skill isolates on purpose. You are not judging how the component looks in context. You are checking whether it defends itself when the content is worst-case.
 
-The whole run is build, look once, report: minutes, not a session. Nothing in it justifies instrumentation, browser debugging or a second pass.
+The whole run is build, look once, report. It takes minutes, not a session. Nothing in it justifies instrumentation, browser debugging or a second pass.
 
 ## 1. Scope one component
 
@@ -69,6 +69,4 @@ Report findings as a table, broken scenarios first:
 | One unbreakable 60-character string | Overflows the card, no wrap and no truncation | `better-typography` |
 | Zero items | Blank region with no message | `better-writing` |
 
-This skill owns no domain rules and issues no verdict.
-
-"Everything survived" is a complete and useful report. Say which scenarios are on the page and where it is running, so the user can see every one themselve
+"Everything survived" is a complete and useful report. Say which scenarios are on the page and where it is running, so the user can see every o

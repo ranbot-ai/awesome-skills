@@ -147,6 +147,4 @@ Mental entities link to supporting evidence for traceable reasoning:
 
 ## Temporal Dimensions
 
-Mental states persist over bounded time periods:
-
-``
+Record when a fact applied and when the agent learne

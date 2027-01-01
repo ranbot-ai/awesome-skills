@@ -28,7 +28,7 @@ Change-scoped review of uncommitted work, branches and pull requests belongs to 
 
 Press hard on the escalation triggers and leave deliberate project choices alone. A trigger is a failure whatever the style guide says. A density, radius or voice you merely disagree with is not a finding.
 
-The bar for reporting is evidence. The bar for `Approve` is that you inspected what you claim to have inspected.
+The bar for `Approve` is that you inspected what you claim to have inspected.
 
 ## 1. Resolve the scope first
 
@@ -61,7 +61,7 @@ Load every owning skill below and complete each domain review before consolidati
 3. `better-writing`
 4. `better-typography`
 5. `better-colors`
-6. `better-ui`
+6. `better-ui` (check both visual polish and motion)
 
 From each, take its principles, its references and its verification checks. Its severity ladder and its format are for standalone use; the ones in this file replace them.
 
@@ -75,6 +75,4 @@ Run the safe, relevant checks the project offers. Inspect the rendered interface
 
 ## Require evidence
 
-Every finding cites `path/to/file:line` and shows the current implementation. When runtime behavior determines the result, source alone cannot support a visual finding and a screenshot alone cannot support a code finding.
-
-## Rank by user impact
+Every finding cites `path/to/file:line` and shows the current implementation. Source alone cannot support a visual finding when runtime behavior determines the result. A result that follows from declared values, such as a fixed `384px` panel a

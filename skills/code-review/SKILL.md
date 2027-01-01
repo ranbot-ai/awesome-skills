@@ -3,7 +3,7 @@ name: code-review
 description: 'Review this', 'find bugs', 'is this fix safe': review code for defects that matter, correctness first, each finding refuted before it's reported. 
 category: Document Processing
 source: antigravity
-tags: [claude, ai, agent, document, security, rag, cro]
+tags: [api, claude, ai, agent, document, security, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/code-review
 ---
 

@@ -30,6 +30,8 @@ Nearby skills: `meme-coin-audit` describes a manual audit method; `chord-onchain
 - No account is needed. Without a key the API answers with a per-IP rate limit (the `x-ratelimit-limit` header read 60 per minute on 2026-12-02).
 - Use the anonymous request by default. A ChordSI key can draw on prepaid credit. Check the current billed terms, ask for explicit permission and a request limit before using the key, then send it only to the approved HTTPS API origin without following redirects.
 
+For a keyed request, check the monthly allowance remaining on that account and the current per-call rate. Count symbol resolution, extra pages and retries against the approved limit when applicable. If the remaining allowance is unknown, treat the next call as potentially billable.
+
 ## How It Works
 
 ### 1. Establish the inputs
@@ -80,10 +82,4 @@ Observed on 2026-12-02 for USDC on Base (a snapshot, not a promise of future out
 User request: Is 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 on Base safe to buy?
 Inputs: chain 8453, token address
 Expected result: verdict, score, failed and warned checks with sources, taxes, top-10 share, check time in UTC
-```
-
-## Limitations
-
-- Nine chains only (the table above). Other chains return an error; do not guess.
-- The buy and sell simulation runs only where Chord can route the token. Otherwise tax and honeypot answers come from third-party sources or stay `unknown`.
-- A passing report is not
+`

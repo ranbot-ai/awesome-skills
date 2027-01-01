@@ -9,13 +9,7 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/api-
 
 ## Supporting material availability
 
-This catalog copy contains the inline guidance below, but does not include the following supporting paths. They are external prerequisites, not bundled files:
-
-- `<support-root>/references/domains.md`
-- `<support-root>/references/testmu_example.md`
-
-Obtain the required material from the [declared upstream source](https://github.com/LambdaTest/agent-skills), or from a user-provided installation of that source. Resolve each path relative to that installation, inspect its contents, and verify any applicable license and execution prerequisites. Do not run a command or claim a referenced procedure was followed until its required file exists. Do not fabricate the missing scripts or treat an unrelated file with the same name as equivalent. Independent steps fully documented here can proceed within the user’s authorized scope; report any dependent step as unavailable.
-
+Use the bundled [domain lists](reference/domains.md) and [worked example](reference/testmu_example.md) as design aids. Verify resource names and security requirements against the target service. The example is illustrative.
 
 # API Designer Skill
 ## When to Use
@@ -136,4 +130,22 @@ Choose based on context:
 
 ## Domain Reference Cheatsheet
 
-Read `references/domains.md` for pre-built resource lists per domain (hotel booking, e-commerce, social media, etc.) to accelerate en
+Read `reference/domains.md` for pre-built resource lists per domain (hotel booking, e-commerce, social media, etc.) to accelerate endpoint generation without missing obvious resources.
+
+Read `reference/testmu_example.md` for generating API structure and providing examples.
+
+---
+
+## After Completing the API Design
+
+Once the API design output is delivered, ask the user:
+
+"Would you like me to generate API documentation for this design? (yes/no)"
+
+If the user says **yes**:
+- Check if the API Documentation skill is available in the installed skills list
+- If the skill **is available**:
+  - Read and follow the instructions in the API Documentation skill
+  - Use the API design output above as the input
+  - Deliver the documentation as plain text output
+- If the skill **is NOT av

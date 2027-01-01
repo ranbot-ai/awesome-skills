@@ -20,6 +20,8 @@ Reviews are read-only unless implementation is requested. Preserve unrelated wor
 
 This skill writes and reviews interface copy such as labels, errors, empty states and confirmations, along with the terms that run through them. It matches the product's existing voice and flags copy that misleads people or leaves them without a way forward.
 
+## Voice is the product's, not yours
+
 A deliberate brand voice is not a defect. Raise a departure from plain language only when it creates inconsistency, ambiguity, translation risk or a tone the stakes don't support. Rewording that merely suits your taste is not a finding.
 
 How copy renders, including `text-transform`, truncation and smart punctuation, belongs to `better-typography`. Error markup, announcements and the attributes that carry accessible names belong to `better-accessibility`. Room for translated strings belongs to `better-layout`.
@@ -36,7 +38,7 @@ New copy uses the terms on that list. A synonym is a finding only where the same
 
 ## One voice, one vocabulary
 
-The product has one voice and its existing copy establishes it. A local edit does not get to invent a new one. If it's "Archive" in the menu, it isn't "Move to storage" in the toast.
+If it's "Archive" in the menu, it isn't "Move to storage" in the toast.
 
 A multi-step flow uses one vocabulary throughout: "Get started" to enter, either "Continue" or "Next" to advance, "Done" to finish. Tone flexes with the stakes:
 
@@ -61,7 +63,7 @@ Skip unnecessary gender: "Subscribers can post recipes", not "each subscriber ca
 
 ## Build strings whole
 
-Never assemble a sentence from fragments around a variable (`"You have " + n + " new messages"`), because word order changes per language. Write one message with placeholders, and use the locale's plural rules rather than `n === 1 ? "" : "s"`. Many languages have more than two plural forms. Format numbers, dates and lists through `Intl`. Recipes are in [patterns.md](patterns.md#plurals-and-placeholders).
+Never assemble a sentence from fragments around a variable (`"You have " + n + " new messages"`), because word order changes per language. Write one message with placeholders, and use the locale's plural rules rather than `n === 1 ? "" : "s"`. Many languages have more than two plural forms. Format numbers, dates and lists through `Intl`. Recipes are in patterns.md under [plurals](patterns.md#plurals-and-placeholders) and [locale formatting](patterns.md#locale-formatting).
 
 ## Verb-first buttons
 
@@ -77,4 +79,4 @@ A bare "Learn more" breaks down as soon as two appear on one page. Suffix each o
 
 ## One capitalization policy
 
-Pick title case or sentence case per element type, then apply it to every instanc
+Pick title case or sentence case per element type, then apply it to every instance of

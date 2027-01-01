@@ -3,7 +3,7 @@ name: constraint-driven-development
 description: Write the project quality bar as enforced CONSTRAINTS.md so agents stop quietly lowering it: coverage, performance, accessibility thresholds watched on every diff. 
 category: Security & Systems
 source: antigravity
-tags: [python, markdown, mcp, claude, ai, agent, automation, workflow, template, security]
+tags: [python, markdown, mcp, claude, ai, agent, automation, workflow, template, document]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/constraint-driven-development
 ---
 
@@ -102,9 +102,9 @@ One file at the repo root. Any agent on any harness can read it, and a change to
 ```markdown
 # Constraints
 
-Last reviewed: 2026-08-08 by @addy
+Last reviewed: <YYYY-MM-DD> by @<owner>
 
 ## Floor (always enforced, no setup required)
 
 - No new suppression comments: `@ts-ignore`, `eslint-disable`, `# noqa`, `# type: ignore`
-- No unimplemented 
+- No unimpleme

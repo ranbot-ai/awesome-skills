@@ -3,7 +3,7 @@ name: analytics-tracking
 description: Design, audit, and improve analytics tracking systems that produce reliable, decision-ready data. 
 category: Document Processing
 source: antigravity
-tags: [ai, design, document, seo, cro, marketing]
+tags: [ai, design, document, rag, seo, cro, marketing]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/analytics-tracking
 ---
 

@@ -3,7 +3,7 @@ name: awesome-video
 description: Make a finished video (MP4) from code on the user's machine: launch films, explainers, demos, shorts, animated charts, or cuts of real footage. 
 category: Creative & Media
 source: antigravity
-tags: [python, javascript, node, api, ai, agent, template, design, image, stripe]
+tags: [python, javascript, node, api, ai, agent, workflow, template, design, image]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/awesome-video
 ---
 
@@ -24,11 +24,11 @@ Rendering correctly is the easy part. Most generated videos render without an er
 
 ## Prerequisites
 
-This edition contains the [brief](assets/template/brief.md) and nine directing and review references. The renderer, model files, fonts, browser and project template stay in the [pinned upstream kit](https://github.com/awesome-video-skills/awesome-video-skills/tree/a68b235570dc71168af3ea5c4b4944a54a2c2ac5/skills/awesome-video). All script, font and asset paths below and in the references refer to that kit. Without a trusted, reviewed local copy, deliver the brief, beat sheet and shot list only. Never claim a render or playback you could not verify.
+This edition contains the [brief](assets/template/brief.md) and nine directing and review references. The renderer, model files, fonts, browser and project template stay in the [pinned upstream kit](https://github.com/awesome-video-skills/awesome-video-skills/tree/5adb324f8230e1194985b2835fd34d98cc40cdbb/skills/awesome-video). All script, font and asset paths below and in the references refer to that kit. Without a trusted, reviewed local copy, deliver the brief, beat sheet and shot list only. Never claim a render or playback you could not verify.
 
 Confirm the destination and scope before installing dependencies or running project code. Use a fresh project without secrets, symlinks or unrelated files. Review each script and dependency and use only approved local assets. Do not run downloaded models without independently verifying their integrity and permissions. Avoid remote resources and keep the preview server local.
 
-- Node 20 or newer, FFmpeg and a Chromium browser. Narration and photo tools also need `uv` (Python).
+- Node 20 or newer, FFmpeg and a Chromium browser. Narration, speech editing and photo tools also need `uv` (Python).
 - **Ask before each download.** `new.mjs` runs `npm install` for `playwright-core` unless you pass `--no-install`. `voice.py` fetches a speech model (about 340 MB) from GitHub on first use, and `uv run` fetches the Python packages named at the top of each script. If the user declines narration, make the film with music and on-screen text.
 - Rendering itself needs no account, key or network connection, and costs nothing.
 
@@ -38,7 +38,7 @@ Set `SKILL` to the reviewed upstream `skills/awesome-video` folder. Work in the 
 
 1. **Decide.** Fill in `brief.md`: one idea, a look, and a beat sheet. Read [references/story.md](references/story.md).
 2. **Start.** `node "$SKILL/scripts/new.mjs" my-video --format wide --no-install` (or `vertical`, `square`).
-3. **Voice first, if there is one.** Write `script.json`, then `uv run "$SKILL/scripts/voice.py" my-video`. Scene lengths come from real speech, so do this before animating. No voice? Choose a tempo and put scene lengths on its bars.
+3. **Voice first, if there is one.** For recorded speech, agree on the [transcript edit](references/footage.md) before timing any animation. For new narration, use the following workflow. Write `script.json`, then `uv run "$SKILL/scripts/voice.py" my-video`. Scene lengths come from real speech, so do this before animating. No voice? Choose a tempo and put scene lengths on its bars.
 4. **Build stills.** Write the finished layout of every scene with no motion. Run `check.mjs` and look at `build/sheet.png`. Fix the design now, because motion will not rescue a weak frame.
 5. **Animate.** Read [references/motion.md](references/motion.md) for judgement and [references/engine.md](references/engine.md) for the API. Put an `s.sfx()` mark wherever something lands.
 6. **Sound.** `render.mjs --timeline`, then `sound.mjs`. Read [references/sound.md](references/sound.md).
@@ -53,4 +53,4 @@ Tell the user where the file is, how long it is, and anything you could not veri
 
 **One idea.** Write the sentence that a viewer would repeat to a friend. A scene that does not serve that sentence goes, however pretty it is.
 
-**Show the thing itself.** Use the real product screen, the real number, the real code, or the video's own timeline. When you do not have the real thing, ask for it or draw something specific. Never invent statist
+**Show the thing itself.** Use the real produc
