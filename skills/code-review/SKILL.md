@@ -1,9 +1,9 @@
 ---
 name: code-review
-description: 'Review this', 'find bugs', 'is this fix safe': review code for defects that matter, correctness first, each finding refuted before it's reported. 
+description: 'Review this', 'find bugs', 'is this fix safe': review code for defects that matter, correctness first, each finding checked against counterevidence before reporting. 
 category: Document Processing
 source: antigravity
-tags: [api, claude, ai, agent, document, security, rag, cro]
+tags: [api, ai, agent, document, security, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/code-review
 ---
 
@@ -12,18 +12,20 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/code
 
 ## Operational boundaries
 
+Review is read-only. Trace hypothetical orderings on paper using supplied code. Never run untrusted project code, issue real writes or replay external requests during a review. Redact secrets and personal information. Related skills are optional references. Use the bundled checklists and report gaps when a tool or reference is absent.
+
 Keep the scope, sandbox, credentials and approval settings supplied by the user or host. Obtain authorization before delegating, exposing project files to another provider, enabling connectors or hooks, using paid services or deploying. Use synthetic or redacted inputs for examples. Keep security reviews static and defensive, with findings and fixes grounded in source inspection.
 
 ## When to Use
 
-'Review this', 'find bugs', 'is this fix safe': review code for defects that matter, correctness first, each finding refuted before it's reported.
+'Review this', 'find bugs', 'is this fix safe': review code for defects that matter, correctness first, each finding checked against counterevidence before reporting.
 
 
 ## Purpose
 
 **Review for supported defects with concrete consequences and checked counterarguments.** Most review output is noise: unranked suspicions that cannot be acted on. Each finding here needs required behaviour, a feasible trigger, a concrete contradiction, an observable consequence and the strongest counterargument checked.
 
-**the defects reviewers miss are rarely visible inside one file.** They are disagreements between participants that each look reasonable alone. Examples include caller and callee, producer and consumer, writer and later reader, or branches that should establish the same state. A file-by-file checklist never holds both halves together. Review the agreement, not the file.
+**The defects reviewers miss are rarely visible inside one file.** They are disagreements between participants that each look reasonable alone. Examples include caller and callee, producer and consumer, writer and later reader, or branches that should establish the same state. A file-by-file checklist never holds both halves together. Review the agreement, not the file.
 
 ## Structure: one engine, three anchors
 
@@ -48,7 +50,7 @@ code-review dimensions=performance,security
 code-review dimensions=all
 ```
 
-Claude Code ships its own bundled `/code-review`. Use the plugin-qualified form above when you mean this one.
+These examples describe the intended review. When names collide, use the exact qualified name advertised by the active host.
 
 - Bare "review this" or "find bugs" means correctness only.
 - An explicit list selects exactly those sub-cases; `all` selects three. Never silently reinterpret an unknown or empty selection — ask.
@@ -81,6 +83,4 @@ Relevant transitions or orderings:
 Observable consumer or consequence:
 ```
 
-**Establish the obligation without inventing intent.** Use specifications, documented contracts, language or protocol semantics, tests encoding expectations, or a necessary producer/consumer relationship. A consumer's implementation alone does not prove the consumer is right. When participants disagree, explain why the outcome is wrong. The contradiction may be certain while which side should change remains open. Missing documentation is a limitation, not automatically a finding.
-
-**Start where agreements are most likely to break.** Inspect transformed or negotiated values, reassigned identities, asynchronous wor
+**Establish the obligation without inventing intent.** Use specifications, documented contracts, language or protocol semantics, tests encoding expectations, or a necessary producer/consumer relationship. A consumer's implementation alone does not

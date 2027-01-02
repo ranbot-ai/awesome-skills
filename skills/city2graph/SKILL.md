@@ -25,13 +25,15 @@ Choose another approach for:
 
 ## Install
 
+Use a trusted, isolated environment and the project lock. Only install packages if authorized. The examples below target the [1.2.1 release](https://github.com/c2g-dev/city2graph/tree/c5ea945ff34dccf0f28c278bda98c8d55d62a5f9) and the CPU extra is optional.
+
 ```bash
-pip install city2graph              # core: GeoPandas, NetworkX, rustworkx, DuckDB
-pip install matplotlib              # static maps
-pip install "city2graph[cpu]"       # optional: PyTorch Geometric conversion
+python -m pip install city2graph==1.2.1  # core: GeoPandas, NetworkX, rustworkx, DuckDB
+python -m pip install matplotlib              # static maps
+python -m pip install "city2graph[cpu]==1.2.1"       # optional: PyTorch Geometric conversion
 ```
 
-This skill was tested with City2Graph 1.2.1. Check with `python -c "import city2graph; print(city2graph.__version__)"`, and use `help(c2g.<function>)` if another version behaves differently.
+The upstream examples target City2Graph 1.2.1. Check with `python -c "import city2graph; print(city2graph.__version__)"`, and use `help(c2g.<function>)` if another version behaves differently.
 
 ## Find the right function
 
@@ -72,6 +74,4 @@ Sources can be mixed, for example local facilities on Overture streets with an a
 | Question or target | Function | Read |
 | :--- | :--- | :--- |
 | How far, or how long, to the nearest facilities? | `network_costs` (table), `network_cost_matrix` (sparse) | [utils](references/utils.md) |
-| What can be reached within a distance or time? | `create_isochrone` | [utils](references/utils.md) |
-| The same by walking and public transport | Layers joined with `bridge_nodes`, then the two rows above | [transportation](references/transportation.md) |
-| Which streets, stops, or zones matter most? | `gdf_to_nx`, a NetworkX measure, then 
+| What can be reached within a distance or time? | `

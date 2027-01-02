@@ -54,7 +54,7 @@ A ramp holds one hue end to end, peaks in vividness mid-ramp and steps more fine
 
 ## One color, one meaning
 
-Use a color for one purpose across the whole interface, treating anything within `15°` of OKLCH hue as the same color ([color-usage.md](color-usage.md)). Never let color be the only carrier of meaning. Pair it with an icon or a label, a requirement `better-accessibility` owns.
+Use a color for one purpose across the whole interface, flagging hues within `15°` for review in context ([color-usage.md](color-usage.md)). Never let color be the only carrier of meaning. Pair it with an icon or a label, a requirement `better-accessibility` owns.
 
 ## Fill exactly one action per view
 
@@ -75,4 +75,4 @@ The space is a look, not a correctness setting. Default to `in oklab`, and reach
 | Pattern | Fix |
 | --- | --- |
 | A hex, `rgb(` or `oklch(` literal in a component file where a token exists | Reuse or add the role token, in the project's notation |
-| O
+| One `oklch(` v

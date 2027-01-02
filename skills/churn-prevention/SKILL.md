@@ -88,10 +88,10 @@ Offer an optional, skippable reason question. A customer must be able to complet
 Present a targeted offer based on their reason (discount, pause, downgrade, etc.)
 
 **Step 4: Confirmation**
-If they still want to cancel, confirm clearly with end-of-billing-period messaging.
+Confirm the effective date, remaining access and final charges from the actual agreement.
 
 **Step 5: Post-Cancel**
-Set expectations, offer easy reactivation path, trigger win-back sequence.
+Explain reactivation and limit win-back messages to eligible customers who permit them.
 
 ### Exit Survey Design
 
@@ -127,4 +127,4 @@ The key insight: **match the offer to the reason.** A discount won't save someon
 | Not using it enough | Pause (1-3 months) | Free onboarding session |
 | Missing feature | Roadmap preview + timeline | Workaround guide |
 | Switching to competitor | Competitive comparison + discount | Feedback session |
-| Technical issues | Escalate t
+| Technical 

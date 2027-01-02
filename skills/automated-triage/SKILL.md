@@ -15,13 +15,7 @@ Supporting files are included at skill-relative paths. See [UPSTREAM-NOTICE.md](
 
 This skill helps you design, test, and deploy an automated triage agent for Monte Carlo alerts. Rather than a fixed workflow, it gives you the building blocks — a set of MCP tools, a description of each triage stage, and a working example — so you can build a process that matches how your team actually responds to alerts.
 
-> **Monte Carlo tool routing (required):** Always call Monte Carlo MCP tools through this plugin's
-> bundled server, whose fully-qualified tool names are
-> `mcp__plugin_mc-agent-toolkit_monte-carlo-mcp__<tool>` (e.g.
-> `mcp__plugin_mc-agent-toolkit_monte-carlo-mcp__get_alerts`). Bare tool names used in this skill
-> (`get_alerts`, `search`, `get_table`, …) refer to that bundled server. If the session also has a
-> separately-configured `monte-carlo-mcp` server, do **not** route to it — it may point at a
-> different endpoint or credentials.
+> AAS adaptation. The upstream MCP server is a separate prerequisite. Confirm the installed server, account, endpoint, permissions and tool schemas before accessing live alerts. If unavailable, use synthetic examples for planning only.
 
 Read the reference files before proceeding:
 
@@ -57,7 +51,7 @@ Catalog review modification (2026-10-23): the upstream plugin server is not bund
 
 ## Available MCP tools
 
-All tools are available via the `monte-carlo-mcp` MCP server.
+The upstream MCP toolset can include these operations. Confirm names and side effects on the authorized installation.
 
 | Tool                             | Toolset  | Purpose                                                         |
 | -------------------------------- | -------- | --------------------------------------------------------------- |
@@ -74,4 +68,7 @@ All tools are available via the `monte-carlo-mcp` MCP server.
 
 ## How to approach automated triage
 
-Read `reference
+Read `references/triage-stages.md` for a full description of each stage and how to customise it. The high-level flow is:
+
+1. **Fetch alerts** — decide which alerts to triage and over what time window
+2. **Initial investigation** — score every alert by incident likeli

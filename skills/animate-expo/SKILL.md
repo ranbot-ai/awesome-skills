@@ -3,7 +3,7 @@ name: animate-expo
 description: Build React Native and Expo motion with gestures, Reanimated, haptics, accessible fallbacks, and device verification. 
 category: Document Processing
 source: antigravity
-tags: [react, node, api, ai, design, document, presentation, rag, cro]
+tags: [react, api, ai, design, document, presentation, rag, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/animate-expo
 ---
 
@@ -13,19 +13,11 @@ url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/anim
 
 AAS adaptation of [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/animate-expo) at `3ee2f065beba5b627beba0217d79d17b9c2a8423`. Copyright Emil Kowalski; MIT license retained in LICENSE.
 
-## Initial Response
-
-If the user runs this skill on its own, with no request attached, reply only with:
-
-> I'm ready to build animations in Expo and React Native that feel right on a real device, my knowledge comes from Emil Kowalski's animation philosophy.
-
-Otherwise, start on the request.
-
 A construction skill for React Native. It turns a request for motion into an implementation that survives a strict review on a real device — not in the simulator, not on a flagship phone in dev mode.
 
 Mobile changes three things about animation, and everything in this skill follows from them:
 
-1. **There is no hover.** Every affordance the web puts in hover has to live in press, position, or nothing.
+1. **Touch input cannot depend on hover.** Every affordance the web puts in hover has to live in press, position, or nothing.
 2. **There are two runtimes.** Worklets (Reanimated 4) makes this explicit: the React Native runtime, where React renders and your app logic runs, and the UI runtime, where worklets run every frame (plus optional worker runtimes for background work). An animation that touches the RN runtime stutters the moment the app does anything else. The whole craft is keeping motion on the UI runtime.
 3. **The user's finger is on the element.** Gestures are the primary input, so interruptibility and velocity handoff aren't polish — they're the baseline.
 
@@ -41,7 +33,7 @@ Two failure modes, and the first is worse:
 ## Hard Rules
 
 1. **Run the sequence in order.** Steps 1 and 2 gate everything.
-2. **Reanimated, not core `Animated`.** Core `Animated` can't run gesture logic (thresholds, release springs) on the UI thread, and `useNativeDriver` refuses anything but transform and opacity anyway. Reanimated worklets run on the UI thread and keep running while JS is busy.
+2. **Reanimated, not core `Animated`.** Core `Animated` can't run gesture logic (thresholds, release springs) on the UI thread, and native driver property support varies by version. Reanimated worklets run on the UI thread and keep running while JS is busy.
 3. **No approximated values.** Curves and spring configs come from the tables below.
 4. **Reduced motion ships with the animation**, not as a follow-up.
 5. **Feel is judged on a release build on the slowest device you support.** Nothing else counts as verified.
@@ -81,4 +73,6 @@ Walk down; stop at the first that fits.
 | A bottom sheet that is its own screen | **`presentation: 'formSheet'`** — it's a real UISheetPresentationController, free and correct |
 | Tab bar | **`NativeTabs`** (from `expo-router/unstable-native-tabs`) — the platform's real tab bar, its behaviors and transitions included |
 | Context menu, press-and-hold preview | **`Link.Menu` / `Link.Preview`** (Expo Router, iOS-only) — native menus and peek, never rebuilt in JS |
-| Header that collapses into a large title | **`headerLargeTitleEnabled`** on the native stack (iOS-only;
+| Header that collapses into a large title | **`headerLargeTitleEnabled`** on the native stack (iOS-only; `headerLargeTitle` is deprecated) — not a scroll worklet |
+| Pull to refresh | **`RefreshControl`** — hand-roll only when it's a signature interaction (see the threshold recipe) |
+| UI that tracks the keyboard | **`react-native-keyboard-controller`** — the keyboard's real position, frame by fr

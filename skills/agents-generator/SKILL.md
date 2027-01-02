@@ -3,7 +3,7 @@ name: agents-generator
 description: Generate project-specific AGENTS.md and companion rules by analyzing a codebase. Supports full, minimal, update, and dry-run modes with package-manager detection, monorepos, backups, managed blocks, c
 category: AI & Agents
 source: antigravity
-tags: [typescript, claude, ai, agent, workflow, template, document, security, tailwind]
+tags: [typescript, claude, ai, agent, workflow, template, document, security, tailwind, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/agents-generator
 ---
 
@@ -33,8 +33,8 @@ In full mode, for a project that uses **Bun + Next.js 16 + Tailwind + Vitest + S
 
 ```
 AGENTS.md
-├── Setup commands: bun install, bun dev, bun run test:run, bun doctor
-├── Verification Cycle: bunx tsc --noEmit → bun run lint → bun run test:run → bun doctor
+├── Setup commands: bun install, bun run dev, bun run test:run, bun run doctor
+├── Verification Cycle: bun run typecheck → bun run lint → bun run test:run → bun run doctor
 ├── Conventions: "Bun always. Plain TypeScript types + guards."
 └── Architecture → .agents/rules/architecture.md
 
@@ -42,7 +42,7 @@ AGENTS.md
 ├── architecture.md       ← ASCII diagram with real directories, exact versions
 ├── frontend-patterns.md  ← Component rules, state locations, trust boundaries
 ├── server-actions.md     ← downloadVideo() flow, DownloadResult type, rate limiter
-├── testing.md            ← "74 tests in 5 files", vitest commands, mock patterns
+├── testing.md            ← "74 static declarations in 5 test files", vitest commands, mock patterns
 ├── git-workflow.md       ← Conventional commits, pre-commit checks
 └── sdd-workflow.md       ← Preflight defaults, post-apply verification
 ```
@@ -68,16 +68,9 @@ If the user asks to "preview", "show what would change", "dry-run": run all dete
 ## Hard Rules
 
 - **Read before writing, but never read secrets.** Read `package.json`, non-secret config files, and directory structure before generating anything. Never open `.env`, `.env.local`, credential stores, or similarly secret-bearing files. Derive environment variable names only from `.env.example` placeholders and source references such as `process.env.NAME`, without reading or reporting values.
-- **Detect package manager FIRST.** Check lockfiles: `bun.lock`→bun, `pnpm-lock.yaml`→pnpm, `package-lock.json`→npm, `yarn.lock`→yarn. NEVER default to npm. Every command uses the detected PM.
+- **Detect package manager FIRST.** Compare the packageManager field and CI with lockfiles: `bun.lock`→bun, `pnpm-lock.yaml`→pnpm, `package-lock.json`→npm, `yarn.lock`→yarn. NEVER default to npm. Use only the verified manager. If signals conflict or are absent, omit uncertain commands.
 - **Generate only what applies.** No backend rules for frontend-only. No database rules without ORM.
 - **Do not execute project scripts by default.** Package-manager scripts are repository-controlled shell entry points. Detect and document candidate format/lint commands, but do not run them unless the user separately requests execution after the exact script body and invoked tooling have been reviewed.
-- **Validate commands.** Every command in output must exist as a script key in `package.json`.
+- **Validate commands.** Map each project script to a real key in the relevant package using `{pm} run <key>`. Document built-ins like install and workspace commands only when confirmed by project setup or CI. Skip unsafe script names, shell fragments, automatic downloads and unverified commands.
 - **No placeholders.** Reject unresolved template variables, unfinished TODOs and lines containing only an ellipsis. Keep valid syntax such as `fn(...args)` intact.
-- **Backup first.** If files exist, preserve timestamped copies outside generated-rule discovery paths. Refuse symlinked target files or parents. In update mode replace only one well-formed managed block; preserve everything outside it. If markers are absent, duplicated or malformed, propose a diff instead of overwriting.
-- **Preserve policy.** Existing project/user rules outrank templates. Do not infer approval, attribution, branch, release or review rules from stack dependencies. Label proposed new conventions and obtain adoption approval.
-
-## Execution Steps
-
-### Common
-
-1. `git rev-parse --show-topl
+- **Backup first.** If files exist, preserve timestamped copies outside generated-rule discovery paths. Reject symlinked inputs, targets and parents, multiply linked targets and paths outside the project. Use a private backup directory, never overwrite a backup, and recheck targets

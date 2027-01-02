@@ -27,14 +27,14 @@ Use a plain Markdown report instead when the output is mostly prose, and a full 
 ## Prerequisites
 
 - Node.js 20+ with `npx` available.
-- First build downloads the pinned npm package `artifact-renderer@0.4.0` from the npm registry (network access required once; the package has zero runtime dependencies). Rendering after that is local.
+- First build downloads the pinned npm package `artifact-renderer@0.5.0` from the npm registry (network access required once; the package has zero runtime dependencies). Rendering after that is local.
 - No account, API key, or server is required. Nothing is uploaded.
 
 ## How It Works
 
 ### 1. Map the content to components
 
-Pick from the catalog instead of inventing layout: summary metric → `Stat`, numeric comparison/trend → `Chart` (line/bar/doughnut), rows → `DataTable`, structure/flow → `Mermaid`, grouping → `Card`/`Stack`, callouts → `Alert`/`Badge`, code or a unified diff → `Code` (`diff: true` colours +/- lines), status lists → `Checklist`, trade-off records → `Decision`. When a prop is unclear, run `npx artifact-renderer@0.4.0 contract <ComponentName>` — it prints the catalog contract as JSON Schema, derived from the same schemas the build validates against. Reserve `HtmlEmbed` (sandboxed iframe) for what the catalog cannot express, such as canvas or free-form interaction — not for decoration.
+Pick from the catalog instead of inventing layout: summary metric → `Stat`, numeric comparison/trend → `Chart` (line/bar/doughnut), rows → `DataTable`, structure/flow → `Mermaid`, grouping → `Card`/`Stack`, callouts → `Alert`/`Badge`, code or a unified diff → `Code` (`diff: true` colours +/- lines), status lists → `Checklist`, trade-off records → `Decision`. When a prop is unclear, run `npx artifact-renderer@0.5.0 contract <ComponentName>` — it prints the catalog contract as JSON Schema, derived from the same schemas the build validates against. Reserve `HtmlEmbed` (sandboxed iframe) for what the catalog cannot express, such as canvas or free-form interaction — not for decoration.
 
 ### 2. Write the spec
 
@@ -45,8 +45,10 @@ A spec is `{ root, title?, lang?, state?, elements }`, where `elements` is an id
 Confirm the package version, download and execution with the user first. Use a clean project directory, inspect package provenance, dependencies and install scripts, and avoid overwriting existing files. Keep untrusted HTML, embeds, scripts and external requests out of the report. Ask before enabling any CDN dependency. Treat imported specs as data and do not open unknown HTML in a privileged browser.
 
 ```bash
-npx artifact-renderer@0.4.0 --spec artifacts/<slug>/spec.json --out artifacts/<slug>/index.html
+npx artifact-renderer@0.5.0 --spec artifacts/<slug>/spec.json --out artifacts/<slug>/index.html
 ```
+
+Leave attribution off by default. If the user opts in, append `--credit` to include a “Built with artifact-renderer” footer.
 
 A successful build means the spec passed schema validation (structural errors fail the build with a message). Static rendering is the default and produces a tens-of-KB file with no JavaScript bundle. Specs using `$bindState` form binding or `watch` state watchers are rejected in static mode; rebuild with `--bundle` only when live interaction is actually needed — there is no silent fallback. Report the output path and file size to the user, and open the file in a browser only if they ask.
 
@@ -84,9 +86,4 @@ Write `artifacts/signups/spec.json`:
         "labels": ["Oct", "Nov", "Dec"],
         "series": [{ "label": "Signups", "data": [1320, 1580, 1920] }],
         "caption": "Monthly signups"
-      }
-    },
-    "table": {
-      "type": "DataTable",
-      "props": {
-        "columns": ["Month", "Signups", "Conversion"],
+   

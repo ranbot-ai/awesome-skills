@@ -14,7 +14,7 @@ career-ops is a multi-CLI AI job search agent. The routing below is shared acros
 
 ## Project Root Resolution
 
-This catalog ships a **docs-only** router. Do not require the upstream `modes/`, `config/`, or `data/` tree. Use the routing table and discovery menu below. For the full Node runtime (PDF, portal scans, Playwright), clone [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops).
+This catalog ships a **docs-only** router. Do not require the upstream `modes/`, `config/`, or `data/` tree. Use the routing table and discovery menu below. For the separate Node runtime (PDF, portal scans, Playwright), review an approved pinned revision of [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops).
 
 ## Mode Routing
 
@@ -118,4 +118,4 @@ Available commands:
   /career-ops interview/plan → Time-blocked prep plan for an upcoming interview
   /career-ops interview/practice → Practice interview, one question at a time with feedback
   /career-ops interview/debrief → Post-interview debrief: close gaps, predict next round
-  /career-ops pdf       → PDF only, ATS-optimized
+  /career-ops

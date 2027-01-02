@@ -37,7 +37,7 @@ Apple frames design as serving four human needs: **safety/predictability, unders
 
 The moment lag appears, the feeling of directness "falls off a cliff." Response is the foundation everything else is built on.
 
-- **Respond on pointer-down, not on release.** Highlight a button the instant it's pressed. Waiting for `click`/touch-up to show feedback feels dead.
+- **Show feedback on pointer-down.** Use native button activation for the action, supporting keyboard input and cancellation. Clear visual feedback on cancellation or loss of pointer capture. Waiting for `click`/touch-up to show feedback feels dead.
 - **Be vigilant about every latency.** Audit debounces, artificial timers, transition waits, and the ~300ms tap delay. Anything on the input path that isn't essential is a regression.
 - **Feedback must be continuous *during* the interaction, not just at the end.** For a drag, slider, or drawer, update the UI 1:1 with the pointer the whole way through — never animate only when the gesture completes.
 
@@ -55,7 +55,7 @@ The moment lag appears, the feeling of directness "falls off a cliff." Response 
 
 When the user drags something, it must stay glued to the finger — and respect the offset from *where they grabbed it*. Snapping to the element's center on grab breaks the illusion immediately.
 
-- Use Pointer Events with `setPointerCapture` so tracking continues even when the pointer leaves the element's bounds.
+- Offer a non-drag alternative and keyboard controls. Use Pointer Events with `setPointerCapture` so tracking continues even when the pointer leaves the element's bounds.
 - Track a short **velocity/position history** (last few `pointermove` events), not just the current point — you'll need velocity at release.
 
 ```js
@@ -76,8 +76,4 @@ Every animation must be interruptible and redirectable at any moment. A user mus
 - **Always animate from the *presentation* (current) value, never the target value.** On interrupt, read the element's live on-screen transform and start the new animation from there. Starting from the logical/target value causes a visible jump.
 - **Avoid CSS transitions and `@keyframes` for anything gesture-driven** — they can't be smoothly grabbed and reversed mid-flight. Springs animate from the current value by default, which is exactly what interruption needs.
 - **When a gesture reverses, blend velocity — don't hard-cut it.** Replacing one animation with another at a reversal creates a velocity discontinuity, a "brick wall." Spring libraries that carry velocity through a re-target avoid it. (This is what iOS's *additive animations* do natively; on the web, choose a spring library that re-targets from the current velocity.)
-- **Decompose 2D motion into independent X and Y springs.** A single spring on a 2D distance desyncs when X and Y have different velocities.
-
-## 4. Behavior over animation — use springs
-
-> "Think of animation as a conversation between you and the object,
+- **Decompose 2D motion into independent X and Y springs.** A single spring on a 2D distance desyncs w

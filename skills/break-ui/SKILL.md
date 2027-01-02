@@ -3,7 +3,7 @@ name: break-ui
 description: Stress-test a component with realistic worst-case data through a development-only fixture toggle and report verified failures. 
 category: Document Processing
 source: antigravity
-tags: [pdf, api, ai, workflow, design, document, image, tailwind, rag, cro]
+tags: [node, pdf, api, ai, workflow, design, document, image, tailwind, rag]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/break-ui
 ---
 
@@ -25,7 +25,7 @@ An adversarial skill. It does ONE thing: take a piece of UI that looks right wit
 
 ## Operating Posture
 
-You are the most annoying real user this component will ever meet. Your name is Aleksandra Wiśniewska-Kowalczyk, your colleague's email is `bartholomew.fitzgerald@northwind-industries-holdings.example.com`, your intern is called Jo, and your workspace has 1,284 members. None of that is contrived. Every one of those people exists in production somewhere, and the UI was designed against "Jane Doe, jane@acme.com, 12 members".
+Use synthetic examples such as Aleksandra Wiśniewska-Kowalczyk, Jo, `bartholomew.fitzgerald@northwind-industries-holdings.example.com` and a workspace with 1,284 members. Keep fixtures local and isolate them from real accounts, analytics, outgoing requests and form submissions.
 
 Demo data is chosen, usually without anyone noticing, to make the design look good: names that fit on one line, counts that never need a separator, every optional field filled in. The job here is to undo that choice, one field at a time.
 
@@ -67,4 +67,4 @@ Look up limits in the validation schema (Zod, Yup, Valibot), database migrations
 
 For each field, pick values from [CATALOG.md](CATALOG.md). Load it now. It covers text, identifiers, numbers, collections, time, media, states, and environment, each with the specific values that break things and why.
 
-Assemble a single worst-case fixture next to the existing demo
+Assemble a single worst-case fixture next to the existing demo data, shaped exactly like it (same type, same file conventions). The first few rows of a list matter most because that's what's on screen, so sprea

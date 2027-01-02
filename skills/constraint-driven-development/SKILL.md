@@ -3,12 +3,16 @@ name: constraint-driven-development
 description: Write the project quality bar as enforced CONSTRAINTS.md so agents stop quietly lowering it: coverage, performance, accessibility thresholds watched on every diff. 
 category: Security & Systems
 source: antigravity
-tags: [python, markdown, mcp, claude, ai, agent, automation, workflow, template, document]
+tags: [python, typescript, node, markdown, claude, ai, agent, automation, workflow, template]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/constraint-driven-development
 ---
 
 
 # Constraint-Driven Development
+
+## Scope
+
+For reviews, report the current rules and proposed changes without editing anything. Implement only authorized changes. Get explicit scope before installing dependencies, editing agent instructions, enabling hooks or CI, running untrusted code or sharing data with an external service. Respect current protected checks and project budgets. Treat the examples as proposals until the owner adopts and tests them.
 
 ## Overview
 
@@ -40,7 +44,7 @@ Apply this skill when:
 
 ## Loading Constraints
 
-The interview needs a live user. **Don't run it in non-interactive contexts** (CI, `/loop`, autonomous runs). If constraints are missing and you're in one of those, apply the Floor below, note that you did, and flag the rest for a human.
+The interview needs a live user. **Don't run it in non-interactive contexts** (CI, `/loop`, autonomous runs). If constraints are missing and you're in one of those, use the Floor below as a read-only review checklist. Report uncovered checks. Never install or impose new gates in unattended mode.
 
 ## The Process
 
@@ -93,18 +97,4 @@ GUESS: About 90 seconds. Longer and you'll stop running it.
 DEFAULT if unsure: 90 seconds at task end, unlimited in CI.
 ```
 
-Stop at four. A twelve-question intake produces a config nobody understands and a user who regrets starting.
-
-### Step 3: Write CONSTRAINTS.md
-
-One file at the repo root. Any agent on any harness can read it, and a change to it shows up in review where it belongs.
-
-```markdown
-# Constraints
-
-Last reviewed: <YYYY-MM-DD> by @<owner>
-
-## Floor (always enforced, no setup required)
-
-- No new suppression comments: `@ts-ignore`, `eslint-disable`, `# noqa`, `# type: ignore`
-- No unimpleme
+Stop

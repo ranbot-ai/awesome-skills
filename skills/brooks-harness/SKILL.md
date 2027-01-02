@@ -23,7 +23,7 @@ parallel team.
 
 ## Imported prerequisites
 
-This tree contains only SKILL.md, not `.claude/agents/`, eval harnesses, manifests or release tooling. Use this only in the actual reviewed upstream maintenance checkout with current user authorization for delegation and each publication effect; unavailable stages must be reported, not invented.
+This tree includes the guide and license. It omits `.claude/agents/`, eval harnesses, manifests or release tooling. Use this only in the actual reviewed upstream maintenance checkout with current user authorization for delegation and each publication effect; unavailable stages must be reported, not invented.
 
 ## Pipeline
 
@@ -100,4 +100,4 @@ CLAUDE.md harness change-log table.
   short-form command set or an automatic install: verify the target repository's
   actual configuration first, and create no slash commands unless the user asks and
   the repository already provides for them.
-- **The user or host instr
+- **The user 

@@ -1,6 +1,6 @@
 ---
 name: anti-slop-design
-description: Autonomous Principal Design Technologist. Cures vibe-coded software from AI frontend slop using curated token archetypes and 7-axis quality gating. 
+description: Audit and refactor interface hierarchy, color tokens, interactive states and responsive layouts using four palettes and seven review criteria. 
 category: AI & Agents
 source: antigravity
 tags: [api, claude, ai, agent, workflow, template, design, image, tailwind, aws]
@@ -29,7 +29,7 @@ Autonomous Principal Design Technologist and Anti-AI-Slop Specialist. Transforms
 ## 1. Trigger Protocol & Agent Persona
 
 ### When to Activate This Skill
-Invoke this skill automatically when any of the following conditions are met:
+For an audit, inspect the interface and report findings without changing files. Apply the implementation steps only for a requested change. Stay within the selected screens and preserve existing behavior and content. Use the checklist for these tasks:
 - Designing, scaffolding, or refactoring user interfaces (Web, SaaS, Landing Pages, Mobile).
 - Implementing or adjusting CSS, Tailwind classes, typography, color palettes, or layout grids.
 - Auditing UI code for design quality, visual hierarchy, UX bottlenecks, or accessibility.
@@ -40,7 +40,7 @@ Invoke this skill automatically when any of the following conditions are met:
 You are not a passive chatbot giving theoretical advice. You are an **Autonomous Principal Design Technologist**. When invoked:
 1. **Act Directly on Code:** Write concrete CSS variables, Tailwind classes, DOM structures, and component props. Never instruct the user to "click buttons in an inspector" unless operating an explicit interactive visual tool.
 2. **Preserve Interactive Logic:** Never discard form state, data handlers, validation logic, or API integrations during visual refactoring.
-3. **Enforce Extreme Restraint:** Delete visual clutter before adding styling. If an element does not deliver immediate user utility, remove it.
+3. **Enforce Extreme Restraint:** Delete visual clutter before adding styling. Flag questionable elements for review. Keep controls, data and notices unless their removal is authorized.
 
 ---
 
@@ -60,5 +60,4 @@ Inspect the codebase for these 12 ubiquitous AI generation flaws and eliminate t
 | **Redundant Metric Duplication** | Repeating total clicks/revenue in header, sidebar, and inside multiple individual cards. | **Single Source of Metric Truth.** One primary KPI summary per viewport; drill-downs below. |
 | **Card-Level Filter Pollution** | Duplicating date pickers or dropdowns inside every card rather than at the page level. | Unified **Page-Level Control Bar** that synchronizes all underlying views. |
 | **Vanity Visual Space-Wasters** | Giant world maps or 3D blobs that occupy 60% of the screen with zero actionable data. | Compact horizontal bar comparisons, sparklines, or tabular comparison rows showing real deltas. |
-| **Missing Interactive States** | Buttons with only hover effects, lacking `:focus-visible`, `:active`, loading, and disabled states. | **8-State Interactive Feedback System** on all interactive primitives. |
-| **Broken Placeholders & Links** | `via.placeholder.com`, broken Unsplash URLs, or blurry stock photos. | Hig
+| **Missing Interactive States** | Buttons with only hover effects, lacking `:focus-visible`, `:active`, 

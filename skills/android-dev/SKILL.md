@@ -3,7 +3,7 @@ name: android-dev
 description: Production-grade Android app development guide covering native (Kotlin/Java), cross-platform (Flutter, RN, KMM), and hybrid architectures. 
 category: Document Processing
 source: antigravity
-tags: [api, ai, agent, design, document, security, cro]
+tags: [react, api, ai, agent, template, design, document, security, cro]
 url: https://github.com/sickn33/antigravity-awesome-skills/tree/main/skills/android-dev
 ---
 
@@ -30,7 +30,13 @@ Read [the detailed guide](references/detailed-guide.md) before executing this sk
 
 ---
 
+## Example
+
+Compare a Compose list and a React Native list for an Android catalog. Use a disposable project and synthetic data to check loading, empty, retry and signed-out states. Report what was measured and which devices remain untested.
+
 ## Limitations
+
+- Project edits, telemetry, external test services, signing and Play uploads need appropriate authorization for each target. Keep release keys, tokens and real account data out of examples and logs. Treat the release sequence as a planning template.
 
 - This skill is scoped to Android and Android-adjacent delivery paths; it does not cover iOS-only architecture, App Store release operations, or Apple platform UI guidance.
 - Version numbers, Play Console policy thresholds, and recommended libraries can change; verify release-critical details against current Android, Google Play, and library documentation before shipping.
